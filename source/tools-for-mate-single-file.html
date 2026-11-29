@@ -1705,6 +1705,49 @@
         .sr-datum { fill: #f97316; stroke: #fff; stroke-width: 2; } .sr-csp { fill: var(--text); }
         .sr-pc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; font-size: 13px; } .sr-pc p { margin: 4px 0 0; line-height: 1.5; }
         @media (max-width: 640px) { .cr-ctl { grid-template-columns: 1fr; } .sn-row { grid-template-columns: 74px minmax(0, 1fr) auto; } .sn-row .sn-lamp { display: none; } .by-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sr-pc { grid-template-columns: 1fr; } }
+
+        /* Learn topics */
+        .ln-qq { font-size: 16px; font-weight: 600; line-height: 1.45; margin: 6px 0 10px; }
+        .ln-qpic { display: flex; justify-content: center; padding: 10px 0; }
+        .ln-pre { white-space: pre-wrap; font: 600 14.5px/1.7 var(--font); background: var(--fill); padding: 14px 16px; border-radius: 10px; margin: 4px 0; letter-spacing: .02em; }
+        .gm-svg, .ec-svg { width: 100%; display: block; margin: 4px auto 8px; border-radius: 10px; } .gm-svg { max-width: 460px; } .ec-svg { max-width: 620px; }
+        .gm-sea { fill: color-mix(in srgb, #0ea5e9 14%, var(--surface)); cursor: pointer; }
+        .gm-a4 { fill: color-mix(in srgb, #94a3b8 30%, var(--surface)); cursor: pointer; } .gm-a4.on { fill: color-mix(in srgb, var(--accent) 40%, var(--surface)); }
+        .gm-ring { fill: color-mix(in srgb, #0ea5e9 18%, transparent); stroke: #0284c7; stroke-width: 1.5; cursor: pointer; } .gm-ring.on { fill: color-mix(in srgb, var(--accent) 35%, transparent); stroke: var(--accent); stroke-width: 2.5; }
+        .gm-land { fill: color-mix(in srgb, #a3a35b 55%, var(--surface)); } .gm-cs { fill: var(--bad); } .gm-ship { fill: var(--text); }
+        .gm-t { fill: var(--text-2); font: 600 11.5px var(--font); pointer-events: none; } .gm-t.b { fill: var(--text); } .gm-t.inv { fill: #cbd5e1; }
+        .gm-ppi, .pp-ppi { width: 100%; max-width: 360px; display: block; margin: 4px auto; } .pp-ppi { max-width: 420px; }
+        .gm-scr { fill: #04140c; stroke: #1f4d36; stroke-width: 2; } .gm-rr { fill: none; stroke: #1f4d36; } .gm-own { fill: #fde047; }
+        .gm-dot { fill: #fbbf24; } .gm-arc { fill: none; stroke: #fbbf24; stroke-width: 3; } .gm-sartpos { fill: none; stroke: #f87171; stroke-width: 1.5; }
+        .ec-z.dry { fill: #a3b18a; background: #a3b18a; } .ec-z.sh { fill: #61a3d6; background: #61a3d6; } .ec-z.sc { fill: #9cc8ea; background: #9cc8ea; } .ec-z.md { fill: #cfe5f5; background: #cfe5f5; } .ec-z.dp { fill: #ffffff; background: #ffffff; }
+        .ec-bed { fill: color-mix(in srgb, #a16207 35%, var(--surface)); stroke: #a16207; } .ec-sea { stroke: #0284c7; stroke-width: 1.5; }
+        .ec-cl { stroke-width: 1.5; stroke-dasharray: 6 4; } .ec-cl.sh { stroke: #2563eb; } .ec-cl.sc { stroke: #111827; stroke-width: 2.5; stroke-dasharray: none; } .ec-cl.dp { stroke: #64748b; }
+        .ec-sd { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 3 3; } .ec-t { fill: var(--text); font: 600 11px var(--font); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; } .ec-t.sd { fill: var(--bad); }
+        .ec-strip { fill: none; stroke: var(--sep-strong); }
+        .ec-snd { fill: #94a3b8; font: 500 12px var(--font); } .ec-snd.bold { fill: #0f172a; font-weight: 800; }
+        .ec-ship { fill: color-mix(in srgb, var(--text) 70%, transparent); }
+        .ec-key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-2); } .ec-key i { display: inline-block; width: 14px; height: 10px; margin-right: 5px; border: 1px solid var(--sep-strong); vertical-align: middle; }
+        .ec-stars { color: #b45309; letter-spacing: 1px; }
+        .bw-steps tr.on td { background: var(--accent-soft); }
+        .sg-flag { display: block; } .sg-edge { fill: none; stroke: rgba(0,0,0,.35); stroke-width: 1; }
+        .sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; }
+        .sg-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: 10px; border: 1px solid var(--sep); background: transparent; color: var(--text); cursor: pointer; }
+        .sg-tile.on { border-color: var(--accent); background: var(--accent-soft); }
+        .sg-big { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .sg-letter { font-size: 44px; font-weight: 800; line-height: 1; } .sg-ph { font-size: 18px; font-weight: 600; color: var(--text-2); } .sg-mo { font-size: 24px; font-weight: 800; letter-spacing: .15em; margin-top: 4px; }
+        .sg-out { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; } .sg-out span { display: inline-flex; flex-direction: column; align-items: center; padding: 4px 8px; border-radius: 8px; background: var(--fill); min-width: 34px; } .sg-out span.sp { background: transparent; min-width: 14px; } .sg-out small { font-weight: 800; letter-spacing: .1em; }
+        .sg-mc { font-weight: 800; letter-spacing: .12em; }
+        .sg-mq { display: flex; flex-direction: column; align-items: center; gap: 12px; } .sg-mq b { font-size: 34px; letter-spacing: .2em; }
+        .sn-lamp.big { width: 30px; height: 30px; }
+        .pp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+        .pp-h { display: flex; gap: 10px; align-items: center; } .pp-h small { color: var(--text-2); font-size: 12px; } .pp-h > div { flex: 1; }
+        .pp-n { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; flex: none; }
+        .pp-c { font-weight: 700; color: var(--text-2); font-size: 13px; }
+        .pp-bar { height: 5px; border-radius: 3px; background: var(--fill); margin: 10px 0 6px; overflow: hidden; } .pp-bar i { display: block; height: 100%; background: var(--ok); transition: width .2s; }
+        .pp-item { display: flex; gap: 10px; align-items: flex-start; padding: 6px 2px; font-size: 13.5px; line-height: 1.45; border-bottom: 1px solid var(--sep); cursor: pointer; } .pp-item input { margin-top: 3px; flex: none; }
+        .pp-hl { stroke: #e5e7eb; stroke-width: 1.2; } .pp-pi { stroke: #38bdf8; stroke-width: 2; stroke-dasharray: 8 5; } .pp-echo { fill: #fbbf24; }
+        .ra-vec { stroke: #7dd3fc; stroke-width: 2.5; } .ra-vec.own { stroke: #fde047; } .ra-ext { stroke: #7dd3fc; stroke-dasharray: 4 4; opacity: .7; } .ra-cpa { fill: none; stroke: #f87171; stroke-width: 2; }
+        .ra-trail { fill: #86efac; opacity: .8; } .ra-tgt { fill: #fbbf24; } .ra-ownsh { fill: #fde047; }
         .ce-sky { width: 100%; max-width: 460px; display: block; margin: 0 auto 8px; }
         .ce-sky .ce-card { fill: rgba(255,255,255,.75); font: 700 12px var(--font); }
         .ce-sky .ce-lbl { fill: rgba(255,255,255,.85); font: 500 9.5px var(--font); pointer-events: none; }
@@ -9547,6 +9590,630 @@ const Proof = (function () {
             );
         }
 
+        // ===== Learn: shared quiz card =====
+        function LnQuiz({ make, title }) {
+            const [q, setQ] = useState(() => make());
+            const [pick, setPick] = useState(null);
+            const [score, setScore] = useState([0, 0]);
+            const next = () => { setQ(make()); setPick(null); };
+            return (
+                <div className="cx-two">
+                    <div className="card cx-card">
+                        <div className="cx-btns" style={{ marginTop: 0, justifyContent: 'space-between' }}><div className="cr-qt">{title || 'Quiz'}</div><div className="cr-score">Score <b>{score[0]} / {score[1]}</b></div></div>
+                        <div className="ln-qq">{q.q}</div>
+                        {q.pic && <div className="ln-qpic">{q.pic}</div>}
+                    </div>
+                    <div className="card cx-card">
+                        <div className="cr-opts">{q.opts.map((o) => <button key={o} type="button" className={'cr-opt' + (pick ? (o === q.ans ? ' ok' : o === pick ? ' bad' : '') : '')} onClick={() => { if (pick) return; setPick(o); setScore(([a, b]) => [a + (o === q.ans ? 1 : 0), b + 1]); }}>{o}</button>)}</div>
+                        {pick && <div className={'cx-status ' + (pick === q.ans ? 'ok' : 'bad')} style={{ marginTop: 10 }}>{pick === q.ans ? 'Correct.' : 'Answer: ' + q.ans}</div>}
+                        {pick && q.exp && <p className="cr-p">{q.exp}</p>}
+                        <div className="cx-btns"><button type="button" className="btn btn-primary" style={{ marginTop: 0 }} onClick={next}>{pick ? 'Next question' : 'Skip'}</button><button type="button" className="btn-ghost" onClick={() => { setScore([0, 0]); next(); }}>Reset score</button></div>
+                    </div>
+                </div>
+            );
+        }
+        const lnPick = (pool, ans, n = 4) => crShuffle([ans, ...crShuffle(pool.filter((x) => x !== ans)).slice(0, n - 1)]);
+        function LnCopy({ text }) { const [m, f] = useErMsg(); return <div className="cx-btns"><button type="button" className="btn-ghost" onClick={() => erCopy(text, f)}>Copy</button>{m && <span className="cx-hint" style={{ color: 'var(--ok)' }}>{m}</span>}</div>; }
+
+        // ===== GMDSS =====
+        const GM_KEY = 'tfm_ln_gmdss_v1';
+        const GM_DEF = () => ({ view: 'areas', area: 'A3', gt: '500', msg: 'mayday', name: '', cs: '', mmsi: '', pos: '', nature: 'Fire', help: 'Immediate assistance', pob: '', info: '', nav: 'ZCZC FA12' });
+        const GM_AREAS = {
+            A1: ['Sea area A1', 'Within radiotelephone coverage of at least one VHF coast station with continuous DSC alerting. Typically 20 to 30 NM from the station.'],
+            A2: ['Sea area A2', 'Outside A1, within coverage of at least one MF coast station with continuous DSC alerting. Typically about 100 to 150 NM.'],
+            A3: ['Sea area A3', 'Outside A1 and A2, within coverage of a recognised mobile satellite service (Inmarsat, Iridium). Roughly 70°N to 70°S.'],
+            A4: ['Sea area A4', 'All waters outside A1, A2 and A3: the polar regions.']
+        };
+        function gmKit(area, gt) {
+            const big = gt >= 500, rank = { A1: 1, A2: 2, A3: 3, A4: 4 }[area];
+            const k = [
+                ['VHF with DSC (ch 70) and radiotelephony (ch 6, 13, 16)', 'All areas'],
+                ['Continuous DSC watch on VHF ch 70', 'All areas'],
+                ['SART or AIS-SART: ' + (big ? 'one each side (2)' : 'one'), 'All areas'],
+                ['Portable two-way VHF: ' + (big ? '3' : '2'), 'All areas'],
+                ['NAVTEX receiver', 'Where NAVTEX is provided'],
+                ['EGC receiver (SafetyNET or similar)', 'Where NAVTEX is not provided'],
+                ['406 MHz satellite EPIRB (COSPAS-SARSAT)', 'All areas'],
+                ['Distress alert from the position normally used to navigate', 'All areas']
+            ];
+            if (rank >= 2) k.push(['MF with DSC 2187.5 kHz and radiotelephony 2182 kHz', 'A2, A3, A4'], ['Continuous DSC watch on 2187.5 kHz', 'A2, A3, A4']);
+            if (rank === 3) k.push(['Either a recognised mobile satellite ship earth station (Inmarsat C or Iridium), or MF/HF with DSC on all distress frequencies', 'A3']);
+            if (rank === 4) k.push(['MF/HF with DSC and radiotelephony on all distress frequencies (2, 4, 6, 8, 12, 16 MHz)', 'A4']);
+            k.push(['Maintenance: ' + (rank >= 3 ? 'two of duplication of equipment, shore-based maintenance and at-sea maintenance' : 'one of duplication, shore-based or at-sea maintenance'), rank >= 3 ? 'A3, A4' : 'A1, A2']);
+            return k;
+        }
+        const GM_FREQ = [
+            ['VHF', 'DSC distress, urgency, safety', 'Ch 70', '156.525 MHz'], ['VHF', 'Distress traffic, calling', 'Ch 16', '156.800 MHz'], ['VHF', 'SAR on-scene, ship to aircraft', 'Ch 6', '156.300 MHz'], ['VHF', 'Bridge to bridge, safety of navigation', 'Ch 13', '156.650 MHz'],
+            ['MF', 'DSC distress', '2187.5 kHz', ''], ['MF', 'Radiotelephony distress', '2182 kHz', ''], ['MF', 'NBDP (telex) distress', '2174.5 kHz', ''],
+            ['HF', 'DSC distress', '4207.5, 6312, 8414.5, 12577, 16804.5 kHz', ''], ['HF', 'Radiotelephony distress', '4125, 6215, 8291, 12290, 16420 kHz', ''],
+            ['NAVTEX', 'International service, English', '518 kHz', ''], ['NAVTEX', 'National service, local language', '490 kHz', ''], ['NAVTEX', 'Tropical areas', '4209.5 kHz', ''],
+            ['EPIRB', 'Satellite alert, homing', '406 MHz, 121.5 MHz', ''], ['SART', 'Radar transponder, X-band only', '9.2 to 9.5 GHz', ''], ['AIS-SART', 'AIS channels 1 and 2', '161.975, 162.025 MHz', 'MMSI starts 970'],
+            ['Aircraft', 'Distress and on-scene', '121.5, 123.1 MHz', '']
+        ];
+        const GM_NAV = { A: 'Navigational warnings', B: 'Meteorological warnings', C: 'Ice reports', D: 'Search and rescue information and piracy attack warnings', E: 'Meteorological forecasts', F: 'Pilot and VTS service messages', G: 'AIS service messages', H: 'LORAN messages', J: 'GNSS (satellite navigation) messages', K: 'Other electronic navigational aid messages', L: 'Navigational warnings additional to A', V: 'Special services allocated by the NAVTEX Panel', W: 'Special services allocated by the NAVTEX Panel', X: 'Special services allocated by the NAVTEX Panel', Y: 'Special services allocated by the NAVTEX Panel', Z: 'No message on hand' };
+        function gmMsg(s) {
+            const N = (s.name || 'SHIP NAME').toUpperCase(), C = (s.cs || 'CALL SIGN').toUpperCase(), M = s.mmsi || 'MMSI', P = s.pos || 'POSITION';
+            if (s.msg === 'mayday') return ['MAYDAY MAYDAY MAYDAY', `THIS IS ${N} ${N} ${N}`, `CALL SIGN ${C}, MMSI ${M}`, `MAYDAY ${N}, CALL SIGN ${C}, MMSI ${M}`, `POSITION ${P}`, `${(s.nature || '').toUpperCase()}`, `I REQUIRE ${(s.help || '').toUpperCase()}`, s.pob ? `${s.pob} PERSONS ON BOARD` : '', s.info ? s.info.toUpperCase() : '', 'OVER'].filter(Boolean).join('\n');
+            if (s.msg === 'pan') return ['PAN PAN, PAN PAN, PAN PAN', 'ALL STATIONS, ALL STATIONS, ALL STATIONS', `THIS IS ${N} ${N} ${N}`, `CALL SIGN ${C}, MMSI ${M}`, `POSITION ${P}`, `${(s.nature || '').toUpperCase()}`, `I REQUIRE ${(s.help || '').toUpperCase()}`, s.info ? s.info.toUpperCase() : '', 'OVER'].filter(Boolean).join('\n');
+            if (s.msg === 'sec') return ['SECURITE, SECURITE, SECURITE', 'ALL STATIONS, ALL STATIONS, ALL STATIONS', `THIS IS ${N} ${N} ${N}`, `CALL SIGN ${C}, MMSI ${M}`, `${(s.info || 'NAVIGATIONAL WARNING TEXT').toUpperCase()}`, `IN POSITION ${P}`, 'OUT'].join('\n');
+            return ['ALL STATIONS, ALL STATIONS, ALL STATIONS', `THIS IS ${N} ${N} ${N}`, `CALL SIGN ${C}, MMSI ${M}`, `POSITION ${P}`, `CANCEL MY DISTRESS ALERT OF (DATE) (TIME) UTC`, `= MASTER ${N}, ${C}, ${M}`, '(DATE) (TIME) UTC'].join('\n');
+        }
+        function GmAreaDiagram({ area, onPick }) {
+            const W = 420, H = 300, cx = 60, cy = 160;
+            const ring = (r, k) => <path key={k} d={`M${cx} ${cy - r} A${r} ${r} 0 0 1 ${cx} ${cy + r}`} className={'gm-ring' + (area === k ? ' on' : '')} onClick={() => onPick(k)} />;
+            return (
+                <svg className="gm-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="GMDSS sea areas">
+                    <rect x="0" y="0" width={W} height={H} className="gm-sea" onClick={() => onPick('A3')} />
+                    <rect x="0" y="0" width={W} height="34" className={'gm-a4' + (area === 'A4' ? ' on' : '')} onClick={() => onPick('A4')} />
+                    <rect x="0" y={H - 30} width={W} height="30" className={'gm-a4' + (area === 'A4' ? ' on' : '')} onClick={() => onPick('A4')} />
+                    <text x={W - 10} y="22" textAnchor="end" className="gm-t">A4 polar, beyond satellite cover</text>
+                    <text x={W - 10} y="62" textAnchor="end" className="gm-t">A3 satellite cover (about 70°N to 70°S)</text>
+                    {ring(150, 'A2')}{ring(70, 'A1')}
+                    <text x={cx + 104} y={cy - 30} className="gm-t">A2 MF</text><text x={cx + 18} y={cy - 30} className="gm-t">A1 VHF</text>
+                    <path d={`M0 ${cy - 90} L${cx - 6} ${cy - 40} L${cx} ${cy} L${cx - 6} ${cy + 40} L0 ${cy + 90} Z`} className="gm-land" />
+                    <circle cx={cx} cy={cy} r="5" className="gm-cs" /><text x={cx + 8} y={cy + 22} className="gm-t b">Coast station</text>
+                    <g transform="translate(340 150)"><path d="M0 -10 L6 -2 L6 10 L-6 10 L-6 -2 Z" className="gm-ship" /></g>
+                </svg>
+            );
+        }
+        function GmSart({ dist }) {
+            const W = 300, c = 150, R = 130, rng = 12; // 12 NM range scale
+            const brg = 50, r = Math.min(dist, rng) / rng * R;
+            const p = (b, rr) => [c + rr * Math.sin(b * AD), c - rr * Math.cos(b * AD)];
+            const [sx, sy] = p(brg, r);
+            let marks;
+            if (dist > 1) marks = Array.from({ length: 12 }, (_, i) => { const [x, y] = p(brg, r + i * (0.64 / rng) * R); return <circle key={i} cx={x} cy={y} r="3" className="gm-dot" />; });
+            else if (dist > 0.4) marks = Array.from({ length: 12 }, (_, i) => { const rr = r + i * (0.64 / rng) * R; return <path key={i} d={`M${p(brg - 18, rr).join(' ')} A${rr} ${rr} 0 0 1 ${p(brg + 18, rr).join(' ')}`} className="gm-arc" />; });
+            else marks = Array.from({ length: 12 }, (_, i) => <circle key={i} cx={c} cy={c} r={r + i * (0.64 / rng) * R + 2} className="gm-arc" />);
+            return (
+                <svg className="gm-ppi" viewBox={`0 -22 ${W} ${W + 22}`} role="img" aria-label="SART on an X-band radar">
+                    <circle cx={c} cy={c} r={R} className="gm-scr" />
+                    {[R / 3, 2 * R / 3].map((rr) => <circle key={rr} cx={c} cy={c} r={rr} className="gm-rr" />)}
+                    <g clipPath="url(#gmClip)">{marks}</g>
+                    <defs><clipPath id="gmClip"><circle cx={c} cy={c} r={R} /></clipPath></defs>
+                    {dist > 0.4 && <circle cx={sx} cy={sy} r="4.5" className="gm-sartpos" />}
+                    <circle cx={c} cy={c} r="3" className="gm-own" />
+                    <text x="8" y="-8" className="gm-t">12 NM range, rings 4 NM</text>
+                </svg>
+            );
+        }
+        const GM_QUIZ = [
+            ['Which VHF channel carries DSC distress alerts?', 'Ch 70', ['Ch 16', 'Ch 13', 'Ch 6']], ['Which MF frequency is the DSC distress frequency?', '2187.5 kHz', ['2182 kHz', '2174.5 kHz', '518 kHz']],
+            ['International NAVTEX in English is broadcast on', '518 kHz', ['490 kHz', '4209.5 kHz', '2187.5 kHz']], ['A SART responds to which radar?', 'X-band (9 GHz) only', ['S-band (3 GHz) only', 'Both X and S band', 'Any ARPA']],
+            ['A SART at more than about 1 NM appears on the radar as', 'A line of 12 dots outward from its position', ['Concentric circles', 'A single bright echo', 'A flashing AIS target']],
+            ['Sea area A3 is defined by coverage of', 'A recognised mobile satellite service', ['MF coast stations', 'VHF coast stations', 'NAVTEX stations']],
+            ['Which NAVTEX subject indicators cannot be rejected by the receiver?', 'A, B, D and L', ['A, B, C and E', 'A and B only', 'All letters']],
+            ['An AIS-SART is identified by an MMSI starting with', '970', ['974', '972', '111']], ['A ship of 500 GT or more carries how many SARTs?', 'Two, one each side', ['One', 'Three', 'Four']],
+            ['After a false DSC distress alert on VHF you should', 'Reset, then cancel by voice on ch 16 to all stations', ['Switch the set off and say nothing', 'Send a second alert', 'Call on ch 70 by voice']],
+            ['NAVTEX serial number 00 means', 'Important message, always printed', ['Test message', 'No messages', 'Repeat of an old message']],
+            ['The 406 MHz EPIRB is detected by', 'COSPAS-SARSAT satellites', ['Inmarsat only', 'VHF coast stations', 'NAVTEX stations']],
+            ['Which channel is for on-scene SAR communication with aircraft?', 'Ch 6', ['Ch 70', 'Ch 13', 'Ch 9']]
+        ];
+        function GmdssTab() {
+            const [s, , set] = useErStore(GM_KEY, GM_DEF);
+            const [sart, setSart] = useState(6);
+            const nav = (s.nav || '').toUpperCase().replace(/ZCZC/, '').replace(/\s/g, '');
+            const navOk = /^[A-Z][A-Z]\d\d$/.test(nav);
+            const kit = gmKit(s.area, pn(s.gt) || 500);
+            const msg = gmMsg(s);
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">GMDSS</h2>
+                    <ErTabs tabs={[['areas', 'Sea areas and equipment'], ['freq', 'Frequencies'], ['dist', 'Distress procedure'], ['msg', 'Message builder'], ['navtex', 'NAVTEX, EPIRB, SART'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'areas' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <GmAreaDiagram area={s.area} onPick={set('area')} />
+                            <ErTabs tabs={['A1', 'A2', 'A3', 'A4'].map((a) => [a, a])} value={s.area} onChange={set('area')} />
+                            <p className="cr-p"><b>{GM_AREAS[s.area][0]}.</b> {GM_AREAS[s.area][1]}</p>
+                        </div>
+                        <div className="card cx-card">
+                            <div className="card-title" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>Carriage for {s.area} <ErTabs tabs={[['300', '300 to 499 GT'], ['500', '500 GT or more']]} value={(pn(s.gt) || 500) >= 500 ? '500' : '300'} onChange={set('gt')} /></div>
+                            <table className="bw-steps er-pt"><thead><tr><th>Equipment (SOLAS IV)</th><th>Area</th></tr></thead><tbody>{kit.map((k, i) => <tr key={i}><td>{k[0]}</td><td>{k[1]}</td></tr>)}</tbody></table>
+                            <div className="cx-hint">A ship trading in A3 must carry the A1 and A2 equipment too. Since 2020 Iridium is a recognised service alongside Inmarsat. Check the ship's Record of Equipment (Form P, C or R) and flag requirements.</div>
+                        </div>
+                    </div>}
+                    {s.view === 'freq' && <div className="card cx-card">
+                        <div className="bw-scroll"><table className="bw-steps er-pt"><thead><tr><th>System</th><th>Use</th><th>Frequency / channel</th><th>Note</th></tr></thead><tbody>{GM_FREQ.map((f, i) => <tr key={i}><td><b>{f[0]}</b></td><td>{f[1]}</td><td>{f[2]}</td><td>{f[3]}</td></tr>)}</tbody></table></div>
+                        <div className="cx-hint">Distress traffic by voice follows the DSC alert on the associated frequency: ch 16 after ch 70, 2182 kHz after 2187.5 kHz, and the same HF band.</div>
+                    </div>}
+                    {s.view === 'dist' && <div className="cx-two">
+                        <div className="card cx-card"><div className="card-title">Sending a distress alert (on the Master's order)</div><ol className="cr-ol">
+                            <li>Check the position and time in the DSC set are correct (GPS input).</li>
+                            <li>Lift the cover and select the nature of distress if time allows (fire, flooding, collision, grounding, listing, sinking, disabled and adrift, abandoning ship, piracy, MOB, undesignated).</li>
+                            <li>Hold the DISTRESS button for 5 seconds. The alert repeats automatically every 3.5 to 4.5 minutes until acknowledged.</li>
+                            <li>Wait for the DSC acknowledgement (from a coast station or RCC), keeping watch on the voice channel.</li>
+                            <li>Send the MAYDAY by voice on ch 16 (or 2182 kHz, or the same HF band).</li>
+                            <li>Also use satellite (Inmarsat C distress or Iridium), EPIRB, and any other means available. Record everything in the GMDSS log.</li></ol></div>
+                        <div className="card cx-card"><div className="card-title">Receiving a DSC distress alert</div><ol className="cr-ol">
+                            <li>Read and note the alert: MMSI, position, time, nature. Inform the Master.</li>
+                            <li>Do not acknowledge by DSC unless told to by an RCC or coast station. Set watch on the associated voice channel.</li>
+                            <li>If in the vicinity and no coast station answers, acknowledge by voice on ch 16 to the ship in distress; inform the RCC by any means.</li>
+                            <li>If the alert repeats and nobody responds, relay to the RCC (not by DSC to all ships unless instructed).</li>
+                            <li>Plot, calculate ETA, proceed as SOLAS V/33 requires, and log all actions.</li></ol>
+                            <div className="cx-sub">False alert</div>
+                            <p className="cr-p">Do not switch off. Reset the set, cancel by DSC if the set allows (newer equipment), then cancel by voice on the associated distress frequency: "All stations x3, this is (name x3), call sign, MMSI, position, cancel my distress alert of (date, time) UTC". Use the Message builder for the text.</p></div>
+                    </div>}
+                    {s.view === 'msg' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <ErTabs tabs={[['mayday', 'MAYDAY'], ['pan', 'PAN PAN'], ['sec', 'SECURITE'], ['cancel', 'Cancel false alert']]} value={s.msg} onChange={set('msg')} />
+                            <div className="cx-row"><CxField label="Ship name" value={s.name} onChange={set('name')} type="text" /><CxField label="Call sign" value={s.cs} onChange={set('cs')} type="text" /><CxField label="MMSI" value={s.mmsi} onChange={set('mmsi')} type="text" /></div>
+                            <CxField label="Position (lat, long or bearing and distance from a landmark)" value={s.pos} onChange={set('pos')} type="text" />
+                            {(s.msg === 'mayday' || s.msg === 'pan') && <div className="cx-row"><ErSel label="Nature" value={s.nature} onChange={set('nature')} opts={['Fire', 'Explosion', 'Flooding', 'Collision', 'Grounding', 'Listing, in danger of capsizing', 'Sinking', 'Disabled and adrift', 'Abandoning ship', 'Piracy attack', 'Person overboard', 'Medical emergency', 'Engine failure']} /><ErSel label="Assistance" value={s.help} onChange={set('help')} opts={['Immediate assistance', 'Medical assistance', 'Tow', 'Fire fighting assistance', 'Evacuation of crew']} />{s.msg === 'mayday' && <CxField label="Persons on board" value={s.pob} onChange={set('pob')} />}</div>}
+                            {s.msg !== 'cancel' && <CxField label={s.msg === 'sec' ? 'Warning text' : 'Other information (cargo, weather, intentions)'} value={s.info} onChange={set('info')} type="text" />}
+                        </div>
+                        <div className="card cx-card"><div className="card-title">Say slowly and clearly</div><pre className="ln-pre">{msg}</pre><LnCopy text={msg} /><div className="cx-hint">MAYDAY: grave and imminent danger, immediate assistance needed. PAN PAN: urgent message about the safety of a ship or person. SECURITE: navigational or weather safety message. Use IMO SMCP phrases.</div></div>
+                    </div>}
+                    {s.view === 'navtex' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <div className="card-title">NAVTEX message decoder</div>
+                            <CxField label="Message header (B1 B2 B3 B4)" value={s.nav} onChange={set('nav')} type="text" placeholder="ZCZC FA12" />
+                            {navOk ? <div className="cx-grid"><CxOut l="B1 Station" v={nav[0]} sub="Transmitter letter, see the List of Radio Signals" /><CxOut l="B2 Subject" v={nav[1]} hi sub={GM_NAV[nav[1]] || 'Not allocated'} /><CxOut l="B3 B4 Serial" v={nav.slice(2)} sub={nav.slice(2) === '00' ? 'Important: always printed' : 'Not printed again once received'} /></div> : <div className="cx-hint">Enter four characters, for example FA12.</div>}
+                            <table className="bw-steps er-pt" style={{ marginTop: 10 }}><thead><tr><th>B2</th><th>Subject</th></tr></thead><tbody>{Object.entries(GM_NAV).filter(([k]) => !'WXY'.includes(k)).map(([k, v]) => <tr key={k}><td><b>{k}</b></td><td>{v}{'ABDL'.includes(k) ? ' (cannot be rejected)' : ''}</td></tr>)}</tbody></table>
+                        </div>
+                        <div className="card cx-card">
+                            <div className="card-title">SART on the radar</div>
+                            <GmSart dist={sart} />
+                            <input type="range" min="0.2" max="10" step="0.1" value={sart} onChange={(e) => setSart(+e.target.value)} className="cr-range" aria-label="Distance to the SART" />
+                            <p className="cr-p">Distance to the SART <b>{sart.toFixed(1)} NM</b>: {sart > 1 ? 'a line of 12 dots, the first dot is the SART position.' : sart > 0.4 ? 'the dots become arcs as you close.' : 'concentric circles: you are very close.'} Range about 5 NM for a SART at 1 m, much more for an aircraft radar. Reduce gain and clutter to see it clearly; X-band only.</p>
+                            <div className="cx-sub">EPIRB</div>
+                            <ul className="cr-ul"><li>406 MHz to COSPAS-SARSAT with a 121.5 MHz homing signal; GNSS position in the message.</li><li>Float-free with a hydrostatic release (disposable HRU replaced every 2 years).</li><li>Annual test and shore-based maintenance at intervals not over 5 years; check battery and HRU expiry dates and registration.</li><li>AIS-SART: MMSI 970, shows as "SART ACTIVE" on AIS and ECDIS; MOB devices 972, EPIRB-AIS 974.</li></ul>
+                        </div>
+                    </div>}
+                    {s.view === 'quiz' && <LnQuiz title="GMDSS quiz" make={() => { const x = GM_QUIZ[crRnd(GM_QUIZ.length)]; return { q: x[0], opts: crShuffle([x[1], ...x[2]]), ans: x[1] }; }} />}
+                </div>
+            );
+        }
+
+        // ===== ECDIS and ENC =====
+        const ED_KEY = 'tfm_ln_ecdis_v1';
+        const ED_DEF = () => ({ view: 'safety', draft: '12.5', squat: '0.8', ukc: '1.5', tide: '0', useTide: false, zoc: 'B', depth: '20', cell: 'GB50123A.000' });
+        const EC_BANDS = [['1', 'Overview', 'smaller than 1:1 500 000'], ['2', 'General', '1:350 000 to 1:1 500 000'], ['3', 'Coastal', '1:90 000 to 1:350 000'], ['4', 'Approach', '1:22 000 to 1:90 000'], ['5', 'Harbour', '1:4 000 to 1:22 000'], ['6', 'Berthing', 'larger than 1:4 000']];
+        const EC_PROD = { GB: 'United Kingdom (UKHO)', US: 'United States (NOAA)', AU: 'Australia (AHO)', JP: 'Japan (JHOD)', IN: 'India (INHO)', NO: 'Norway', FR: 'France (SHOM)', DE: 'Germany (BSH)', NL: 'Netherlands', CA: 'Canada (CHS)', SG: 'Singapore (MPA)', CN: 'China', KR: 'Korea (KHOA)', BR: 'Brazil', ZA: 'South Africa', NZ: 'New Zealand', SE: 'Sweden', FI: 'Finland', DK: 'Denmark', IT: 'Italy', ES: 'Spain', GR: 'Greece', TR: 'Turkey', AE: 'United Arab Emirates', MY: 'Malaysia', ID: 'Indonesia', TH: 'Thailand', PH: 'Philippines', CL: 'Chile', AR: 'Argentina', MX: 'Mexico', RU: 'Russia', PT: 'Portugal', BE: 'Belgium', PL: 'Poland', EE: 'Estonia', IE: 'Ireland', IS: 'Iceland' };
+        const EC_ZOC = [['A1', 6, 5, 0.5, 0.01, 'Full area search, all significant features detected'], ['A2', 5, 20, 1.0, 0.02, 'Full area search, all significant features detected'], ['B', 4, 50, 1.0, 0.02, 'Uncharted features dangerous to surface navigation not expected, but may exist'], ['C', 3, 500, 2.0, 0.05, 'Depth anomalies may be expected'], ['D', 2, null, null, null, 'Worse than C: large depth anomalies may be expected'], ['U', 0, null, null, null, 'Quality not assessed']];
+        const EC_CONTOURS = [2, 5, 10, 15, 20, 25, 30, 40, 50, 100, 200];
+        function EcDepthDiagram({ shallow, sdepth, scont, deep, draft }) {
+            const W = 560, H = 250, x0 = 20, x1 = 540, top = 48, maxD = Math.max(deep * 1.25, scont + 6, 30);
+            const Y = (d) => top + d / maxD * (H - top - 20);
+            const prof = (x) => { const t = (x - x0) / (x1 - x0); return -2 + t * maxD * 1.05 + 4 * Math.sin(t * 9); };
+            const xs = Array.from({ length: 105 }, (_, i) => x0 + i * (x1 - x0) / 104);
+            const zone = (d) => (d < 0 ? 'dry' : d < shallow ? 'sh' : d < scont ? 'sc' : d < deep ? 'md' : 'dp');
+            const bands = []; let cur = zone(prof(xs[0])), st = xs[0];
+            xs.forEach((x, i) => { const z = zone(prof(x)); if (z !== cur || i === xs.length - 1) { bands.push([st, x, cur]); st = x; cur = z; } });
+            const sound = [0.12, 0.26, 0.38, 0.5, 0.62, 0.76, 0.9].map((t) => { const x = x0 + t * (x1 - x0); return [x, prof(x)]; });
+            return (
+                <svg className="ec-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="ECDIS depth shading">
+                    {bands.map(([a, b, z], i) => <rect key={i} x={a} y="18" width={b - a + 0.5} height={top - 24} className={'ec-z ' + z} />)}
+                    <path d={'M' + xs.map((x) => x + ' ' + Y(Math.max(0, prof(x)))).join(' L') + ` L${x1} ${H} L${x0} ${H} Z`} className="ec-bed" />
+                    <line x1={x0} x2={x1} y1={Y(0)} y2={Y(0)} className="ec-sea" />
+                    {[['Shallow contour', shallow, 'sh', 0.62], ['Safety contour', scont, 'sc', 1], ['Deep contour', deep, 'dp', 0.62]].map(([t, d, c, f]) => <g key={t}><line x1={x0} x2={x1} y1={Y(d)} y2={Y(d)} className={'ec-cl ' + c} /><text x={x0 + f * (x1 - x0)} y={Y(d) - 4} textAnchor="end" className="ec-t">{t} {d} m</text></g>)}
+                    <line x1={x0} x2={x0 + 140} y1={Y(sdepth)} y2={Y(sdepth)} className="ec-sd" /><text x={x0 + 4} y={Y(sdepth) - 4} className="ec-t sd">Safety depth {sdepth.toFixed(1)} m</text>
+                    <text x={x0} y="12" className="ec-t">ECDIS shading and soundings along this section</text>
+                    <rect x={x0} y="18" width={x1 - x0} height={top - 24} className="ec-strip" />
+                    {sound.map(([x, d], i) => d > 0 && <text key={i} x={x} y={top - 13} textAnchor="middle" className={'ec-snd' + (d < sdepth ? ' bold' : '')}>{Math.round(d)}</text>)}
+                    <g transform={`translate(${x0 + 0.86 * (x1 - x0)} ${Y(0)})`}><path d={`M-26 -8 L26 -8 L20 ${draft / maxD * (H - top - 20)} L-20 ${draft / maxD * (H - top - 20)} Z`} className="ec-ship" /></g>
+                </svg>
+            );
+        }
+        const EC_QUIZ = [
+            ['The safety contour is', 'The contour chosen to separate safe from unsafe water; ECDIS alarms on crossing it', ['The deepest contour in the cell', 'The contour equal to the draft', 'The shoreline']],
+            ['If the safety contour value entered is not in the ENC, ECDIS uses', 'The next deeper contour available', ['The next shallower contour', 'The 30 m contour always', 'No contour']],
+            ['Soundings shallower than the safety depth are shown', 'In bold black', ['In grey', 'In red', 'Hidden']],
+            ['An ENC cell named US4FL1EM has usage band', '4, Approach', ['1, Overview', '3, Coastal', '5, Harbour']],
+            ['File GB50123A.003 is', 'The third update to the base cell', ['The base cell', 'A new edition', 'A permit file']],
+            ['CATZOC B position accuracy is about', '±50 m', ['±5 m', '±20 m', '±500 m']],
+            ['Which display category cannot be removed from the screen?', 'Display base', ['Standard display', 'All other information', 'Custom']],
+            ['Overscale on ECDIS means', 'The chart is shown at a larger scale than compiled', ['A smaller scale chart is shown', 'The ENC is out of date', 'The radar overlay is on']],
+            ['Using ECDIS in RCDS mode (raster charts) requires', 'An appropriate folio of up to date paper charts', ['No backup', 'Only ENC permits', 'Safety contour alarms']],
+            ['The look-ahead (anti-grounding) check uses', 'The safety contour and dangers in a zone ahead of own ship', ['Only the cross track limit', 'The radar overlay', 'AIS targets']],
+            ['A 6-star ZOC symbol means', 'A1', ['A2', 'B', 'C']]
+        ];
+        function EcdisTab() {
+            const [s, , set] = useErStore(ED_KEY, ED_DEF);
+            const draft = pn(s.draft), squat = pn(s.squat) || 0, ukc = pn(s.ukc) || 0, tide = s.useTide ? (pn(s.tide) || 0) : 0;
+            const z = EC_ZOC.find((x) => x[0] === s.zoc) || EC_ZOC[2];
+            const dep = pn(s.depth);
+            const zDepth = z[3] !== null && isFinite(dep) ? z[3] + z[4] * dep : NaN;
+            const sdepth = isFinite(draft) ? draft + squat + ukc - tide : NaN;
+            const scont = isFinite(sdepth) ? (EC_CONTOURS.find((c) => c >= sdepth) || 200) : NaN;
+            const cell = (s.cell || '').toUpperCase().trim();
+            const cm = cell.match(/^([A-Z0-9]{2})([1-6])([A-Z0-9]{5})(?:\.(\d{3}))?$/);
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">ECDIS and ENC</h2>
+                    <ErTabs tabs={[['safety', 'Safety settings'], ['zoc', 'CATZOC'], ['enc', 'ENC cells and updates'], ['display', 'Display and alarms'], ['checks', 'Watch checks'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'safety' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <div className="cx-row"><CxField label="Deepest draft (m)" value={s.draft} onChange={set('draft')} /><CxField label="Max squat (m)" value={s.squat} onChange={set('squat')} hint="From UKC & Squat" /><CxField label="Required UKC (m)" value={s.ukc} onChange={set('ukc')} hint="Company UKC policy" /></div>
+                            <div className="cx-row"><label className="cx-check" style={{ minHeight: 0, alignSelf: 'flex-end' }}><input type="checkbox" checked={!!s.useTide} onChange={(e) => set('useTide')(e.target.checked)} /> Allow for height of tide</label>{s.useTide && <CxField label="Minimum height of tide on passage (m)" value={s.tide} onChange={set('tide')} />}</div>
+                            <div className="cx-grid">
+                                <CxOut l="Safety depth" v={cxF(sdepth, 1)} u="m" hi sub="Draft + squat + UKC − tide" />
+                                <CxOut l="Safety contour to set" v={isFinite(scont) ? scont : '-'} u="m" hi sub="Next ENC contour at or deeper" />
+                                <CxOut l="Shallow contour" v={isFinite(draft) ? Math.ceil(draft) : '-'} u="m" sub="Commonly the draft" />
+                                <CxOut l="Deep contour" v={isFinite(draft) ? Math.ceil(draft * 2) : '-'} u="m" sub="Commonly twice the draft" />
+                            </div>
+                            <div className="cx-hint">Most charts carry contours of 2, 5, 10, 15, 20, 30, 50 m and so on. If the value set is not in the cell, ECDIS uses the next deeper contour available, so set exactly what you need and check what is drawn. Without a setting, ECDIS defaults to 30 m. Follow the company SMS and passage plan.</div>
+                        </div>
+                        <div className="card cx-card">
+                            <div className="card-title">Depth shading</div>
+                            {isFinite(sdepth) ? <EcDepthDiagram shallow={Math.ceil(draft)} sdepth={sdepth} scont={scont} deep={Math.ceil(draft * 2)} draft={draft} /> : <div className="cx-hint">Enter the draft.</div>}
+                            <div className="ec-key">{[['dry', 'Drying'], ['sh', 'Shallower than shallow contour'], ['sc', 'Shallow to safety contour'], ['md', 'Safety to deep contour'], ['dp', 'Deeper than deep contour']].map(([c, t]) => <span key={c}><i className={'ec-z ' + c} />{t}</span>)}</div>
+                            <p className="cr-p">Four-colour shading. Soundings at or shallower than the safety depth show in bold black, deeper ones in grey (numbers along the top). The safety contour is drawn bold and the anti-grounding alarm triggers on it.</p>
+                        </div>
+                    </div>}
+                    {s.view === 'zoc' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <div className="cx-row"><ErSel label="CATZOC" value={s.zoc} onChange={set('zoc')} opts={EC_ZOC.map((x) => x[0])} /><CxField label="Charted depth (m)" value={s.depth} onChange={set('depth')} /></div>
+                            <div className="cx-grid"><CxOut l="Position accuracy" v={z[2] ? '±' + z[2] : 'worse than C'} u={z[2] ? 'm' : ''} /><CxOut l="Depth accuracy" v={isFinite(zDepth) ? '±' + zDepth.toFixed(1) : 'worse than C'} u={isFinite(zDepth) ? 'm' : ''} hi sub={z[3] !== null ? `${z[3]} m + ${z[4] * 100}% of depth` : ''} /><CxOut l="Depth could be as little as" v={isFinite(zDepth) ? (dep - zDepth).toFixed(1) : '-'} u="m" /></div>
+                            <p className="cr-p">{z[5]}.</p>
+                            <div className="cx-hint">Pick the zone of confidence from the M_QUAL layer (query the area on ECDIS). Add the depth uncertainty to the UKC allowance in poorly surveyed areas.</div>
+                        </div>
+                        <div className="card cx-card"><table className="bw-steps er-pt"><thead><tr><th>ZOC</th><th>Symbol</th><th className="n">Position</th><th>Depth</th></tr></thead><tbody>{EC_ZOC.map((x) => <tr key={x[0]} className={x[0] === s.zoc ? 'on' : ''}><td><b>{x[0]}</b></td><td className="ec-stars">{x[0] === 'U' ? 'U' : '★'.repeat(x[1])}</td><td className="n">{x[2] ? '±' + x[2] + ' m' : '-'}</td><td>{x[3] !== null ? `±(${x[3]} m + ${x[4] * 100}% d)` : 'worse than C or unassessed'}</td></tr>)}</tbody></table></div>
+                    </div>}
+                    {s.view === 'enc' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <div className="card-title">Cell name decoder (IHO S-57)</div>
+                            <CxField label="Cell file name" value={s.cell} onChange={set('cell')} type="text" placeholder="GB50123A.000" />
+                            {cm ? <div className="cx-grid"><CxOut l="Producer" v={cm[1]} sub={EC_PROD[cm[1]] || 'See the IHO S-62 list'} /><CxOut l="Usage band" v={cm[2]} hi sub={EC_BANDS[+cm[2] - 1][1] + ', ' + EC_BANDS[+cm[2] - 1][2]} /><CxOut l="Cell ID" v={cm[3]} />{cm[4] && <CxOut l="File" v={'.' + cm[4]} sub={+cm[4] === 0 ? 'Base cell (new cell or new edition)' : 'Update number ' + (+cm[4])} />}</div> : <div className="cx-hint">Format: 2 characters producer, 1 digit usage band, 5 characters ID, then .000 for the base cell or .001 and up for updates.</div>}
+                            <table className="bw-steps er-pt" style={{ marginTop: 10 }}><thead><tr><th>Band</th><th>Purpose</th><th>Typical scale</th></tr></thead><tbody>{EC_BANDS.map((b) => <tr key={b[0]} className={cm && cm[2] === b[0] ? 'on' : ''}><td><b>{b[0]}</b></td><td>{b[1]}</td><td>{b[2]}</td></tr>)}</tbody></table>
+                        </div>
+                        <div className="card cx-card"><div className="card-title">Updates, permits, editions</div><ul className="cr-ul">
+                            <li>ENCs are official charts only when issued by or for a hydrographic office and kept up to date. Updates come weekly (AVCS, PRIMAR and others).</li>
+                            <li>Apply updates in sequence; ECDIS rejects an update if a number is missing. Check the update status report against the latest weekly notice.</li>
+                            <li>Permits (PERMIT.TXT, cell permits) are tied to the ECDIS user permit and have expiry dates. An expired permit leaves the cell un-updated.</li>
+                            <li>A new edition replaces the base cell (.000) and all its updates.</li>
+                            <li>T&P notices are not always in ENCs: check the ENC T&P information and apply as manual updates where required.</li>
+                            <li>Keep the ECDIS software to the latest IHO presentation library and S-63 standards; check the IHO Data Presentation and Display Check.</li>
+                            <li>Coming: S-100 / S-101 ENCs, with S-102 bathymetric surfaces and S-104 water levels.</li></ul></div>
+                    </div>}
+                    {s.view === 'display' && <div className="cx-two">
+                        <div className="card cx-card"><div className="card-title">Display categories</div>
+                            <table className="bw-steps er-pt"><tbody>
+                                <tr><td><b>Display base</b><br /><small>Cannot be removed</small></td><td>Coastline (high water), own ship's safety contour, isolated underwater dangers shallower than the safety contour within safe water, isolated dangers such as bridges and overhead cables, traffic routeing systems, scale, range, orientation and display mode, units of depth and height.</td></tr>
+                                <tr><td><b>Standard display</b><br /><small>Shown on start-up</small></td><td>Display base plus drying line, fixed and floating aids to navigation, fairway and channel boundaries, conspicuous visual and radar features, prohibited and restricted areas, chart scale boundaries, cautionary notes, ships' routeing systems and ferry routes, archipelagic sea lanes.</td></tr>
+                                <tr><td><b>All other information</b></td><td>Spot soundings, submarine cables and pipelines, details of all isolated dangers and aids to navigation, contents of cautionary notes, ENC edition date, geodetic datum, magnetic variation, graticule, place names.</td></tr>
+                            </tbody></table>
+                            <div className="cx-hint">Standard display is the minimum for route planning and monitoring. Spot soundings matter near shallow water: switch them on.</div></div>
+                        <div className="card cx-card"><div className="card-title">Alarms and indications</div>
+                            <div className="cx-sub">Alarms</div><ul className="cr-ul"><li>Crossing the safety contour (look-ahead)</li><li>Deviation from the planned route (cross track limit)</li><li>Positioning system failure</li><li>Approach to a critical point or wheel over</li><li>Different geodetic datum between position and chart</li><li>Crossing a specified area (prohibited, area with special conditions)</li></ul>
+                            <div className="cx-sub">Indications</div><ul className="cr-ul"><li>Chart overscale (shown at more than its compiled scale)</li><li>Larger scale ENC available for own ship's area</li><li>Different reference system</li><li>Display of non-ENC (raster) data</li><li>Malfunction of ECDIS, sensor input lost</li></ul>
+                            <div className="cx-hint">Alarm management follows the bridge alert management standard (BAM). Never disable the anti-grounding or cross track alarms to quiet the bridge.</div></div>
+                    </div>}
+                    {s.view === 'checks' && <div className="cx-two">
+                        <div className="card cx-card"><div className="card-title">Taking over the watch</div><ol className="cr-ol">
+                            <li>Position from the primary sensor checked against an independent fix: radar ranges and bearings, visual, parallel index.</li>
+                            <li>Sensors: GNSS, gyro, speed log, radar overlay alignment, AIS. Check the offsets and the datum (WGS 84).</li>
+                            <li>Safety contour, safety depth, shallow and deep contours set as in the passage plan.</li>
+                            <li>Look-ahead time or distance and the cross track limits set; alarms active and audible.</li>
+                            <li>Route loaded is the approved one and has passed the route check with no unaddressed dangers.</li>
+                            <li>Display: standard display or more, north up or course up, own ship vector, past track, chart scale matching the area.</li>
+                            <li>Back-up ECDIS running with the same route and settings.</li></ol></div>
+                        <div className="card cx-card"><div className="card-title">Common ECDIS traps</div><ul className="cr-ul">
+                            <li>Over-reliance: groundings happen with ECDIS on when the plan crosses a danger hidden at small scale. Check the route at the largest scale.</li>
+                            <li>Safety contour set too deep makes the whole area unsafe and alarms are ignored; too shallow hides dangers.</li>
+                            <li>Overscaling a small-scale cell gives a false sense of precision.</li>
+                            <li>Spot soundings and isolated dangers not shown because the display category is too low.</li>
+                            <li>Radar overlay misaligned or the GNSS position jumping: cross-check visually and by radar.</li>
+                            <li>Updates or permits out of date; manual updates for T&P not applied.</li></ul></div>
+                    </div>}
+                    {s.view === 'quiz' && <LnQuiz title="ECDIS quiz" make={() => { const x = EC_QUIZ[crRnd(EC_QUIZ.length)]; return { q: x[0], opts: crShuffle([x[1], ...x[2]]), ans: x[1] }; }} />}
+                </div>
+            );
+        }
+
+        // ===== Signals: code flags, phonetic alphabet, Morse =====
+        const SG_KEY = 'tfm_ln_signals_v1';
+        const SG_DEF = () => ({ view: 'flags', sel: 'A', text: 'SOS' });
+        const SG_MEAN = {
+            A: 'I have a diver down; keep well clear at slow speed.', B: 'I am taking in, discharging or carrying dangerous goods.', C: 'Affirmative.', D: 'Keep clear of me; I am manoeuvring with difficulty.', E: 'I am altering my course to starboard.',
+            F: 'I am disabled; communicate with me.', G: 'I require a pilot. (Fishing vessels: I am hauling nets.)', H: 'I have a pilot on board.', I: 'I am altering my course to port.', J: 'I am on fire and have dangerous cargo on board: keep well clear of me. (Or: I am leaking dangerous cargo.)',
+            K: 'I wish to communicate with you.', L: 'You should stop your vessel instantly.', M: 'My vessel is stopped and making no way through the water.', N: 'Negative.', O: 'Man overboard.',
+            P: 'In harbour: all persons should report on board as the vessel is about to proceed to sea. At sea (fishing vessels): my nets have come fast on an obstruction.', Q: 'My vessel is healthy and I request free pratique.', R: 'No single-letter meaning in the Code; used as "received" in signalling procedure.', S: 'I am operating astern propulsion.', T: 'Keep clear of me; I am engaged in pair trawling.',
+            U: 'You are running into danger.', V: 'I require assistance.', W: 'I require medical assistance.', X: 'Stop carrying out your intentions and watch for my signals.', Y: 'I am dragging my anchor.', Z: 'I require a tug. (Fishing vessels: I am shooting nets.)'
+        };
+        const SG_PHON = { A: 'Alfa', B: 'Bravo', C: 'Charlie', D: 'Delta', E: 'Echo', F: 'Foxtrot', G: 'Golf', H: 'Hotel', I: 'India', J: 'Juliett', K: 'Kilo', L: 'Lima', M: 'Mike', N: 'November', O: 'Oscar', P: 'Papa', Q: 'Quebec', R: 'Romeo', S: 'Sierra', T: 'Tango', U: 'Uniform', V: 'Victor', W: 'Whiskey', X: 'X-ray', Y: 'Yankee', Z: 'Zulu' };
+        const SG_MORSE = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..', 0: '-----', 1: '.----', 2: '..---', 3: '...--', 4: '....-', 5: '.....', 6: '-....', 7: '--...', 8: '---..', 9: '----.' };
+        const SG_NUM = { 0: 'Nadazero', 1: 'Unaone', 2: 'Bissotwo', 3: 'Terrathree', 4: 'Kartefour', 5: 'Pantafive', 6: 'Soxisix', 7: 'Setteseven', 8: 'Oktoeight', 9: 'Novenine' };
+        const FC = { y: '#facc15', b: '#1d4ed8', r: '#dc2626', w: '#ffffff', k: '#111111' };
+        function SgFlag({ l, w = 90 }) {
+            const W = 90, H = 60;
+            const R = (x, y, ww, hh, c, k) => <rect key={k} x={x} y={y} width={ww} height={hh} fill={FC[c]} />;
+            const P = (d, c, k) => <path key={k} d={d} fill={FC[c]} />;
+            const hs = (cs) => cs.map((c, i) => R(0, i * H / cs.length, W, H / cs.length + 0.3, c, i)); // horizontal stripes
+            const vs = (cs) => cs.map((c, i) => R(i * W / cs.length, 0, W / cs.length + 0.3, H, c, i)); // vertical stripes
+            const quad = (a, b, c, d) => [R(0, 0, 45, 30, a, 1), R(45, 0, 45, 30, b, 2), R(0, 30, 45, 30, c, 3), R(45, 30, 45, 30, d, 4)];
+            const D = {
+                A: [R(0, 0, 45, 60, 'w', 1), P('M45 0 L90 0 L68 30 L90 60 L45 60 Z', 'b', 2)], B: [P('M0 0 L90 0 L68 30 L90 60 L0 60 Z', 'r', 1)],
+                C: hs(['b', 'w', 'r', 'w', 'b']), D: [R(0, 0, 90, 60, 'y', 1), R(0, 15, 90, 30, 'b', 2)], E: hs(['b', 'r']), F: [R(0, 0, 90, 60, 'w', 1), P('M45 0 L90 30 L45 60 L0 30 Z', 'r', 2)],
+                G: vs(['y', 'b', 'y', 'b', 'y', 'b']), H: vs(['w', 'r']), I: [R(0, 0, 90, 60, 'y', 1), <circle key="2" cx="45" cy="30" r="15" fill={FC.k} />], J: hs(['b', 'w', 'b']),
+                K: vs(['y', 'b']), L: quad('y', 'k', 'k', 'y'), M: [R(0, 0, 90, 60, 'b', 1), <path key="2" d="M0 0 L90 60 M90 0 L0 60" stroke={FC.w} strokeWidth="12" />],
+                N: Array.from({ length: 16 }, (_, i) => R((i % 4) * 22.5, Math.floor(i / 4) * 15, 22.8, 15.3, ((i % 4) + Math.floor(i / 4)) % 2 ? 'w' : 'b', i)),
+                O: [P('M0 0 L0 60 L90 60 Z', 'y', 1), P('M0 0 L90 0 L90 60 Z', 'r', 2)], P: [R(0, 0, 90, 60, 'b', 1), R(30, 20, 30, 20, 'w', 2)], Q: [R(0, 0, 90, 60, 'y', 1)],
+                R: [R(0, 0, 90, 60, 'r', 1), R(39, 0, 12, 60, 'y', 2), R(0, 24, 90, 12, 'y', 3)], S: [R(0, 0, 90, 60, 'w', 1), R(30, 20, 30, 20, 'b', 2)], T: vs(['r', 'w', 'b']),
+                U: quad('r', 'w', 'w', 'r'), V: [R(0, 0, 90, 60, 'w', 1), <path key="2" d="M0 0 L90 60 M90 0 L0 60" stroke={FC.r} strokeWidth="12" />], W: [R(0, 0, 90, 60, 'b', 1), R(12, 10, 66, 40, 'w', 2), R(28, 20, 34, 20, 'r', 3)],
+                X: [R(0, 0, 90, 60, 'w', 1), R(39, 0, 12, 60, 'b', 2), R(0, 24, 90, 12, 'b', 3)], Y: [R(0, 0, 90, 60, 'y', 1), ...[-60, -36, -12, 12, 36, 60, 84].map((o, i) => <path key={'y' + i} d={`M${o} 0 L${o + 12} 0 L${o + 72} 60 L${o + 60} 60 Z`} fill={FC.r} />)],
+                Z: [P('M0 0 L90 0 L45 30 Z', 'y', 1), P('M0 0 L45 30 L0 60 Z', 'k', 2), P('M0 60 L45 30 L90 60 Z', 'r', 3), P('M90 0 L90 60 L45 30 Z', 'b', 4)]
+            };
+            return <svg className="sg-flag" viewBox={`0 0 ${W} ${H}`} width={w} role="img" aria-label={'Flag ' + l}><defs><clipPath id={'sgc' + l}><path d={l === 'A' || l === 'B' ? 'M0 0 L90 0 L68 30 L90 60 L0 60 Z' : 'M0 0 H90 V60 H0 Z'} /></clipPath></defs><g clipPath={`url(#sgc${l})`}>{D[l]}</g><path d={l === 'A' || l === 'B' ? 'M0 0 L90 0 L68 30 L90 60 L0 60 Z' : 'M0 0 H90 V60 H0 Z'} className="sg-edge" /></svg>;
+        }
+        function sgMorsePlay(text, onLamp) {
+            const ac = snCtx(); if (!ac) return () => {};
+            const u = 0.085; let t = ac.currentTime + 0.1; const t0 = t; const segs = [];
+            const g = ac.createGain(); g.gain.value = 0; g.connect(ac.destination); const o = ac.createOscillator(); o.frequency.value = 700; o.connect(g); o.start();
+            text.toUpperCase().split('').forEach((ch) => {
+                if (ch === ' ') { t += u * 4; return; } const m = SG_MORSE[ch]; if (!m) return;
+                m.split('').forEach((sym) => { const d = sym === '.' ? u : u * 3; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.25, t + 0.005); g.gain.setValueAtTime(0.25, t + d - 0.005); g.gain.linearRampToValueAtTime(0, t + d); segs.push([t - t0, d]); t += d + u; });
+                t += u * 2;
+            });
+            o.stop(t + 0.1);
+            const tm = segs.flatMap(([st, d]) => [setTimeout(() => onLamp(true), st * 1000 + 100), setTimeout(() => onLamp(false), (st + d) * 1000 + 100)]);
+            const end = setTimeout(() => onLamp(null), (t - t0) * 1000 + 200);
+            return () => { try { o.stop(); g.disconnect(); } catch (e) {} tm.forEach(clearTimeout); clearTimeout(end); onLamp(null); };
+        }
+        function SgMorseBtn({ text, onLamp }) {
+            const [on, setOn] = useState(false); const st = useRef(null);
+            useEffect(() => () => st.current && st.current(), []);
+            return <button type="button" className={'btn-ghost sn-btn' + (on ? ' on' : '')} onClick={() => { if (on) { st.current && st.current(); setOn(false); return; } setOn(true); st.current = sgMorsePlay(text, (v) => { if (v === null) { setOn(false); onLamp && onLamp(false); } else onLamp && onLamp(v); }); }}>{on ? '■ Stop' : '▶ Play Morse'}</button>;
+        }
+        const SG_LET = Object.keys(SG_MEAN);
+        function SignalsTab() {
+            const [s, , set] = useErStore(SG_KEY, SG_DEF);
+            const [lamp, setLamp] = useState(false);
+            const L = SG_LET.includes(s.sel) ? s.sel : 'A';
+            const txt = (s.text || '').toUpperCase().replace(/[^A-Z0-9 ]/g, '');
+            const makeQ = () => {
+                const k = crRnd(4), l = SG_LET[crRnd(26)];
+                if (k === 0) return { q: 'What does this flag mean as a single-letter signal?', pic: <SgFlag l={l} w={160} />, opts: lnPick(SG_LET.map((x) => SG_MEAN[x]), SG_MEAN[l]), ans: SG_MEAN[l], exp: 'Flag ' + l + ' (' + SG_PHON[l] + ').' };
+                if (k === 1) return { q: 'Which letter is this flag?', pic: <SgFlag l={l} w={160} />, opts: lnPick(SG_LET.map((x) => x + ' ' + SG_PHON[x]), l + ' ' + SG_PHON[l]), ans: l + ' ' + SG_PHON[l], exp: SG_MEAN[l] };
+                if (k === 2) { const m = l === 'R' ? 'O' : l; return { q: 'Which flag means: ' + SG_MEAN[m], opts: lnPick(SG_LET.map((x) => x + ' ' + SG_PHON[x]), m + ' ' + SG_PHON[m]), ans: m + ' ' + SG_PHON[m], pic: null }; }
+                return { q: 'Which letter is this in Morse?', pic: <div className="sg-mq"><b>{SG_MORSE[l].replace(/\./g, '•').replace(/-/g, '—')}</b><SgMorseBtn text={l} /></div>, opts: lnPick(SG_LET, l), ans: l, exp: SG_PHON[l] + ': ' + SG_MORSE[l] };
+            };
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">Signals</h2>
+                    <ErTabs tabs={[['flags', 'Code flags'], ['morse', 'Morse and phonetic'], ['two', 'Common signals'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'flags' && <div className="cx-two">
+                        <div className="card cx-card"><div className="sg-grid">{SG_LET.map((l) => <button key={l} type="button" className={'sg-tile' + (L === l ? ' on' : '')} onClick={() => set('sel')(l)}><SgFlag l={l} w={54} /><b>{l}</b></button>)}</div></div>
+                        <div className="card cx-card">
+                            <div className="sg-big"><SgFlag l={L} w={200} /><div><div className="sg-letter">{L}</div><div className="sg-ph">{SG_PHON[L]}</div><div className="sg-mo">{SG_MORSE[L].replace(/\./g, '•').replace(/-/g, '—')}</div></div></div>
+                            <p className="cr-p" style={{ fontSize: 15 }}>{SG_MEAN[L]}</p>
+                            <div className="cx-btns"><SgMorseBtn text={L} onLamp={setLamp} /><span className={'sn-lamp' + (lamp ? ' on' : '')} /></div>
+                            <div className="cx-hint">International Code of Signals (1969, amended). Single-letter signals are urgent or very common. The same letters may be sent by flashing light or sound in Morse; sound signals in restricted visibility follow the COLREGs.</div>
+                        </div>
+                    </div>}
+                    {s.view === 'morse' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <CxField label="Text to send" value={s.text} onChange={set('text')} type="text" />
+                            <div className="sg-out">{txt.split('').map((c, i) => c === ' ' ? <span key={i} className="sp" /> : <span key={i}><b>{c}</b><small>{(SG_MORSE[c] || '').replace(/\./g, '•').replace(/-/g, '—')}</small></span>)}</div>
+                            <div className="cx-btns"><SgMorseBtn text={txt} onLamp={setLamp} /><span className={'sn-lamp big' + (lamp ? ' on' : '')} /></div>
+                            <div className="cx-hint">Dash = 3 dots; gap within a letter 1 dot, between letters 3, between words 7. Signalling lamp speed is usually about 8 words per minute; SOS is sent as one character.</div>
+                        </div>
+                        <div className="card cx-card"><table className="bw-steps er-pt"><thead><tr><th>Letter</th><th>Phonetic</th><th>Morse</th><th>Letter</th><th>Phonetic</th><th>Morse</th></tr></thead><tbody>{Array.from({ length: 18 }, (_, i) => { const a = Object.keys(SG_MORSE)[i], b = Object.keys(SG_MORSE)[i + 18]; const ph = (k) => SG_PHON[k] || SG_NUM[k]; return <tr key={i}><td><b>{a}</b></td><td>{ph(a)}</td><td className="sg-mc">{SG_MORSE[a].replace(/\./g, '•').replace(/-/g, '—')}</td><td><b>{b}</b></td><td>{b ? ph(b) : ''}</td><td className="sg-mc">{b ? SG_MORSE[b].replace(/\./g, '•').replace(/-/g, '—') : ''}</td></tr>; })}</tbody></table></div>
+                    </div>}
+                    {s.view === 'two' && <div className="card cx-card"><table className="bw-steps er-pt"><thead><tr><th>Signal</th><th>Meaning</th></tr></thead><tbody>
+                        {[['NC', 'I am in distress and require immediate assistance.'], ['AC', 'I am abandoning my vessel.'], ['AN', 'I need a doctor.'], ['CB', 'I require immediate assistance.'], ['DV', 'I am drifting.'], ['EF', 'SOS/MAYDAY has been cancelled.'], ['GW', 'Man overboard; please take action to pick him up.'], ['NF', 'You are running into danger.'], ['PD', 'Your navigation lights are not visible.'], ['QD', 'I am going ahead.'], ['QT', 'I am going astern.'], ['QQ', 'I require health clearance.'], ['RU', 'Keep clear of me; I am manoeuvring with difficulty.'], ['SO', 'You should stop your vessel instantly.'], ['UM', 'The harbour is closed to traffic.'], ['UP', 'Permission urgently requested to enter harbour; I have an emergency.'], ['YU', 'I am going to communicate with your station by means of the International Code of Signals.'], ['Answering pennant', 'Hoisted close up: signal understood. At the dip: signal seen.']].map(([a, b]) => <tr key={a}><td><b>{a}</b></td><td>{b}</td></tr>)}
+                    </tbody></table><div className="cx-hint">Check the ship's copy of the International Code of Signals (and the Medical section) before use; meanings shown are from the general section.</div></div>}
+                    {s.view === 'quiz' && <LnQuiz title="Signals quiz" make={makeQ} />}
+                </div>
+            );
+        }
+
+        // ===== Passage planning: appraisal, planning, execution, monitoring, parallel indexing =====
+        const PP_KEY = 'tfm_ln_pp_v1';
+        const PP_DEF = () => ({ view: 'apem', done: {}, crs: '045', pi: '1.5', side: 's', xte: '0', head: 'n' });
+        const PP_STEPS = [
+            ['Appraisal', 'Gather all the information for the whole voyage, berth to berth.', ['Charts (ENC/paper) up to date, largest scale for the route', 'Sailing Directions, Admiralty List of Lights, List of Radio Signals, tide tables and tidal stream atlases', 'Notices to Mariners, T&P notices, NAVAREA, NAVTEX and coastal warnings', 'Ocean Passages for the World, routeing charts, climate and weather routeing', 'Ship condition: draft, trim, stability, UKC policy, air draft, manoeuvring data, defects', 'Port information, pilotage, VTS, reporting systems, ECAs and special areas', 'Load line zones, ice, piracy and security advice, war risk areas', 'Crew experience, hours of rest and workload']],
+            ['Planning', 'Mark the whole plan on the chart or ECDIS before departure.', ['Courses, waypoints, distances and wheel over positions', 'Safe distance off and no-go areas shaded; safety contour and safety depth', 'Margins of safety and cross track limits for each leg', 'Parallel indexing, clearing bearings and ranges, leading lines', 'Tidal windows, UKC and air draft checks at critical points', 'Abort points and points of no return; contingency anchorages and emergency plans', 'Reporting points, VTS and pilot boarding positions, charts and ENC change points', 'Speed changes, engine readiness, bridge manning levels for each stage', 'Master approves; all bridge officers read and sign the plan']],
+            ['Execution', 'Carry out the plan, adjusting to the actual conditions.', ['ETAs for tidal windows, daylight, pilot and berth', 'Weather and sea state, visibility, traffic density', 'Bridge manning and engine readiness as planned for each stage', 'Brief the bridge team before critical passages', 'Check equipment: radars, ECDIS, gyro and magnetic compass, steering, communications', 'Deviation from the plan only with the Master\'s approval; amend and re-brief']],
+            ['Monitoring', 'Check the ship\'s progress against the plan continuously.', ['Fix frequency suited to the area; use more than one method', 'Independent checks of GNSS by radar and visual fixes', 'Parallel indexing and clearing bearings watched on the radar', 'Cross track error and ETA to the next waypoint', 'Echo sounder against charted depths', 'Compass error checked every watch and after large alterations', 'Log book entries: positions, alterations, events']]
+        ];
+        function PpPiDiagram({ crs, pi, side, xte, head }) {
+            const W = 360, c = 180, R = 160, rng = 3; // 3 NM range
+            const k = R / rng;
+            const rot = head === 'h' ? -crs : 0; // head-up rotates so own course is up
+            const tr = (x, y) => { const a = rot * AD; return [c + (x * Math.cos(a) - y * Math.sin(a)) * k, c - (x * Math.sin(a) + y * Math.cos(a)) * k]; };
+            const u = [Math.sin(crs * AD), Math.cos(crs * AD)], n = [Math.cos(crs * AD), -Math.sin(crs * AD)]; // n: starboard normal
+            const sg = side === 's' ? 1 : -1;
+            // object lies pi NM off the track; own ship is xte NM off (positive = starboard)
+            const along = 1.2; // object 1.2 NM ahead
+            const objRel = [u[0] * along + n[0] * (sg * pi - xte), u[1] * along + n[1] * (sg * pi - xte)];
+            const piA = [n[0] * sg * pi - u[0] * 4, n[1] * sg * pi - u[1] * 4], piB = [n[0] * sg * pi + u[0] * 4, n[1] * sg * pi + u[1] * 4];
+            const [ox, oy] = tr(...objRel), [ax, ay] = tr(...piA), [bx, by] = tr(...piB);
+            const [hx, hy] = tr(u[0] * 3, u[1] * 3);
+            const off = Math.abs(xte) > 0.05;
+            return (
+                <svg className="pp-ppi" viewBox={`0 -24 ${W} ${W + 48}`} role="img" aria-label="Parallel index on radar">
+                    <defs><clipPath id="ppC"><circle cx={c} cy={c} r={R} /></clipPath></defs>
+                    <circle cx={c} cy={c} r={R} className="gm-scr" />
+                    {[1, 2].map((r) => <circle key={r} cx={c} cy={c} r={r * k} className="gm-rr" />)}
+                    <g clipPath="url(#ppC)">
+                        <line x1={c} y1={c} x2={hx} y2={hy} className="pp-hl" />
+                        <line x1={ax} y1={ay} x2={bx} y2={by} className="pp-pi" />
+                        <path d={`M${ox - 9} ${oy - 4} q5 -9 12 -4 q7 2 6 8 q-6 6 -12 4 q-6 -2 -6 -8 z`} className="pp-echo" />
+                    </g>
+                    <circle cx={c} cy={c} r="3.5" className="gm-own" />
+                    <text x="0" y="-8" className="gm-t">{head === 'h' ? 'Head up' : 'North up'}, 3 NM range, rings 1 NM</text>
+                    <text x="0" y={W + 16} className="gm-t b">{off ? `Echo is ${Math.abs(xte).toFixed(2)} NM ${(xte > 0) === (sg > 0) ? 'inside' : 'outside'} the PI line` : 'Echo on the PI line: on track'}</text>
+                </svg>
+            );
+        }
+        const PP_QUIZ = [
+            ['The four stages of passage planning (IMO A.893(21)) are', 'Appraisal, planning, execution, monitoring', ['Briefing, planning, steering, reporting', 'Charting, plotting, fixing, logging', 'Departure, ocean, coastal, arrival']],
+            ['A passage plan covers', 'Berth to berth, including pilotage waters', ['Only the ocean passage', 'Pilot station to pilot station', 'Only coastal waters']],
+            ['A parallel index line is drawn', 'Parallel to the planned track at the charted passing distance of a radar target', ['Through the radar target at right angles to the track', 'Along the heading line', 'From the wheel over point to the target']],
+            ['With a starboard-side PI, the echo moves inside the PI line (towards the heading line). The ship is', 'Set to starboard, towards the object', ['Set to port, away from the object', 'Exactly on track', 'Making too much speed']],
+            ['An abort point is', 'The last point where the ship can safely abandon the manoeuvre', ['The point where the pilot boards', 'The wheel over position', 'The end of the passage']],
+            ['Who approves the passage plan?', 'The Master', ['The OOW', 'The pilot', 'The company DPA']],
+            ['Clearing bearings are used to', 'Keep the ship clear of a danger using a bearing limit on a charted object', ['Find compass error', 'Measure speed made good', 'Plot AIS targets']],
+            ['A point of no return is', 'The point after which the ship is committed and cannot turn back or stop', ['The furthest point from port', 'Any waypoint', 'The pilot disembarkation point']]
+        ];
+        function PassageTab() {
+            const [s, setS, set] = useErStore(PP_KEY, PP_DEF);
+            const tog = (id) => setS((o) => ({ ...o, done: { ...(o.done || {}), [id]: !(o.done || {})[id] } }));
+            const crs = anrm(pn(s.crs) || 0), pi = Math.max(0.1, pn(s.pi) || 1.5), xte = pn(s.xte) || 0;
+            const sg = s.side === 's' ? 1 : -1;
+            const verdict = Math.abs(xte) < 0.05 ? 'On track' : (xte > 0 ? 'Set to starboard of the track' : 'Set to port of the track');
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">Passage Planning</h2>
+                    <ErTabs tabs={[['apem', 'Appraisal to monitoring'], ['pi', 'Parallel indexing'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'apem' && <div className="pp-grid">{PP_STEPS.map(([t, d, items], si) => { const n = items.filter((_, i) => (s.done || {})[si + '-' + i]).length; return (
+                        <div key={t} className="card cx-card">
+                            <div className="pp-h"><span className="pp-n">{si + 1}</span><div><div className="card-title" style={{ margin: 0 }}>{t}</div><small>{d}</small></div><span className="pp-c">{n}/{items.length}</span></div>
+                            <div className="pp-bar"><i style={{ width: (n / items.length * 100) + '%' }} /></div>
+                            {items.map((it, i) => <label key={i} className="pp-item"><input type="checkbox" checked={!!(s.done || {})[si + '-' + i]} onChange={() => tog(si + '-' + i)} /><span>{it}</span></label>)}
+                        </div>); })}
+                        <div className="cx-btns" style={{ gridColumn: '1 / -1' }}><button type="button" className="btn-ghost" onClick={() => set('done')({})}>Clear all ticks</button><span className="cx-hint">IMO Resolution A.893(21), SOLAS V/34, STCW Code A-VIII/2 and the Bridge Procedures Guide. Ticks are saved on this device for your next passage.</span></div>
+                    </div>}
+                    {s.view === 'pi' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <PpPiDiagram crs={crs} pi={pi} side={s.side} xte={xte} head={s.head} />
+                            <label className="input-label">Cross track error now: {Math.abs(xte).toFixed(2)} NM {xte > 0 ? 'to starboard' : xte < 0 ? 'to port' : ''}</label>
+                            <input type="range" min="-0.8" max="0.8" step="0.05" value={xte} onChange={(e) => set('xte')(e.target.value)} className="cr-range" aria-label="Cross track error" />
+                            <div className={'cx-status ' + (Math.abs(xte) < 0.05 ? 'ok' : 'bad')}>{verdict}. {Math.abs(xte) >= 0.05 ? `Alter ${xte > 0 ? 'to port' : 'to starboard'} to regain the track.` : ''}</div>
+                        </div>
+                        <div className="card cx-card">
+                            <div className="cx-row"><CxField label="Planned course (°T)" value={s.crs} onChange={set('crs')} /><CxField label="PI distance (NM)" value={s.pi} onChange={set('pi')} /><ErSel label="Object on" value={s.side} onChange={set('side')} opts={[['s', 'Starboard side'], ['p', 'Port side']]} /></div>
+                            <ErTabs tabs={[['n', 'North up'], ['h', 'Head up']]} value={s.head} onChange={set('head')} />
+                            <ol className="cr-ol" style={{ marginTop: 10 }}>
+                                <li>On the chart, measure the passing distance from the planned track to a good radar target (a small, steep, charted point). This is the PI distance.</li>
+                                <li>On the radar (sea or ground stabilised, north up or course up), set an index line parallel to the course at that distance, on the same side.</li>
+                                <li>While on track the echo slides along the PI line. If it moves inside (towards your heading line) you are being set towards it; outside, away from it.</li>
+                                <li>Add marks on the PI line for wheel over and abort points, and a second PI for the next leg.</li></ol>
+                            <div className="cx-hint">PI works independently of GNSS and gyro errors in position, so it is the best real-time check in pilotage waters. Recheck the PI distance whenever the course changes.</div>
+                        </div>
+                    </div>}
+                    {s.view === 'quiz' && <LnQuiz title="Passage planning quiz" make={() => { const x = PP_QUIZ[crRnd(PP_QUIZ.length)]; return { q: x[0], opts: crShuffle([x[1], ...x[2]]), ans: x[1] }; }} />}
+                </div>
+            );
+        }
+
+        // ===== Radar and ARPA =====
+        const RA_KEY = 'tfm_ln_radar_v1';
+        const RA_DEF = () => ({ view: 'vec', mode: 'rel', stab: 'sea', oc: '000', os: '12', tb: '045', tr: '6', tc: '270', ts: '10', set: '090', drift: '2', vt: '12' });
+        const RA_ECHO = [
+            ['Side lobe echoes', 'Energy in the small side lobes of the beam returns from a strong, close target.', 'An arc or ring of echoes at the same range as the real target, either side of it.', 'Reduce gain or sea clutter; they vanish at longer range.'],
+            ['Multiple echoes', 'The pulse bounces between own ship and a large close target (for example a ship alongside).', 'Echoes on the same bearing at 2, 3 times the true range, getting weaker.', 'Reduce gain; they disappear as the range opens.'],
+            ['Indirect (false) echoes', 'The beam reflects off own ship\'s structure (mast, funnel) to a target.', 'An echo on the bearing of the obstruction at the true range, often in a shadow sector.', 'Know the ship\'s blind sectors; the echo moves oddly.'],
+            ['Second trace echoes', 'In super refraction a target beyond the range of one pulse returns after the next pulse.', 'Distorted coastlines or targets at a wrong, short range.', 'Change the range scale (PRF): the echo jumps.'],
+            ['Blind and shadow sectors', 'Masts, funnels and cranes block the beam.', 'No echoes in a fixed sector; small targets missed.', 'Record them on a diagram by the radar; alter course occasionally to look.'],
+            ['Interference', 'Another radar on the same band.', 'Spiral or curved dotted lines.', 'Interference rejection on.'],
+            ['Sea and rain clutter', 'Returns from waves near the ship and from rain or snow.', 'Bright mass around own ship or in rain areas, hiding small targets.', 'Anti-clutter sea and rain carefully; S-band sees better through rain.']
+        ];
+        const RA_QUIZ = [
+            ['Which radar band is better for detecting targets in heavy rain?', 'S-band (10 cm, 3 GHz)', ['X-band (3 cm, 9 GHz)', 'Both are the same', 'Neither works']],
+            ['A SART is shown on', 'X-band radar only', ['S-band radar only', 'Both bands', 'ECDIS only']],
+            ['For collision avoidance, ARPA true vectors should be', 'Sea stabilised', ['Ground stabilised', 'Either, no difference', 'Relative']],
+            ['If the speed log input is wrong, which is still correct?', 'CPA and TCPA (relative motion)', ['True course of targets', 'True speed of targets', 'Target aspect']],
+            ['ARPA trend after about 1 minute, full accuracy after about', '3 minutes', ['30 seconds', '10 minutes', '6 minutes']],
+            ['Target swap is most likely when', 'Two tracked targets pass close to each other', ['The range scale is changed', 'Gain is reduced', 'Own ship alters course']],
+            ['Echoes repeated on the same bearing at 2 and 3 times the range are', 'Multiple echoes', ['Side lobe echoes', 'Second trace echoes', 'Interference']],
+            ['Relative vectors show directly', 'Whether a target will pass close (risk of collision)', ['The target\'s heading', 'The target\'s speed through the water', 'Set and drift']],
+            ['A trial manoeuvre on ARPA', 'Simulates the effect of own ship\'s planned alteration on CPA', ['Alters the autopilot', 'Acquires new targets', 'Changes the stabilisation']],
+            ['Changing the range scale makes a suspected second trace echo', 'Jump or change shape', ['Stay exactly where it is', 'Become brighter', 'Disappear always']]
+        ];
+        function RaVectors({ s }) {
+            const W = 400, c = 200, sc = 22; // px per NM
+            const v = (crs, spd) => [spd * Math.sin(crs * AD), spd * Math.cos(crs * AD)];
+            const t = 0.2; // 12 minute vectors
+            const Vo = v(pn(s.oc) || 0, pn(s.os) || 0), Vt = v(pn(s.tc) || 0, pn(s.ts) || 0), Vc = v(pn(s.set) || 0, pn(s.drift) || 0);
+            const ground = s.stab === 'gnd';
+            const own = ground ? [Vo[0] + Vc[0], Vo[1] + Vc[1]] : Vo, tgt = ground ? [Vt[0] + Vc[0], Vt[1] + Vc[1]] : Vt;
+            const rel = [Vt[0] - Vo[0], Vt[1] - Vo[1]];
+            const tb = pn(s.tb) || 0, trg = pn(s.tr) || 0; const P0 = [trg * Math.sin(tb * AD), trg * Math.cos(tb * AD)];
+            const X = (p) => [c + p[0] * sc, c - p[1] * sc];
+            const cpa = rpCpa(P0, rel); const cp = X(cpa.pt);
+            const arrow = (from, d, cls) => { const [x1, y1] = X(from), [x2, y2] = X([from[0] + d[0] * t, from[1] + d[1] * t]); return <line x1={x1} y1={y1} x2={x2} y2={y2} className={cls} markerEnd="url(#raA)" />; };
+            const [tx, ty] = X(P0);
+            const trails = Array.from({ length: 5 }, (_, i) => { const dt = -(i + 1) * 0.05; const d = s.mode === 'rel' ? rel : tgt; return X([P0[0] + d[0] * dt, P0[1] + d[1] * dt]); });
+            const ownTr = s.mode === 'true' ? Array.from({ length: 5 }, (_, i) => { const dt = -(i + 1) * 0.05; return X([own[0] * dt, own[1] * dt]); }) : [];
+            return (
+                <svg className="pp-ppi" viewBox={`0 -24 ${W} ${W + 48}`} role="img" aria-label="ARPA vectors">
+                    <defs><clipPath id="raC"><circle cx={c} cy={c} r="190" /></clipPath><marker id="raA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7dd3fc" /></marker></defs>
+                    <circle cx={c} cy={c} r={190} className="gm-scr" />
+                    {[2, 4, 6, 8].map((r) => <circle key={r} cx={c} cy={c} r={r * sc} className="gm-rr" />)}
+                    <g clipPath="url(#raC)">{trails.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={2.2 - i * 0.3} className="ra-trail" />)}</g>
+                    {ownTr.map(([x, y], i) => <circle key={'o' + i} cx={x} cy={y} r={2.2 - i * 0.3} className="ra-trail" />)}
+                    {s.mode === 'rel' && <line x1={tx} y1={ty} x2={cp[0]} y2={cp[1]} className="ra-ext" />}
+                    {s.mode === 'rel' && cpa.t > 0 && <circle cx={cp[0]} cy={cp[1]} r="4" className="ra-cpa" />}
+                    {s.mode === 'rel' ? arrow(P0, rel, 'ra-vec') : arrow(P0, tgt, 'ra-vec')}
+                    {s.mode === 'true' && arrow([0, 0], own, 'ra-vec own')}
+                    <path d={`M${c} ${c - 9} L${c + 5} ${c + 6} L${c - 5} ${c + 6} Z`} transform={`rotate(${pn(s.oc) || 0} ${c} ${c})`} className="ra-ownsh" />
+                    <circle cx={tx} cy={ty} r="5" className="ra-tgt" />
+                    <text x="0" y="-8" className="gm-t">{s.mode === 'rel' ? 'Relative vectors and trails' : 'True vectors and trails, ' + (ground ? 'ground' : 'sea') + ' stabilised'}, 12 min, rings 2 NM</text>
+                    <text x="0" y={W + 18} className="gm-t b">CPA {cpa.t > 0 ? cpa.d.toFixed(2) + ' NM in ' + (cpa.t * 60).toFixed(0) + ' min' : 'passed, opening'}</text>
+                </svg>
+            );
+        }
+        function RadarTab() {
+            const [s, , set] = useErStore(RA_KEY, RA_DEF);
+            const Vt = [pn(s.ts) * Math.sin(pn(s.tc) * AD), pn(s.ts) * Math.cos(pn(s.tc) * AD)], Vc = [pn(s.drift) * Math.sin(pn(s.set) * AD), pn(s.drift) * Math.cos(pn(s.set) * AD)];
+            const gT = [Vt[0] + Vc[0], Vt[1] + Vc[1]], gC = anrm(Math.atan2(gT[0], gT[1]) / AD);
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">Radar and ARPA</h2>
+                    <ErTabs tabs={[['vec', 'Relative and true vectors'], ['bands', 'X and S band'], ['echo', 'False echoes'], ['arpa', 'ARPA use and limits'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'vec' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <div className="cx-btns" style={{ marginTop: 0 }}><ErTabs tabs={[['rel', 'Relative'], ['true', 'True']]} value={s.mode} onChange={set('mode')} />{s.mode === 'true' && <ErTabs tabs={[['sea', 'Sea stabilised'], ['gnd', 'Ground stabilised']]} value={s.stab} onChange={set('stab')} />}</div>
+                            <RaVectors s={s} />
+                        </div>
+                        <div className="card cx-card">
+                            <div className="cx-row"><CxField label="Own course (°)" value={s.oc} onChange={set('oc')} /><CxField label="Own speed (kn)" value={s.os} onChange={set('os')} /></div>
+                            <div className="cx-row"><CxField label="Target bearing (°T)" value={s.tb} onChange={set('tb')} /><CxField label="Target range (NM)" value={s.tr} onChange={set('tr')} /></div>
+                            <div className="cx-row"><CxField label="Target heading (°)" value={s.tc} onChange={set('tc')} /><CxField label="Target speed through water (kn)" value={s.ts} onChange={set('ts')} /></div>
+                            <div className="cx-row"><CxField label="Current set (°)" value={s.set} onChange={set('set')} /><CxField label="Drift (kn)" value={s.drift} onChange={set('drift')} /></div>
+                            <ul className="cr-ul">
+                                <li><b>Relative</b> vectors point along the line the target moves relative to you: if the extended vector passes close to own ship there is risk of collision. Current does not change relative motion.</li>
+                                <li><b>True, sea stabilised</b>: the target's heading and speed through the water, so its aspect (which side you see, which lights) is right. Use this for collision avoidance.</li>
+                                <li><b>True, ground stabilised</b>: this target shows course over ground {bZ(gC)} at {Math.hypot(...gT).toFixed(1)} kn instead of heading {bZ(pn(s.tc))} at {cxF(pn(s.ts), 1)} kn. With current, the aspect is wrong and a stationary target in a tide shows a vector; use for navigation, not for COLREG decisions.</li>
+                            </ul>
+                        </div>
+                    </div>}
+                    {s.view === 'bands' && <div className="card cx-card"><table className="bw-steps er-pt"><thead><tr><th /><th>X-band</th><th>S-band</th></tr></thead><tbody>
+                        {[['Wavelength, frequency', '3 cm, about 9.4 GHz', '10 cm, about 3 GHz'], ['Beam and resolution', 'Narrower beam, better bearing and range discrimination, sharper picture', 'Wider beam, coarser picture'], ['Rain and sea clutter', 'Affected more', 'Sees through rain and clutter better'], ['Long range detection', 'Good for small targets at close and medium range', 'Better at long range and in bad weather'], ['SART', 'Responds', 'Does not respond'], ['Racons', 'Most racons respond', 'Many racons respond (dual band)'], ['Typical use', 'Coastal, pilotage, small craft, ice', 'Ocean, heavy weather, anti-collision at range']].map((r) => <tr key={r[0]}><td><b>{r[0]}</b></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}
+                    </tbody></table><div className="cx-hint">SOLAS V/19: ships of 3000 GT and over carry two radars, one of them X-band, plus ARPA (automatic tracking aid on smaller ships). Radar horizon about 2.21 (√h antenna + √h target) NM: see Light Ranges.</div></div>}
+                    {s.view === 'echo' && <div className="card cx-card"><div className="bw-scroll"><table className="bw-steps er-pt"><thead><tr><th>Echo</th><th>Cause</th><th>How it looks</th><th>What to do</th></tr></thead><tbody>{RA_ECHO.map((r) => <tr key={r[0]}><td><b>{r[0]}</b></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody></table></div></div>}
+                    {s.view === 'arpa' && <div className="cx-two">
+                        <div className="card cx-card"><div className="card-title">Using ARPA</div><ul className="cr-ul">
+                            <li>Acquire early: manual acquisition for important targets, auto acquisition zones as an aid only.</li>
+                            <li>Trend after about 1 minute, full accuracy after about 3 minutes of steady tracking. After own ship alters, wait again before trusting vectors.</li>
+                            <li>Set CPA and TCPA limits to the master's standing orders; the alarm is a back-up to a proper lookout (Rule 5).</li>
+                            <li>Trial manoeuvre: test the alteration, including the delay before it takes effect, before you make it.</li>
+                            <li>Past positions (history dots) show whether a target has altered.</li>
+                            <li>Use the radar on a suitable range and change ranges regularly; long range for early warning, short for small targets.</li></ul></div>
+                        <div className="card cx-card"><div className="card-title">Limits and errors</div><ul className="cr-ul">
+                            <li>Target swap when two tracked targets pass close; lost targets in clutter or shadow.</li>
+                            <li>Wrong speed input (log) or gyro error corrupts true vectors and aspect; CPA and TCPA (relative) stay right only if the gyro and range data are right.</li>
+                            <li>Ground-stabilised true vectors give the wrong aspect in a current.</li>
+                            <li>AIS targets are not radar targets: AIS may be wrong, late or missing. Compare with radar.</li>
+                            <li>Small targets (yachts, fishing boats, ice) may never be acquired: watch the raw picture.</li>
+                            <li>Rule 7: no assumptions on scanty information, especially scanty radar information.</li></ul></div>
+                    </div>}
+                    {s.view === 'quiz' && <LnQuiz title="Radar quiz" make={() => { const x = RA_QUIZ[crRnd(RA_QUIZ.length)]; return { q: x[0], opts: crShuffle([x[1], ...x[2]]), ans: x[1] }; }} />}
+                </div>
+            );
+        }
+
         // =====================================================================
         // ===== Bridge tools =====
         // =====================================================================
@@ -11209,8 +11876,9 @@ const Proof = (function () {
             );
         }
 
-        const APP_VERSION = '3.9.1';
+        const APP_VERSION = '3.10.0';
         const WHATS_NEW = [
+            ['3.10.0', ['Learn: five new topics. GMDSS (sea areas and carriage, frequencies, distress and false alert procedure, MAYDAY, PAN PAN and SECURITE message builder, NAVTEX decoder, SART on radar), ECDIS and ENC (safety contour calculator with depth shading, CATZOC, cell name decoder, display categories, alarms, watch checks), Signals (all code flags, two-letter signals, Morse with sound and lamp, phonetic alphabet), Passage Planning (appraisal to monitoring checklist, parallel indexing on radar) and Radar and ARPA (relative and true vectors, sea and ground stabilisation, X and S band, false echoes, ARPA limits). Every topic has a quiz']],
             ['3.9.1', ['Bridge simplified to five groups: Passage, Position, Watch, Weather and Learn, with the tools of each group as tabs at the top of the page']],
             ['3.9.0', ['Bridge tools sorted into Passage, Position, Watch, Weather and Learn', 'New diagrams: great circle and rhumb line on a world map, UKC and squat profile, wheel over turn plan, geographical range of a light', 'New COLREGs: lights and day shapes for 13 vessel types from every aspect, sound signals you can play with light signals, collision situations by Rules 13 to 17, and a quiz', 'New IALA Buoyage: Region A and B lateral marks in a channel, cardinal marks around a danger, other marks with flashing light characteristics, and a quiz', 'New SAR and MOB: animated Williamson, Anderson and Scharnow turns, expanding square, sector, parallel track and creeping line search patterns with legs and positions, and immediate actions']],
             ['3.8.0', ['Compass Error, Sky: new Horizon view like a night sky app. Look around by dragging, zoom with scroll or pinch, tap any star, planet, Sun or Moon to see its name, constellation, azimuth and altitude. Constellation patterns and names, alt/az grid, celestial equator and ecliptic, Moon phase, ground on or see-through, full screen, find object, and play time forward. The old dome chart is still there']],
@@ -11269,16 +11937,21 @@ const Proof = (function () {
             { key: 'met', label: 'Meteorology', c: '#65a30d', cd: '#bef264' },
             { key: 'colreg', label: 'COLREGs', c: '#b91c1c', cd: '#fca5a5' },
             { key: 'buoy', label: 'IALA Buoyage', c: '#047857', cd: '#6ee7b7' },
-            { key: 'sar', label: 'SAR & MOB', c: '#c2410c', cd: '#fdba74' }
+            { key: 'sar', label: 'SAR & MOB', c: '#c2410c', cd: '#fdba74' },
+            { key: 'gmdss', label: 'GMDSS', c: '#0e7490', cd: '#67e8f9' },
+            { key: 'ecdis', label: 'ECDIS & ENC', c: '#1d4ed8', cd: '#93c5fd' },
+            { key: 'signals', label: 'Signals', c: '#ca8a04', cd: '#fde047' },
+            { key: 'passage', label: 'Passage Planning', c: '#7c3aed', cd: '#c4b5fd' },
+            { key: 'radar', label: 'Radar & ARPA', c: '#15803d', cd: '#86efac' }
         ];
         const TAB_GROUPS = [
             { name: 'Voyage', icon: 'g0', keys: ['rob', 'eta', 'speed', 'time', 'load'] },
-            { name: 'Bridge', icon: 'gB', keys: ['gcs', 'tide', 'ukc', 'wop', 'cfix', 'cerr', 'lights', 'rplot', 'anch', 'met', 'storm', 'colreg', 'buoy', 'sar'], clusters: [
+            { name: 'Bridge', icon: 'gB', keys: ['gcs', 'tide', 'ukc', 'wop', 'cfix', 'cerr', 'lights', 'rplot', 'anch', 'met', 'storm', 'colreg', 'buoy', 'signals', 'gmdss', 'ecdis', 'radar', 'passage', 'sar'], clusters: [
                 { id: 'pass', name: 'Passage', icon: 'gcs', c: '#0369a1', keys: ['gcs', 'tide', 'ukc', 'wop'] },
                 { id: 'pos', name: 'Position', icon: 'cfix', c: '#6d28d9', keys: ['cfix', 'cerr', 'lights'] },
                 { id: 'watch', name: 'Watch', icon: 'rplot', c: '#15803d', keys: ['rplot', 'anch'] },
                 { id: 'wx', name: 'Weather', icon: 'met', c: '#65a30d', keys: ['met', 'storm'] },
-                { id: 'learn', name: 'Learn', icon: 'colreg', c: '#b91c1c', keys: ['colreg', 'buoy', 'sar'] }] },
+                { id: 'learn', name: 'Learn', icon: 'colreg', c: '#b91c1c', keys: ['colreg', 'buoy', 'signals', 'gmdss', 'ecdis', 'radar', 'passage', 'sar'] }] },
             { name: 'Cargo & Stability', short: 'Cargo', icon: 'g1', keys: ['vent', 'dwt', 'hydro', 'bwe', 'calc'] },
             { name: 'Engine Room', short: 'Engine', icon: 'gE', keys: ['orb', 'fco', 'bunk', 'perf', 'ecalc'] },
             { name: "Ship's Office", short: 'Office', icon: 'g2', keys: ['ot', 'garbage', 'conv'] },
@@ -11303,6 +11976,11 @@ const Proof = (function () {
             colreg: 'Lights, shapes, sound signals, situations, quiz',
             buoy: 'IALA lateral, cardinal and other marks, quiz',
             sar: 'Man overboard turns, search patterns, actions',
+            gmdss: 'Sea areas, equipment, frequencies, distress, NAVTEX',
+            ecdis: 'Safety contour, CATZOC, ENC cells, display, alarms',
+            signals: 'Code flags, Morse, phonetic alphabet, quiz',
+            passage: 'Appraisal to monitoring, parallel indexing',
+            radar: 'Relative and true vectors, bands, false echoes, ARPA',
             cfix: 'Sights to intercepts, fix and plot',
             gcs: 'Great circle and rhumb line, vertex, waypoints',
             rplot: 'CPA, TCPA, target course and speed, action',
@@ -11336,6 +12014,11 @@ const Proof = (function () {
             lights: 'light range geographical luminous nominal visibility dipping distance horizon radar horizon vertical sextant angle distance off',
             storm: 'tropical revolving storm cyclone typhoon hurricane dangerous navigable semicircle buys ballot 1-2-3 rule avoidance',
             anch: 'anchor watch anchoring swinging circle drag alarm scope shackles cable gps',
+            gmdss: 'gmdss sea area a1 a2 a3 a4 dsc distress mayday pan pan securite navtex epirb sart ais-sart frequencies channel 16 70 2182 2187.5 inmarsat iridium false alert radio',
+            ecdis: 'ecdis enc electronic chart safety contour safety depth shallow deep contour catzoc zoc zone of confidence cell name usage band updates permits display base standard alarms indications overscale',
+            signals: 'signals code flags international code of signals ics flag alphabet phonetic morse code lamp signalling single letter two letter',
+            passage: 'passage planning appraisal planning execution monitoring apem parallel index pi clearing bearing abort point no go area bridge procedures',
+            radar: 'radar arpa relative true vectors sea stabilised ground stabilised trails cpa tcpa x band s band false echoes side lobe multiple echoes second trace trial manoeuvre target swap',
             colreg: 'colregs collision regulations rules of the road lights shapes day shapes navigation lights masthead sidelight stern light sound signals fog signals whistle restricted visibility head on crossing overtaking give way stand on quiz nuc ram cbd fishing trawler towing pilot anchor aground',
             buoy: 'iala buoyage buoys marks lateral cardinal isolated danger safe water special mark emergency wreck region a region b topmark light characteristics quiz',
             sar: 'sar search and rescue iamsar man overboard mob williamson turn anderson scharnow expanding square sector search parallel track creeping line distress',
@@ -11390,6 +12073,11 @@ const Proof = (function () {
             met: <><path d="M7 17h9a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 17z" /><path d="M4 21h9M15 21h5" /></>,
             colreg: <><path d="M12 3v18" /><circle cx="12" cy="6" r="2" /><circle cx="7" cy="13" r="2" /><circle cx="17" cy="13" r="2" /><path d="M5 20h14" /></>,
             buoy: <><path d="M9 21h6l-1-9h-4z" /><path d="M12 12V6" /><path d="m9.5 3 2.5 3 2.5-3z" /><path d="M4 21h16" /></>,
+            gmdss: <><path d="M12 13v8" /><circle cx="12" cy="11" r="2" /><path d="M7.8 6.8a6 6 0 0 0 0 8.4M16.2 6.8a6 6 0 0 1 0 8.4M5 4a10 10 0 0 0 0 14M19 4a10 10 0 0 1 0 14" /></>,
+            ecdis: <><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /><path d="M6 13c2-3 4 1 6-2s4-1 6-3" /></>,
+            signals: <><path d="M5 21V3" /><path d="M5 4h13l-3 4 3 4H5" /></>,
+            passage: <><circle cx="6" cy="18" r="2" /><circle cx="18" cy="6" r="2" /><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5" /></>,
+            radar: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><path d="M12 12l6-6" /><circle cx="15.5" cy="15" r="1" /></>,
             sar: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.5" /><path d="M6.3 6.3l3.2 3.2M17.7 6.3l-3.2 3.2M6.3 17.7l3.2-3.2M17.7 17.7l-3.2-3.2" /></>,
             cerr: <><circle cx="12" cy="12" r="9" /><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21" /><path d="m12 7.5 1.6 4.5-1.6 4.5-1.6-4.5z" /></>,
             gE: <><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></>,
@@ -12455,6 +13143,11 @@ const Proof = (function () {
                             {activeTab === 33 && <ColregTab />}
                             {activeTab === 34 && <BuoyTab />}
                             {activeTab === 35 && <SarTab />}
+                            {activeTab === 36 && <GmdssTab />}
+                            {activeTab === 37 && <EcdisTab />}
+                            {activeTab === 38 && <SignalsTab />}
+                            {activeTab === 39 && <PassageTab />}
+                            {activeTab === 40 && <RadarTab />}
                         </div>
                     </div>
                     </main>

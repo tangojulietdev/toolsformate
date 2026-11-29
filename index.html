@@ -1704,6 +1704,49 @@
         .sr-datum { fill: #f97316; stroke: #fff; stroke-width: 2; } .sr-csp { fill: var(--text); }
         .sr-pc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; font-size: 13px; } .sr-pc p { margin: 4px 0 0; line-height: 1.5; }
         @media (max-width: 640px) { .cr-ctl { grid-template-columns: 1fr; } .sn-row { grid-template-columns: 74px minmax(0, 1fr) auto; } .sn-row .sn-lamp { display: none; } .by-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sr-pc { grid-template-columns: 1fr; } }
+
+        /* Learn topics */
+        .ln-qq { font-size: 16px; font-weight: 600; line-height: 1.45; margin: 6px 0 10px; }
+        .ln-qpic { display: flex; justify-content: center; padding: 10px 0; }
+        .ln-pre { white-space: pre-wrap; font: 600 14.5px/1.7 var(--font); background: var(--fill); padding: 14px 16px; border-radius: 10px; margin: 4px 0; letter-spacing: .02em; }
+        .gm-svg, .ec-svg { width: 100%; display: block; margin: 4px auto 8px; border-radius: 10px; } .gm-svg { max-width: 460px; } .ec-svg { max-width: 620px; }
+        .gm-sea { fill: color-mix(in srgb, #0ea5e9 14%, var(--surface)); cursor: pointer; }
+        .gm-a4 { fill: color-mix(in srgb, #94a3b8 30%, var(--surface)); cursor: pointer; } .gm-a4.on { fill: color-mix(in srgb, var(--accent) 40%, var(--surface)); }
+        .gm-ring { fill: color-mix(in srgb, #0ea5e9 18%, transparent); stroke: #0284c7; stroke-width: 1.5; cursor: pointer; } .gm-ring.on { fill: color-mix(in srgb, var(--accent) 35%, transparent); stroke: var(--accent); stroke-width: 2.5; }
+        .gm-land { fill: color-mix(in srgb, #a3a35b 55%, var(--surface)); } .gm-cs { fill: var(--bad); } .gm-ship { fill: var(--text); }
+        .gm-t { fill: var(--text-2); font: 600 11.5px var(--font); pointer-events: none; } .gm-t.b { fill: var(--text); } .gm-t.inv { fill: #cbd5e1; }
+        .gm-ppi, .pp-ppi { width: 100%; max-width: 360px; display: block; margin: 4px auto; } .pp-ppi { max-width: 420px; }
+        .gm-scr { fill: #04140c; stroke: #1f4d36; stroke-width: 2; } .gm-rr { fill: none; stroke: #1f4d36; } .gm-own { fill: #fde047; }
+        .gm-dot { fill: #fbbf24; } .gm-arc { fill: none; stroke: #fbbf24; stroke-width: 3; } .gm-sartpos { fill: none; stroke: #f87171; stroke-width: 1.5; }
+        .ec-z.dry { fill: #a3b18a; background: #a3b18a; } .ec-z.sh { fill: #61a3d6; background: #61a3d6; } .ec-z.sc { fill: #9cc8ea; background: #9cc8ea; } .ec-z.md { fill: #cfe5f5; background: #cfe5f5; } .ec-z.dp { fill: #ffffff; background: #ffffff; }
+        .ec-bed { fill: color-mix(in srgb, #a16207 35%, var(--surface)); stroke: #a16207; } .ec-sea { stroke: #0284c7; stroke-width: 1.5; }
+        .ec-cl { stroke-width: 1.5; stroke-dasharray: 6 4; } .ec-cl.sh { stroke: #2563eb; } .ec-cl.sc { stroke: #111827; stroke-width: 2.5; stroke-dasharray: none; } .ec-cl.dp { stroke: #64748b; }
+        .ec-sd { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 3 3; } .ec-t { fill: var(--text); font: 600 11px var(--font); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; } .ec-t.sd { fill: var(--bad); }
+        .ec-strip { fill: none; stroke: var(--sep-strong); }
+        .ec-snd { fill: #94a3b8; font: 500 12px var(--font); } .ec-snd.bold { fill: #0f172a; font-weight: 800; }
+        .ec-ship { fill: color-mix(in srgb, var(--text) 70%, transparent); }
+        .ec-key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-2); } .ec-key i { display: inline-block; width: 14px; height: 10px; margin-right: 5px; border: 1px solid var(--sep-strong); vertical-align: middle; }
+        .ec-stars { color: #b45309; letter-spacing: 1px; }
+        .bw-steps tr.on td { background: var(--accent-soft); }
+        .sg-flag { display: block; } .sg-edge { fill: none; stroke: rgba(0,0,0,.35); stroke-width: 1; }
+        .sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; }
+        .sg-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: 10px; border: 1px solid var(--sep); background: transparent; color: var(--text); cursor: pointer; }
+        .sg-tile.on { border-color: var(--accent); background: var(--accent-soft); }
+        .sg-big { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .sg-letter { font-size: 44px; font-weight: 800; line-height: 1; } .sg-ph { font-size: 18px; font-weight: 600; color: var(--text-2); } .sg-mo { font-size: 24px; font-weight: 800; letter-spacing: .15em; margin-top: 4px; }
+        .sg-out { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; } .sg-out span { display: inline-flex; flex-direction: column; align-items: center; padding: 4px 8px; border-radius: 8px; background: var(--fill); min-width: 34px; } .sg-out span.sp { background: transparent; min-width: 14px; } .sg-out small { font-weight: 800; letter-spacing: .1em; }
+        .sg-mc { font-weight: 800; letter-spacing: .12em; }
+        .sg-mq { display: flex; flex-direction: column; align-items: center; gap: 12px; } .sg-mq b { font-size: 34px; letter-spacing: .2em; }
+        .sn-lamp.big { width: 30px; height: 30px; }
+        .pp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+        .pp-h { display: flex; gap: 10px; align-items: center; } .pp-h small { color: var(--text-2); font-size: 12px; } .pp-h > div { flex: 1; }
+        .pp-n { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; flex: none; }
+        .pp-c { font-weight: 700; color: var(--text-2); font-size: 13px; }
+        .pp-bar { height: 5px; border-radius: 3px; background: var(--fill); margin: 10px 0 6px; overflow: hidden; } .pp-bar i { display: block; height: 100%; background: var(--ok); transition: width .2s; }
+        .pp-item { display: flex; gap: 10px; align-items: flex-start; padding: 6px 2px; font-size: 13.5px; line-height: 1.45; border-bottom: 1px solid var(--sep); cursor: pointer; } .pp-item input { margin-top: 3px; flex: none; }
+        .pp-hl { stroke: #e5e7eb; stroke-width: 1.2; } .pp-pi { stroke: #38bdf8; stroke-width: 2; stroke-dasharray: 8 5; } .pp-echo { fill: #fbbf24; }
+        .ra-vec { stroke: #7dd3fc; stroke-width: 2.5; } .ra-vec.own { stroke: #fde047; } .ra-ext { stroke: #7dd3fc; stroke-dasharray: 4 4; opacity: .7; } .ra-cpa { fill: none; stroke: #f87171; stroke-width: 2; }
+        .ra-trail { fill: #86efac; opacity: .8; } .ra-tgt { fill: #fbbf24; } .ra-ownsh { fill: #fde047; }
         .ce-sky { width: 100%; max-width: 460px; display: block; margin: 0 auto 8px; }
         .ce-sky .ce-card { fill: rgba(255,255,255,.75); font: 700 12px var(--font); }
         .ce-sky .ce-lbl { fill: rgba(255,255,255,.85); font: 500 9.5px var(--font); pointer-events: none; }
@@ -1869,7 +1912,7 @@
 </head>
 <body>
     <div id="root"></div>
-    <script src="app.js?v=3.9.1" defer></script>
+    <script src="app.js?v=3.10.0" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(e){console.log("SW failed",e)})})}</script>
 </body>
 </html>
