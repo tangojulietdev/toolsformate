@@ -1998,12 +1998,16 @@
             .bp-ld label { width: calc(33.33% - 6px); }
         }
         .bp-nav.mode-btns { display: flex; width: 100%; } .bp-tk .bp-pill { white-space: normal; text-align: center; }
-        @media print { .bp-nav, .bp-tools, .bp-ib, .bp .btn { display: none !important; } .bp-st { break-inside: avoid; } }
+        .bp-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+        .bp-bb { min-height: 36px; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer; }
+        .bp-bb b { color: var(--accent); margin-right: 3px; } .bp-bb:hover { border-color: var(--accent); }
+        .bp-bb.pri { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } .bp-bb.pri b { color: var(--on-accent); }
+        @media print { .bp-nav, .bp-bar, .bp-tools, .bp-ib, .bp .btn { display: none !important; } .bp-st { break-inside: avoid; } }
 </style>
 </head>
 <body>
     <div id="root"></div>
-    <script src="app.js?v=3.11.0" defer></script>
+    <script src="app.js?v=3.11.1" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(e){console.log("SW failed",e)})})}</script>
 </body>
 </html>

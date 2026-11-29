@@ -1999,7 +1999,11 @@
             .bp-ld label { width: calc(33.33% - 6px); }
         }
         .bp-nav.mode-btns { display: flex; width: 100%; } .bp-tk .bp-pill { white-space: normal; text-align: center; }
-        @media print { .bp-nav, .bp-tools, .bp-ib, .bp .btn { display: none !important; } .bp-st { break-inside: avoid; } }
+        .bp-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+        .bp-bb { min-height: 36px; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer; }
+        .bp-bb b { color: var(--accent); margin-right: 3px; } .bp-bb:hover { border-color: var(--accent); }
+        .bp-bb.pri { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } .bp-bb.pri b { color: var(--on-accent); }
+        @media print { .bp-nav, .bp-bar, .bp-tools, .bp-ib, .bp .btn { display: none !important; } .bp-st { break-inside: avoid; } }
 </style>
 </head>
 <body>
@@ -5564,24 +5568,151 @@ const Proof = (function () {
             return { iss, bad, status, trim: tr, prop: da == null || L('minDA') == null ? '' : da >= L('minDA') ? '100%' : 'NOT 100%', blind: b };
         }
         const bpTime = (ms) => { if (ms == null) return ''; const d = new Date(ms), p = (n) => String(n).padStart(2, '0'); return p(d.getDate()) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + p(d.getHours()) + p(d.getMinutes()); };
+        function bpSheetX(rows, cols, o) {
+            o = o || {};
+            const xml = rows.map((r, ri) => {
+                if (!r) return '';
+                const cells = r.map((c, ci) => {
+                    if (c == null || c === '') return '';
+                    const ref = otxCol(ci) + (ri + 1), cc = typeof c === 'object' ? c : { v: c }, s = cc.s ? ' s="' + cc.s + '"' : '';
+                    if (cc.f != null) return '<c r="' + ref + '"' + s + '><f>' + otxEsc(cc.f) + '</f></c>';
+                    if (cc.v == null || cc.v === '') return s ? '<c r="' + ref + '"' + s + '/>' : '';
+                    if (typeof cc.v === 'number' && isFinite(cc.v)) return '<c r="' + ref + '"' + s + '><v>' + cc.v + '</v></c>';
+                    return '<c r="' + ref + '"' + s + ' t="inlineStr"><is><t xml:space="preserve">' + otxEsc(cc.v) + '</t></is></c>';
+                }).join('');
+                return '<row r="' + (ri + 1) + '"' + (o.ht && o.ht[ri] ? ' ht="' + o.ht[ri] + '" customHeight="1"' : '') + '>' + cells + '</row>';
+            }).join('');
+            const pane = o.freeze ? '<sheetViews><sheetView workbookViewId="0" zoomScale="90"><pane xSplit="' + o.freeze[0] + '" ySplit="' + o.freeze[1] + '" topLeftCell="' + otxCol(o.freeze[0]) + (o.freeze[1] + 1) + '" activePane="bottomRight" state="frozen"/></sheetView></sheetViews>' : '<sheetViews><sheetView workbookViewId="0" zoomScale="90"/></sheetViews>';
+            let pr = 1;
+            const cf = (o.cf || []).map((c) => '<conditionalFormatting sqref="' + c[0] + '">' + c.slice(1).map(([f, d]) => '<cfRule type="expression" dxfId="' + d + '" priority="' + (pr++) + '" stopIfTrue="1"><formula>' + otxEsc(f) + '</formula></cfRule>').join('') + '</conditionalFormatting>').join('');
+            return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' + pane +
+                '<cols>' + cols.map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join('') + '</cols><sheetData>' + xml + '</sheetData>' +
+                (o.merge && o.merge.length ? '<mergeCells count="' + o.merge.length + '">' + o.merge.map((m) => '<mergeCell ref="' + m + '"/>').join('') + '</mergeCells>' : '') + cf +
+                '<pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+        }
+        // style table: [numFmtId, fontId, fillId, border, align]
+        const BPX_FMT = { 164: '0.0', 165: '#,##0', 166: '0.00', 167: '0.0%', 168: '0.000%', 169: '+#,##0;-#,##0;0', 170: 'dd-mmm hh:mm', 171: '0.000' };
+        const BPX_ST = {
+            n: [0, 0, 0, 1, ''], title: [0, 1, 0, 0, ''], note: [0, 3, 0, 0, 'w'], sec: [0, 2, 4, 1, ''], hdr: [0, 2, 2, 1, 'c'], hdrI: [0, 2, 6, 1, 'c'], hdrF: [0, 2, 8, 1, 'c'], hdrD: [0, 5, 13, 1, 'c'], hdrY: [0, 2, 3, 1, 'c'],
+            hdrOut: [0, 5, 14, 1, 'l'], hdrIn: [0, 5, 15, 1, 'l'], txt: [0, 0, 0, 1, 'w'], txtB: [0, 2, 0, 1, ''], n0: [165, 0, 0, 1, ''], n1: [164, 0, 0, 1, ''], n2: [166, 0, 0, 1, ''], p1: [167, 0, 0, 1, ''], p3: [168, 2, 0, 1, ''],
+            iN0: [165, 0, 5, 1, ''], iPct: [167, 0, 5, 1, ''], fPct: [167, 0, 7, 1, ''], iN1: [164, 0, 5, 1, ''], iP: [164, 0, 5, 1, ''], iT: [0, 2, 5, 1, ''], fN0: [165, 0, 7, 1, ''], fN1: [164, 0, 7, 1, ''], fT: [0, 2, 7, 1, ''],
+            inp1: [164, 4, 3, 1, ''], inp2: [166, 4, 3, 1, ''], inpT: [0, 4, 3, 1, ''], inp0: [165, 4, 3, 1, ''], inpW: [0, 4, 3, 1, 'w'], out0: [165, 6, 11, 1, ''], in0: [165, 7, 12, 1, ''], chg: [169, 2, 0, 1, ''],
+            b0: [165, 2, 0, 1, ''], b2: [166, 2, 0, 1, ''], bc: [0, 2, 0, 1, 'c'], tm: [170, 0, 0, 1, ''], lvC: [165, 2, 16, 1, ''], lv: [165, 0, 0, 1, ''], st0: [0, 2, 5, 1, 'c'], stO: [0, 5, 14, 1, 'c'], stI: [0, 5, 15, 1, 'c']
+        };
+        const BPX_KEYS = Object.keys(BPX_ST), bx = (k) => BPX_KEYS.indexOf(k) + 1;
+        function bpBookX(sheets) {
+            const ns = 'http://schemas.openxmlformats.org/';
+            const fills = ['none', 'gray125', 'FFDCE6F2', 'FFFFF2CC', 'FFF2F2F2', 'FFDDEBF7', 'FF9DC3E6', 'FFE2EFDA', 'FFA9D08E', 'FFFCE4E4', 'FFD9F5E8', 'FFFDE9E7', 'FFEAF6EA', 'FF1F3864', 'FFC0392B', 'FF2E7D32', 'FFFFF2CC'];
+            const fillXml = fills.map((f) => (f === 'none' || f === 'gray125' ? '<fill><patternFill patternType="' + f + '"/></fill>' : '<fill><patternFill patternType="solid"><fgColor rgb="' + f + '"/><bgColor rgb="' + f + '"/></patternFill></fill>')).join('');
+            const fonts = ['<font><sz val="10"/><name val="Arial"/></font>', '<font><b/><sz val="14"/><color rgb="FF1F3864"/><name val="Arial"/></font>', '<font><b/><sz val="10"/><name val="Arial"/></font>', '<font><i/><sz val="9"/><color rgb="FF595959"/><name val="Arial"/></font>',
+                '<font><sz val="10"/><color rgb="FF0000FF"/><name val="Arial"/></font>', '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font>', '<font><b/><sz val="10"/><color rgb="FFC00000"/><name val="Arial"/></font>', '<font><b/><sz val="10"/><color rgb="FF047857"/><name val="Arial"/></font>'];
+            const al = (a) => (a === 'c' ? '<alignment horizontal="center" vertical="center" wrapText="1"/>' : a === 'w' ? '<alignment vertical="top" wrapText="1"/>' : a === 'l' ? '<alignment horizontal="left" vertical="center"/>' : '');
+            const xf = (s) => '<xf numFmtId="' + s[0] + '" fontId="' + s[1] + '" fillId="' + s[2] + '" borderId="' + s[3] + '" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"' + (s[4] ? ' applyAlignment="1">' + al(s[4]) + '</xf>' : '/>');
+            const dx = (font, fill) => '<dxf><font><b/><color rgb="' + font + '"/></font><fill><patternFill patternType="solid"><fgColor rgb="' + fill + '"/><bgColor rgb="' + fill + '"/></patternFill></fill></dxf>';
+            const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="' + ns + 'spreadsheetml/2006/main"><numFmts count="' + Object.keys(BPX_FMT).length + '">' + Object.entries(BPX_FMT).map(([k, v]) => '<numFmt numFmtId="' + k + '" formatCode="' + otxEsc(v) + '"/>').join('') + '</numFmts>' +
+                '<fonts count="' + fonts.length + '">' + fonts.join('') + '</fonts><fills count="' + fills.length + '">' + fillXml + '</fills>' +
+                '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom><diagonal/></border></borders>' +
+                '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="' + (BPX_KEYS.length + 1) + '"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' + BPX_KEYS.map((k) => xf(BPX_ST[k])).join('') + '</cellXfs>' +
+                '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="5">' + dx('FFC00000', 'FFFCE4E4') + dx('FF047857', 'FFD9F5E8') + dx('FF9C5700', 'FFFFE9C7') + dx('FF047857', 'FFE2EFDA') + dx('FF1F3864', 'FFFFF2CC') + '</dxfs></styleSheet>';
+            const files = [
+                ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="' + ns + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + sheets.map((s, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('') + '</Types>'],
+                ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="' + ns + 'package/2006/relationships"><Relationship Id="rId1" Type="' + ns + 'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+                ['xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="' + ns + 'spreadsheetml/2006/main" xmlns:r="' + ns + 'officeDocument/2006/relationships"><sheets>' + sheets.map((s, i) => '<sheet name="' + otxEsc(s[0]) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join('') + '</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+                ['xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="' + ns + 'package/2006/relationships">' + sheets.map((s, i) => '<Relationship Id="rId' + (i + 1) + '" Type="' + ns + 'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>').join('') + '<Relationship Id="rId' + (sheets.length + 1) + '" Type="' + ns + 'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+                ['xl/styles.xml', styles]];
+            sheets.forEach((s, i) => files.push(['xl/worksheets/sheet' + (i + 1) + '.xml', s[1]]));
+            return otxZip(files);
+        }
         function bpExcel(D, rows) {
-            const T = D.tanks, num = (v) => (v == null || v === '' || !isFinite(v) ? '' : v);
-            const tk = [[{ v: 'Ballast exchange: tanks (initial and final planned)', s: 1 }], [],
-                ['Tank', 'Capacity m3', 'Initial m3', 'Initial %', 'Final m3', 'Final %', 'Method', 'Leftover m3', 'Flush m3', 'Flushes', 'Pump out m3', 'Take in m3', 'New water %', 'Result'].map((v) => ({ v, s: 2 }))];
-            T.forEach((t) => { const r = bpTank(D, t); tk.push([{ v: t.name, s: 15 }, { v: num(Math.round(bpCap(t) * 10) / 10), s: 3 }, { v: num(bpN(t.iVol)), s: 3 }, { v: num(bpN(t.iPct)), s: 3 }, { v: num(bpN(t.fVol)), s: 3 }, { v: num(bpN(t.fPct)), s: 3 }, { v: t.method, s: 15 }, { v: num(bpLeft(D, t)), s: 3 }, { v: num(bpN(t.fv)), s: 3 }, { v: num(bpN(t.fn)), s: 14 }, { v: Math.round(r.out * 10) / 10, s: 3 }, { v: Math.round(r.inn * 10) / 10, s: 3 }, { v: r.nw == null ? '' : Math.round(r.nw * 100000) / 1000, s: 13 }, { v: r.tag + (r.tip ? ': ' + r.tip : ''), s: 15 }]); });
-            const st = [[{ v: 'Ballast exchange: stage plan (BWMP sequential method)', s: 1 }], [],
-                ['Stage', 'Operation', 'Tanks', 'Out m3', 'In m3', 'Hours', 'Start', 'End', 'Ballast m3', 'Draft F m', 'Draft A m', 'Trim m', 'Propeller', 'SF %', 'BM %', 'GM m', 'List deg', 'Blind m', 'Check', 'Issues', 'Remarks', 'Done'].map((v) => ({ v, s: 2 }))];
-            const c0 = bpCheck(D, D.st0 || {}, null);
-            st.push([{ v: 0, s: 14 }, { v: 'Initial', s: 15 }, '', '', '', '', { v: bpTime(rows[0].start), s: 15 }, '', { v: Math.round(rows[0].tot), s: 14 }, { v: num(bpN((D.st0 || {}).df)), s: 13 }, { v: num(bpN((D.st0 || {}).da)), s: 13 }, { v: num(c0.trim), s: 13 }, c0.prop, num(bpN((D.st0 || {}).sf)), num(bpN((D.st0 || {}).bm)), num(bpN((D.st0 || {}).gm)), num(bpN((D.st0 || {}).list)), c0.blind == null ? '' : c0.blind, c0.status, c0.iss.join('; ')]);
-            D.stages.forEach((s, i) => { const r = rows[i + 1], c = bpCheck(D, s, r); st.push([{ v: i + 1, s: 14 }, { v: s.op, s: 15 }, { v: s.tanks.join(', '), s: 15 }, { v: Math.round(r.out), s: 14 }, { v: Math.round(r.inn), s: 14 }, { v: r.h == null ? '' : Math.round(r.h * 100) / 100, s: 4 }, { v: bpTime(r.start), s: 15 }, { v: bpTime(r.end), s: 15 }, { v: Math.round(r.tot), s: 14 }, { v: num(bpN(s.df)), s: 13 }, { v: num(bpN(s.da)), s: 13 }, { v: c.trim == null ? '' : Math.round(c.trim * 100) / 100, s: 13 }, c.prop, num(bpN(s.sf)), num(bpN(s.bm)), num(bpN(s.gm)), num(bpN(s.list)), c.blind == null ? '' : c.blind, c.status, { v: c.iss.join('; '), s: 15 }, { v: s.rem, s: 15 }, s.done ? 'Y' : '']); });
-            const lv = [[{ v: 'Tank volume at end of each stage, m3', s: 1 }], [], ['Stage', 'Operation'].concat(T.map((t) => t.name)).concat(['Total']).map((v) => ({ v, s: 2 }))];
-            lv.push(['Capacity', ''].concat(T.map((t) => ({ v: Math.round(bpCap(t) || 0), s: 14 }))));
-            lv.push(['Planned final', ''].concat(T.map((t) => ({ v: bpN(t.fVol) || 0, s: 14 }))));
-            rows.forEach((r, j) => lv.push([j || 'Initial', j ? D.stages[j - 1].op : ''].concat(r.lev.map((v) => ({ v: Math.round(v * 10) / 10, s: 3 }))).concat([{ v: Math.round(r.tot), s: 14 }])));
-            const se = [[{ v: 'Settings and limits', s: 1 }], [], [{ v: 'Setting', s: 2 }, { v: 'Value', s: 2 }]];
-            BP_SET_L.forEach(([g, items]) => { se.push([{ v: g, s: 9 }]); items.forEach(([k, l]) => se.push([l, D.set[k] === '' ? '' : (bpN(D.set[k]) != null && k !== 'start' ? bpN(D.set[k]) : D.set[k])])); });
-            return otxBook([['Tanks', otxSheet(tk, [14, 11, 11, 9, 11, 9, 14, 11, 10, 9, 11, 11, 12, 46], { freeze: [1, 3] })], ['Stages', otxSheet(st, [7, 10, 40, 9, 9, 8, 13, 13, 11, 9, 9, 8, 10, 7, 7, 7, 8, 9, 13, 44, 50, 6], { freeze: [2, 3], cf: 'S4:S60' })],
-                ['Levels', otxSheet(lv, [12, 10].concat(T.map(() => 9)).concat([10]), { freeze: [2, 3] })], ['Settings', otxSheet(se, [36, 22])]]);
+            const T = D.tanks, NT = T.length, NS = D.stages.length, C = (v, s) => ({ v: v == null || (typeof v === 'number' && !isFinite(v)) ? '' : v, s: bx(s) }), F = (f, s) => ({ f, s: bx(s) });
+            const nv = (x) => { const n = bpN(x); return n == null ? '' : n; };
+            const R = Math.round, r1 = (x) => R(x * 10) / 10;
+            // ---- Settings
+            const se = [[C('Ballast exchange: settings and limits (BWMP Ch.7)', 'title')], [C('Yellow = edit. Every formula in the other sheets follows these cells.', 'note')], [C('Setting', 'hdr'), C('Value', 'hdr')]], SR = {};
+            BP_SET_L.forEach(([g, items]) => { se.push([C(g, 'sec'), C('', 'sec')]); items.forEach(([k, l]) => { SR[k] = se.length + 1; se.push([C(l, 'n'), k === 'start' ? C(D.set.start ? D.set.start.replace('T', ' ') : '', 'inpT') : C(nv(D.set[k]), k === 'LOA' || k === 'minDF' || k === 'minDA' ? 'inp2' : 'inp1')]); }); });
+            SR.tgt = se.length + 1; se.push([C('Target new water %', 'txtB'), F('1-(1-B' + SR.d1 + '/100)*(1-B' + SR.buf + '/100)', 'p3')]);
+            SR.vis = se.length + 1; se.push([C('Bridge blind zone limit m (2 x LOA, max 500)', 'txtB'), F('IF(ISNUMBER(B' + SR.LOA + '),MIN(2*B' + SR.LOA + ',500),500)', 'b0')]);
+            se.push([]); se.push([C('BWMP 7.2: strip until suction lost; aft draft min 6.80 m (propeller); forward draft not less than 6.60 m in rough sea; SF and BM below 100%; min GM from Final Stability Manual DCY427-050-016JS; emergency fire pump suction immersed; blind zone below 2 x LOA as far as possible.', 'note')]);
+            const S$ = (k) => 'Settings!$B$' + SR[k];
+            // ---- Tanks
+            const T0 = 6, T1 = T0 + NT - 1, TT = T1 + 1, tk = [[C('Ballast exchange: tanks, initial and final planned', 'title')], [C('BLUE = initial (loadicator now). GREEN = final planned. YELLOW = edit. Pump out, take in and new water % are formulas.', 'note')], [],
+                [C('', 'hdr'), C('', 'hdr'), C('', 'hdr'), C('INITIAL', 'hdrI'), C('', 'hdrI'), C('FINAL PLANNED', 'hdrF'), C('', 'hdrF'), C('EXCHANGE', 'hdr'), C('', 'hdr'), C('', 'hdr'), C('', 'hdr'), C('', 'hdr'), C('', 'hdr'), C('', 'hdr'), C('', 'hdr'), C('', 'hdr'), C('', 'hdr')],
+                ['No', 'Tank', 'Capacity m3', 'Volume m3', 'Fill %', 'Volume m3', 'Fill %', 'Method', 'Leftover after pump-out m3', 'Flush m3 each', 'No. of flushes', 'Pump out m3', 'Take in m3', 'New water %', 'Target %', 'Result', 'Stage plan ends at m3'].map((h, j) => C(h, j >= 3 && j <= 4 ? 'hdrI' : j >= 5 && j <= 6 ? 'hdrF' : 'hdr'))];
+            const LV0 = 6; // Levels: first stage row (initial) at row LV0+? computed below
+            const lvInit = 7, lvLast = lvInit + NS; // Levels rows: 4 header,5 cap,6 final,7 initial, 8.. stages
+            T.forEach((t, i) => {
+                const r = T0 + i, tc = bpTank(D, t), H = 'H' + r, D_ = 'D' + r, I = 'I' + r, J = 'J' + r, K = 'K' + r, Fv = 'F' + r;
+                tk.push([C(i + 1, 'bc'), C(t.name, 'txtB'), C(r1(bpCap(t) || 0), 'inp1'), C(nv(t.iVol), 'iN1'), C(nv(t.iPct) === '' ? '' : bpN(t.iPct) / 100, 'iPct'), C(nv(t.fVol), 'fN1'), C(nv(t.fPct) === '' ? '' : bpN(t.fPct) / 100, 'fPct'), C(t.method, 'inpT'), C(bpLeft(D, t), 'inp1'), C(nv(t.fv), 'inp1'), C(nv(t.fn), 'inp0'),
+                    F('IF(OR(' + H + '="Sequential",' + H + '="Empty at sea"),MAX(0,' + D_ + '-' + I + '),IF(' + H + '="Flush + empty",MAX(0,' + D_ + '-' + I + ')+N(' + J + ')*N(' + K + '),0))', 'out0'),
+                    F('IF(' + H + '="Sequential",MAX(0,' + Fv + '-MIN(' + D_ + ',' + I + ')),IF(' + H + '="Flush + empty",N(' + J + ')*N(' + K + '),0))', 'in0'),
+                    F('IF(' + H + '="Sequential",IF(' + Fv + '>0,(' + Fv + '-MIN(' + D_ + ',' + I + '))/' + Fv + ',""),IF(AND(' + H + '="Flush + empty",N(' + J + ')>0,N(' + K + ')>0),1-(MIN(' + D_ + ',' + I + ')/(MIN(' + D_ + ',' + I + ')+' + J + '))^' + K + ',""))', 'p3'),
+                    F('IF(OR(' + H + '="Sequential",' + H + '="Flush + empty"),' + S$('tgt') + ',"")', 'p1'),
+                    C(tc.tag + (tc.tip ? ': ' + tc.tip : ''), 'txt'),
+                    F('Levels!' + otxCol(2 + i) + (lvLast + 1), 'n1')]);
+            });
+            tk.push([C('', 'sec'), C('TOTAL', 'sec'), F('SUM(C' + T0 + ':C' + T1 + ')', 'b0'), F('SUM(D' + T0 + ':D' + T1 + ')', 'iN0'), C('', 'iT'), F('SUM(F' + T0 + ':F' + T1 + ')', 'fN0'), C('', 'fT'), C('', 'sec'), C('', 'sec'), C('', 'sec'), C('', 'sec'), F('SUM(L' + T0 + ':L' + T1 + ')', 'out0'), F('SUM(M' + T0 + ':M' + T1 + ')', 'in0'), C('', 'sec'), C('', 'sec'),
+                F('COUNTIF(N' + T0 + ':N' + T1 + ',">="&' + S$('tgt') + ')&" tanks meet target"', 'txtB'), F('SUM(Q' + T0 + ':Q' + T1 + ')', 'b0')]);
+            const tkCf = [['N' + T0 + ':N' + T1, ['AND(ISNUMBER(N' + T0 + '),ISNUMBER(O' + T0 + '),N' + T0 + '>=O' + T0 + ')', 1], ['AND(ISNUMBER(N' + T0 + '),ISNUMBER(O' + T0 + '),N' + T0 + '<O' + T0 + ')', 0]],
+                ['P' + T0 + ':P' + T1, ['LEFT(P' + T0 + ',2)="OK"', 1], ['OR(LEFT(P' + T0 + ',5)="CHECK",LEFT(P' + T0 + ',3)="NOT")', 0], ['LEFT(P' + T0 + ',5)="Empty"', 2]],
+                ['Q' + T0 + ':Q' + T1, ['ABS(Q' + T0 + '-F' + T0 + ')<1', 1], ['ABS(Q' + T0 + '-F' + T0 + ')>=1', 0]],
+                ['D' + T0 + ':D' + T1, ['AND(ISNUMBER(C' + T0 + '),D' + T0 + '>C' + T0 + '+0.5)', 0]], ['F' + T0 + ':F' + T1, ['AND(ISNUMBER(C' + T0 + '),F' + T0 + '>C' + T0 + '+0.5)', 0]]];
+            // ---- Stage Plan
+            const P0 = 6, stg = [[C('Ballast exchange: stage plan (BWMP sequence, sequential method)', 'title')], [C('Each row = condition at the END of the stage. Type drafts, SF, BM, GM and list from the loading computer (yellow). Trim, propeller, blind zone and Check are formulas against the Settings sheet. RED = limit crossed.', 'note')], [],
+                [C('STAGE', 'hdrD')].concat(Array(8).fill(C('', 'hdrD'))).concat([C('LOADING COMPUTER (type)', 'hdrY')]).concat(Array(7).fill(C('', 'hdrY'))).concat([C('CHECKS', 'hdrD'), C('', 'hdrD'), C('', 'hdrD'), C('', 'hdrD'), C('', 'hdrD')]),
+                ['Stage', 'Operation', 'Tanks', 'Pump out m3', 'Take in m3', 'Hours', 'Start', 'End', 'Ballast after m3', 'Draft F m', 'Draft A m', 'Trim m (+ stern)', 'Propeller', 'SF %', 'BM %', 'GM m', 'List deg', 'Blind zone m', 'Check', 'Issues (at export)', 'Remarks', 'Done'].map((h, j) => C(h, j >= 9 && j <= 16 ? 'hdrY' : 'hdr'))];
+            const blindF = (r) => { const dr = (x) => '(K' + r + '+(J' + r + '-K' + r + ')*' + S$(x) + '/' + S$('LBP') + ')', he = '(' + S$('eyeH') + '-' + dr('eyeX') + ')', ho = '(' + S$('obsH') + '-' + dr('obsX') + ')';
+                return 'IF(OR(COUNT(J' + r + ',K' + r + ')<2,COUNT(' + ['LBP', 'eyeH', 'eyeX', 'obsH', 'obsX', 'bowX'].map(S$).join(',') + ')<6),"",IF(' + he + '<=' + ho + ',"BLOCKED",MAX(0,ROUND((' + S$('obsX') + '-' + S$('eyeX') + ')*' + he + '/(' + he + '-' + ho + ')-(' + S$('bowX') + '-' + S$('eyeX') + '),0))))'; };
+            const L = (k, op, cell) => 'AND(ISNUMBER(' + cell + '),ISNUMBER(' + S$(k) + '),' + cell + op + S$(k) + ')';
+            const chkF = (r) => 'IF(COUNT(J' + r + ',K' + r + ')<2,"ENTER DRAFTS",IF(OR(' + [L('minDF', '<', 'J' + r), L('maxDF', '>', 'J' + r), L('minDA', '<', 'K' + r), L('maxDA', '>', 'K' + r), L('maxTrim', '>', 'L' + r), 'AND(ISNUMBER(L' + r + '),ISNUMBER(' + S$('maxHead') + '),L' + r + '<-' + S$('maxHead') + ')', L('maxSF', '>=', 'N' + r), L('maxBM', '>=', 'O' + r), L('minGM', '<', 'P' + r), 'AND(ISNUMBER(Q' + r + '),ISNUMBER(' + S$('maxList') + '),ABS(Q' + r + ')>' + S$('maxList') + ')', 'R' + r + '="BLOCKED"', 'AND(ISNUMBER(R' + r + '),R' + r + '>' + S$('vis') + ')'].join(',') + '),"CHECK","OK"))';
+            const ldRow = (r, s) => [C(nv(s.df), 'inp2'), C(nv(s.da), 'inp2'), F('IF(COUNT(J' + r + ',K' + r + ')=2,K' + r + '-J' + r + ',"")', 'b2'), F('IF(AND(ISNUMBER(K' + r + '),ISNUMBER(' + S$('minDA') + ')),IF(K' + r + '>=' + S$('minDA') + ',"100% OK","NOT 100%"),"")', 'bc'), C(nv(s.sf), 'inp1'), C(nv(s.bm), 'inp1'), C(nv(s.gm), 'inp2'), C(nv(s.list), 'inp1'), F(blindF(r), 'b0'), F(chkF(r), 'bc')];
+            const s0 = D.st0 || {}, c0 = bpCheck(D, s0, null);
+            stg.push([C(0, 'st0'), C('Initial', 'iT'), C('Initial condition (loadicator)', 'iT'), C('', 'iT'), C('', 'iT'), C('', 'iT'), C(bpTime(rows[0].start), 'iT'), C('', 'iT'), C(R(rows[0].tot), 'iN0')].concat(ldRow(P0, s0)).concat([C(c0.iss.join('; '), 'txt'), C('', 'txt'), C('', 'n')]));
+            D.stages.forEach((s, i) => { const r = P0 + 1 + i, rw = rows[i + 1], c = bpCheck(D, s, rw);
+                stg.push([C(i + 1, s.op === 'Pump out' ? 'stO' : 'stI'), C(s.op, 'txtB'), C(s.tanks.map((x) => x.replace('WB ', '')).join(', '), 'txt'), C(rw.out ? R(rw.out) : 0, 'out0'), C(rw.inn ? R(rw.inn) : 0, 'in0'), C(rw.h == null ? '' : R(rw.h * 100) / 100, 'n2'), C(bpTime(rw.start), 'n'), C(bpTime(rw.end), 'n'), C(R(rw.tot), 'b0')]
+                    .concat(ldRow(r, s)).concat([C(c.iss.filter((x) => !/^Draft|^SF|^BM|^GM|^List|^Blind|^Trim/.test(x)).join('; '), 'txt'), C(s.rem, 'inpW'), C(s.done ? 'Y' : '', 'bc')])); });
+            const PL = P0 + NS, SM = PL + 2;
+            stg.push([]); stg.push([C('SUMMARY', 'sec'), C('', 'sec'), C('', 'sec')]);
+            const sum = [['Stages', 'COUNT(A' + (P0 + 1) + ':A' + PL + ')', 'b0'], ['Total pumped out m3', 'SUM(D' + (P0 + 1) + ':D' + PL + ')', 'out0'], ['Total taken in m3', 'SUM(E' + (P0 + 1) + ':E' + PL + ')', 'in0'], ['Pumping time h', 'SUM(F' + (P0 + 1) + ':F' + PL + ')', 'b2'],
+                ['Lowest draft F m', 'IF(COUNT(J' + P0 + ':J' + PL + ')=0,"",MIN(J' + P0 + ':J' + PL + '))', 'b2'], ['Lowest draft A m', 'IF(COUNT(K' + P0 + ':K' + PL + ')=0,"",MIN(K' + P0 + ':K' + PL + '))', 'b2'], ['Highest SF %', 'IF(COUNT(N' + P0 + ':N' + PL + ')=0,"",MAX(N' + P0 + ':N' + PL + '))', 'b0'],
+                ['Highest BM %', 'IF(COUNT(O' + P0 + ':O' + PL + ')=0,"",MAX(O' + P0 + ':O' + PL + '))', 'b0'], ['Largest blind zone m', 'IF(COUNT(R' + P0 + ':R' + PL + ')=0,"",MAX(R' + P0 + ':R' + PL + '))', 'b0'], ['Stages CHECK', 'COUNTIF(S' + P0 + ':S' + PL + ',"CHECK")', 'b0']];
+            const stM = ['A' + (PL + 2) + ':B' + (PL + 2)]; sum.forEach(([l, f, s]) => { stg.push([C(l, 'txtB'), C('', 'txtB'), F(f, s)]); stM.push('A' + stg.length + ':B' + stg.length); });
+            const rg = (c) => c + P0 + ':' + c + PL;
+            const stCf = [[rg('J'), ['OR(' + L('minDF', '<', 'J' + P0) + ',' + L('maxDF', '>', 'J' + P0) + ')', 0]], [rg('K'), ['OR(' + L('minDA', '<', 'K' + P0) + ',' + L('maxDA', '>', 'K' + P0) + ')', 0]],
+                [rg('M'), ['M' + P0 + '="NOT 100%"', 0], ['M' + P0 + '="100% OK"', 1]], [rg('N'), [L('maxSF', '>=', 'N' + P0), 0]], [rg('O'), [L('maxBM', '>=', 'O' + P0), 0]], [rg('P'), [L('minGM', '<', 'P' + P0), 0]],
+                [rg('R'), ['OR(R' + P0 + '="BLOCKED",AND(ISNUMBER(R' + P0 + '),R' + P0 + '>' + S$('vis') + '))', 0]], [rg('S'), ['S' + P0 + '="CHECK"', 0], ['S' + P0 + '="OK"', 1], ['S' + P0 + '="ENTER DRAFTS"', 2]],
+                [rg('T'), ['LEN(T' + P0 + ')>0', 0]], ['V' + (P0 + 1) + ':V' + PL, ['V' + (P0 + 1) + '="Y"', 1]]];
+            // ---- Before / After
+            const ba = [[C('Ballast exchange: before and after, every stage', 'title')], [C('BLUE = before the stage, GREEN = after. Change is a formula (red = pumped out, green = taken in). At final = tank reached the planned final.', 'note')], []], baCf = [], baM = [];
+            D.stages.forEach((s, i) => {
+                const rw = rows[i + 1], top = ba.length + 1, isOut = s.op === 'Pump out', hs = isOut ? 'hdrOut' : 'hdrIn';
+                ba.push([C('STAGE ' + (i + 1) + ': ' + s.op.toUpperCase() + '   ' + s.tanks.map((x) => x.replace('WB ', '')).join(', '), hs)].concat(Array(7).fill(C('', hs)))); baM.push('A' + top + ':H' + top);
+                ba.push([C('Out ' + bpF0(rw.out) + ' m3   In ' + bpF0(rw.inn) + ' m3   Time ' + bpF2(rw.h) + ' h' + (rw.start != null ? '   ' + bpTime(rw.start) + ' to ' + bpTime(rw.end) : '') + '   Ballast after ' + bpF0(rw.tot) + ' m3' + (s.rem ? '   |   ' + s.rem : ''), 'note')]); baM.push('A' + (top + 1) + ':H' + (top + 1));
+                ba.push(['Tank', 'Before m3', 'Change m3', 'After m3', 'Capacity m3', 'Fill after %', 'Planned final m3', 'At final'].map((h, j) => C(h, j === 1 ? 'hdrI' : j === 3 ? 'hdrF' : 'hdr')));
+                const r0 = ba.length + 1;
+                s.tanks.forEach((n) => { const k = T.findIndex((t) => t.name === n); if (k < 0) return; const r = ba.length + 1, cp = bpCap(T[k]);
+                    ba.push([C(n.replace('WB ', ''), 'txtB'), C(r1(rw.prev[k]), 'iN1'), F('D' + r + '-B' + r, 'chg'), C(r1(rw.lev[k]), 'fN1'), C(cp ? R(cp) : '', 'n0'), F('IF(N(E' + r + ')>0,D' + r + '/E' + r + ',"")', 'p1'), C(nv(T[k].fVol), 'n1'), F('IF(ABS(D' + r + '-G' + r + ')<1,"YES","")', 'bc')]); });
+                const r1_ = ba.length;
+                if (r1_ >= r0) { baCf.push(['C' + r0 + ':C' + r1_, ['C' + r0 + '<0', 0], ['C' + r0 + '>0', 1]]); baCf.push(['H' + r0 + ':H' + r1_, ['H' + r0 + '="YES"', 1]]); baCf.push(['D' + r0 + ':D' + r1_, ['AND(ISNUMBER(E' + r0 + '),D' + r0 + '>E' + r0 + '+0.5)', 0]]); }
+                ba.push([]);
+            });
+            // ---- Levels
+            const lv = [[C('Ballast exchange: tank volume after every stage, m3', 'title')], [C('BLUE row = initial, GREEN row = planned final. Yellow bold = changed in that stage. Green cell = at planned final, red = over capacity or below 0. Last rows are formulas.', 'note')], [],
+                [C('Stage', 'hdrD'), C('Operation', 'hdrD')].concat(T.map((t) => C(bpShort(t.name), 'hdrD'))).concat([C('Total', 'hdrD')]),
+                [C('Capacity', 'txtB'), C('', 'n')].concat(T.map((t) => C(R(bpCap(t) || 0), 'n0'))).concat([C('', 'n')]),
+                [C('Planned final', 'fT'), C('', 'fT')].concat(T.map((t) => C(nv(t.fVol), 'fN0'))).concat([F('SUM(C6:' + otxCol(1 + NT) + '6)', 'fN0')])];
+            rows.forEach((rw, j) => { const r = lv.length + 1, s = j ? D.stages[j - 1] : null;
+                lv.push([j ? C(j, s.op === 'Pump out' ? 'stO' : 'stI') : C('Initial', 'iT'), C(j ? s.op : '', j ? 'txtB' : 'iT')].concat(rw.lev.map((v, i) => C(r1(v), j === 0 ? 'iN0' : rw.chg.includes(i) ? 'lvC' : 'lv'))).concat([F('SUM(C' + r + ':' + otxCol(1 + NT) + r + ')', j ? 'b0' : 'iN0')])); });
+            const LE = lv.length; // last stage row = lvLast
+            lv.push([C('After last stage', 'fT'), C('', 'fT')].concat(T.map((t, i) => F(otxCol(2 + i) + LE, 'fN0'))).concat([F('SUM(C' + (LE + 1) + ':' + otxCol(1 + NT) + (LE + 1) + ')', 'fN0')]));
+            lv.push([C('End minus planned', 'txtB'), C('', 'n')].concat(T.map((t, i) => F(otxCol(2 + i) + (LE + 1) + '-' + otxCol(2 + i) + '6', 'chg'))).concat([C('', 'n')]));
+            const lc = 'C7:' + otxCol(1 + NT) + LE, dfr = 'C' + (LE + 2) + ':' + otxCol(1 + NT) + (LE + 2);
+            const lvCf = [[lc, ['OR(C7<-0.5,C7>C$5+0.5)', 0], ['ABS(C7-C$6)<0.5', 3]], [dfr, ['ABS(C' + (LE + 2) + ')<1', 1], ['ABS(C' + (LE + 2) + ')>=1', 0]]];
+            return bpBookX([
+                ['Stage Plan', bpSheetX(stg, [7, 10, 34, 10, 10, 7, 12, 12, 11, 8, 8, 8, 10, 7, 7, 7, 7, 9, 13, 36, 48, 6], { freeze: [3, 5], cf: stCf, merge: ['A4:I4', 'J4:Q4', 'R4:V4', 'A2:V2'].concat(stM), ht: { 4: 42 } })],
+                ['Before-After', bpSheetX(ba, [14, 12, 12, 12, 12, 11, 13, 10], { cf: baCf, merge: baM.concat(['A2:H2']) })],
+                ['Tanks', bpSheetX(tk, [5, 13, 11, 11, 8, 11, 8, 14, 12, 10, 9, 11, 11, 12, 9, 44, 12], { freeze: [2, 5], cf: tkCf, merge: ['D4:E4', 'F4:G4', 'H4:Q4', 'A2:Q2'], ht: { 4: 44 } })],
+                ['Levels', bpSheetX(lv, [9, 10].concat(T.map(() => 7)).concat([9]), { freeze: [2, 4], cf: lvCf, merge: ['A2:' + otxCol(2 + NT) + '2'] })],
+                ['Settings', bpSheetX(se, [46, 16], { freeze: [0, 3], merge: ['A2:B2', 'A' + (se.length) + ':B' + (se.length)], ht: { [se.length - 1]: 54 } })]]);
         }
         function BwpTab() {
             const [D, setD] = useState(bpLoad);
@@ -5589,6 +5720,7 @@ const Proof = (function () {
             const [pick, setPick] = useState(-1);
             const [msg, setMsg] = useState('');
             const [raw, setRaw] = useState('');
+            const fileRef = useRef(null);
             useEffect(() => { try { localStorage.setItem(BP_KEY, JSON.stringify(D)); } catch (e) {} }, [D]);
             const flash = (m) => { setMsg(m); setTimeout(() => setMsg(''), 2500); };
             const up = (fn) => setD((o) => { const n = JSON.parse(JSON.stringify(o)); fn(n); return n; });
@@ -5605,7 +5737,10 @@ const Proof = (function () {
             const setSt = (i, k, v) => up((n) => { if (i === 'st0') { n.st0 = { ...(n.st0 || {}), [k]: v }; } else n.stages[i][k] = v; });
             const move = (i, d) => up((n) => { const j = i + d; if (j < 0 || j >= n.stages.length) return; const x = n.stages[i]; n.stages[i] = n.stages[j]; n.stages[j] = x; });
             const toggleTank = (i, name) => up((n) => { const s = n.stages[i]; if (s.tanks.includes(name)) s.tanks = s.tanks.filter((x) => x !== name); else if (s.tanks.length < 6) s.tanks.push(name); else return; s.tanks.sort((a, b) => ix[a] - ix[b]); });
-            const exportX = () => { try { const blob = bpExcel(D, rows); const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'bwe-stage-plan.xlsx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); flash('Excel saved: Tanks, Stages, Levels, Settings.'); } catch (e) { flash('Excel export failed.'); } };
+            const stamp = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()); };
+            const backup = () => { try { const t = JSON.stringify({ app: 'tfm-bwe-planner', v: 1, saved: new Date().toISOString(), data: D }); const u = URL.createObjectURL(new Blob([t], { type: 'application/json' })); const a = document.createElement('a'); a.href = u; a.download = 'bwe-planner-backup-' + stamp() + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); flash('Backup saved. Keep the .json file safe (email it or copy to USB).'); } catch (e) { flash('Backup failed.'); } };
+            const restoreFile = (f) => { if (!f) return; const rd = new FileReader(); rd.onload = () => { try { const j = JSON.parse(rd.result), d = j && j.data ? j.data : j; if (!d || !Array.isArray(d.tanks) || !Array.isArray(d.stages)) throw 0; if (!confirm('Restore this backup? The current plan on this device is replaced.')) return; setD({ ...bpFresh(), ...d, set: { ...BP_SET, ...(d.set || {}) } }); flash('Backup restored' + (j.saved ? ' (saved ' + bpTime(new Date(j.saved).getTime()) + ')' : '') + '.'); } catch (e) { flash('Not a BWE Planner backup file.'); } }; rd.readAsText(f); };
+            const exportX = () => { try { const blob = bpExcel(D, rows); const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'bwe-stage-plan-' + stamp() + '.xlsx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); flash('Excel saved: Stage Plan, Before-After, Tanks, Levels, Settings.'); } catch (e) { flash('Excel export failed.'); } };
             const ld = (s, i, c) => (
                 <div className="bp-ld">
                     {[['df', 'Draft F'], ['da', 'Draft A'], ['sf', 'SF %'], ['bm', 'BM %'], ['gm', 'GM'], ['list', 'List']].map(([k, l]) => (
@@ -5628,6 +5763,13 @@ const Proof = (function () {
                         <div><span>Ballast now / end</span><b>{bpF0(rows[0].tot)} / {bpF0(last.tot)}</b></div>
                         <div><span>Tanks at final</span><b className={atFinal === T.length ? 'bp-ok' : 'bp-bad'}>{atFinal} / {T.length}</b></div>
                         <div><span>Stages CHECK</span><b className={nChk ? 'bp-bad' : 'bp-ok'}>{nChk}</b></div>
+                    </div>
+                    <div className="bp-bar">
+                        <button className="bp-bb" onClick={backup}><b>&#8681;</b> Backup file</button>
+                        <button className="bp-bb" onClick={() => fileRef.current && fileRef.current.click()}><b>&#8679;</b> Restore file</button>
+                        <button className="bp-bb pri" onClick={exportX}><b>&#9638;</b> Export Excel</button>
+                        <input ref={fileRef} type="file" accept=".json,application/json" style={{ display: 'none' }} onChange={(e) => { restoreFile(e.target.files[0]); e.target.value = ''; }} />
+                        <span className="bp-dim">Saved automatically on this device. Make a backup file before a reset or a new phone.</span>
                     </div>
                     {msg && <div className="bp-msg">{msg}</div>}
 
@@ -5766,7 +5908,7 @@ const Proof = (function () {
                             <div className="bp-msgs">{M.map((m, j) => <div key={j} className={'bp-m ' + m[0]}>{m[1]}</div>)}</div></div>
                             <div className="card bp-card"><div className="card-title">Export</div>
                                 <button className="btn btn-primary" onClick={exportX}>Export Excel (.xlsx)</button><button className="btn btn-primary" onClick={() => window.print()}>Print</button>
-                                <p className="bp-note">Excel has four sheets: Tanks, Stages (with checks), Levels after every stage, Settings.</p></div>
+                                <p className="bp-note">Excel in colour with formulas: Stage Plan (loading computer values, trim, propeller, blind zone and Check against the limits, red when crossed), Before-After (every stage, each tank before in blue, change, after in green), Tanks (initial blue, final green, pump out, take in, new water %), Levels after every stage and Settings. Change a limit or a draft in Excel and the checks update.</p></div>
                         </>); })()}
                 </div>
             );
@@ -12291,8 +12433,9 @@ const Proof = (function () {
             );
         }
 
-        const APP_VERSION = '3.11.0';
+        const APP_VERSION = '3.11.1';
         const WHATS_NEW = [
+            ['3.11.1', ['BWE Planner: Backup file and Restore file buttons; Excel export in colour with formulas: Stage Plan with checks, Before-After for every stage, Tanks with initial in blue and final in green, Levels, Settings']],
             ['3.11.0', ['Ship\'s Office: BWE Planner. Ballast exchange stage plan on the BWMP sequence (steps 1 to 10) with the 29-Nov condition and planned final preloaded, up to 6 tanks per stage, run-stage card for the watch, tank levels after every stage, drafts, SF, BM, GM, propeller immersion and bridge visibility checks, Excel export']],
             ['3.10.0', ['Learn: five new topics. GMDSS (sea areas and carriage, frequencies, distress and false alert procedure, MAYDAY, PAN PAN and SECURITE message builder, NAVTEX decoder, SART on radar), ECDIS and ENC (safety contour calculator with depth shading, CATZOC, cell name decoder, display categories, alarms, watch checks), Signals (all code flags, two-letter signals, Morse with sound and lamp, phonetic alphabet), Passage Planning (appraisal to monitoring checklist, parallel indexing on radar) and Radar and ARPA (relative and true vectors, sea and ground stabilisation, X and S band, false echoes, ARPA limits). Every topic has a quiz']],
             ['3.9.1', ['Bridge simplified to five groups: Passage, Position, Watch, Weather and Learn, with the tools of each group as tabs at the top of the page']],
