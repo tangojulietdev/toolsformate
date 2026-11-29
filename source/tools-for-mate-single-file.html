@@ -1590,6 +1590,114 @@
         .ce-hz-bar .btn-ghost.on { background: var(--accent); color: #fff; }
         .ce-hz-sel { height: 32px; min-height: 32px; padding: 2px 8px; width: auto; max-width: 220px; }
         @media (max-width: 640px) { .ce-hz-box { height: 58vh; } .ce-hz-hud.tl { font-size: 11px; } }
+
+        /* Bridge diagrams and learning tools */
+        .tm-sec { flex: none; align-self: center; font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 2px 0 10px; margin-left: 4px; border-left: 1px solid var(--sep-strong); line-height: 1.1; }
+        .tm-sec:first-child { border-left: 0; margin-left: 0; padding-left: 4px; }
+        .gcm-svg { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--sep); }
+        .gcm-gr { stroke: color-mix(in srgb, var(--text) 10%, transparent); }
+        .gcm-gl { fill: var(--muted); font-family: var(--font); }
+        .gcm-key i.lim { background: #f59e0b; }
+        .gcm-gc { fill: none; stroke: #ef4444; stroke-linejoin: round; }
+        .gcm-rl { fill: none; stroke: #2563eb; }
+        .gcm-lim { stroke: #f59e0b; stroke-dasharray: 8 6; }
+        .gcm-wp { fill: #ef4444; stroke: #fff; stroke-width: .6; }
+        .gcm-vx { fill: #f59e0b; stroke: #fff; stroke-width: 1; }
+        .gcm-a { fill: #16a34a; stroke: #fff; stroke-width: 1; } .gcm-b { fill: #111827; stroke: #fff; stroke-width: 1; }
+        .gcm-t { fill: var(--text); font-weight: 700; paint-order: stroke; stroke: var(--surface, #fff); stroke-width: 3px; }
+        .gcm-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--text-2); margin: 6px 0; }
+        .gcm-key i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+        .gcm-key i.gc { background: #ef4444; } .gcm-key i.rl { background: repeating-linear-gradient(90deg, #2563eb 0 5px, transparent 5px 8px); } .gcm-key i.vx { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; } .gcm-key i.wp { width: 7px; height: 7px; border-radius: 50%; background: #ef4444; }
+        .ukd-svg, .wod-svg, .lrd-svg, .sr-svg, .cr-sit { width: 100%; display: block; margin: 4px auto; }
+        .ukd-svg { max-width: 640px; } .wod-svg { max-width: 480px; } .lrd-svg { max-width: 600px; margin-top: 10px; } .sr-svg { max-width: 460px; } .cr-sit { max-width: 440px; cursor: crosshair; }
+        .ukd-water { fill: color-mix(in srgb, #0ea5e9 16%, transparent); }
+        .ukd-bed { opacity: .9; } .ukd-hatch { stroke: color-mix(in srgb, #a16207 55%, transparent); stroke-width: 2; }
+        .ukd-bedl { stroke: #a16207; stroke-width: 2; }
+        .ukd-sea { stroke: #0284c7; stroke-width: 2; } .ukd-cd { stroke: var(--muted); stroke-dasharray: 5 4; }
+        .ukd-hull { fill: color-mix(in srgb, var(--text) 42%, transparent); stroke: var(--text); stroke-width: 1.5; }
+        .ukd-lbl.inv { fill: #fff; }
+        .ukd-dim text, .ukd-lbl { paint-order: stroke; stroke: var(--surface, #fff); stroke-width: 3px; stroke-linejoin: round; } .ukd-lbl.inv { stroke: none; }
+        .ukd-static { stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+        .ukd-allow { fill: color-mix(in srgb, #f59e0b 30%, transparent); stroke: #f59e0b; stroke-dasharray: 3 3; }
+        .ukd-req { stroke: var(--bad); stroke-width: 1.2; stroke-dasharray: 6 4; }
+        .ukd-ah { fill: currentColor; }
+        .ukd-dim { color: var(--text); } .ukd-dim line { stroke: currentColor; stroke-width: 1.3; } .ukd-dim text { fill: currentColor; font: 600 11.5px var(--font); }
+        .ukd-dim.mut { color: var(--muted); } .ukd-dim.sq { color: #d97706; } .ukd-dim.ok { color: var(--ok); } .ukd-dim.bad { color: var(--bad); }
+        .ukd-lbl { fill: var(--text-2); font: 600 11px var(--font); } .ukd-lbl.mut { fill: var(--muted); } .ukd-lbl.req { fill: var(--bad); }
+        .wod-trk { stroke: var(--text-2); stroke-width: 2; stroke-dasharray: 7 5; }
+        .wod-arc { fill: none; stroke: var(--accent); stroke-width: 3.5; }
+        .wod-rad { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+        .wod-delay { stroke: #f59e0b; stroke-width: 3.5; }
+        .wod-cap { fill: var(--text); } .wod-wop { fill: var(--bad); stroke: #fff; stroke-width: 2; } .wod-c { fill: var(--muted); }
+        .wod-ah { fill: var(--text-2); } .wod-n { stroke: var(--text-2); stroke-width: 1.5; }
+        .wod-t { fill: var(--text); font: 600 12px var(--font); } .wod-t.mut { fill: var(--muted); font-weight: 500; } .wod-t.hi { fill: var(--bad); font-weight: 700; }
+        .lrd-sea { fill: color-mix(in srgb, #0ea5e9 22%, transparent); stroke: #0284c7; stroke-width: 1.5; }
+        .lrd-ray { stroke: #f59e0b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+        .lrd-mast { stroke: var(--text); stroke-width: 2.5; } .lrd-ship, .lrd-tower { fill: var(--text-2); }
+        .lrd-eye { fill: var(--accent); } .lrd-light { fill: #fde047; stroke: #f59e0b; stroke-width: 2; } .lrd-hz { fill: var(--bad); }
+        .lrd-t { fill: var(--text-2); font: 600 11.5px var(--font); } .lrd-t.mut { fill: var(--muted); font-weight: 500; } .lrd-t.hi { fill: var(--text); font-weight: 700; font-size: 13px; }
+        .cr-ctl { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 10px; }
+        .cr-svg { width: 100%; max-width: 520px; display: block; margin: 8px auto 4px; border-radius: 12px; overflow: hidden; }
+        .cr-svg.small { max-width: 360px; }
+        .cr-svg.night .cr-sky { fill: #050b1a; } .cr-svg.night .cr-sea { fill: #020617; } .cr-svg.night .cr-hull { fill: #0f172a; } .cr-svg.night .cr-mast { stroke: #1e293b; } .cr-svg.night .cr-sails { fill: #0f172a; } .cr-svg.night .cr-towline { stroke: #1e293b; }
+        .cr-svg.day .cr-sky { fill: #bfdbfe; } .cr-svg.day .cr-sea { fill: #2563eb; } .cr-svg.day .cr-hull { fill: #374151; } .cr-svg.day .cr-mast { stroke: #374151; } .cr-svg.day .cr-sails { fill: #f8fafc; stroke: #94a3b8; } .cr-svg.day .cr-towline { stroke: #374151; }
+        .cr-mast { stroke-width: 3; } .cr-towline { fill: none; stroke-width: 2; stroke-dasharray: 4 3; }
+        .cr-shape { fill: #0b0b0b; } .cr-yard { stroke: #374151; stroke-width: 3; }
+        .cr-note { fill: #1e3a8a; font: 600 13px var(--font); }
+        .cr-arrows { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+        .cr-arrows .btn-ghost.on, .sn-btn.on { background: var(--accent); color: #fff; }
+        .cr-rule { font-weight: 600; color: var(--muted); font-size: 12px; margin-left: 6px; }
+        .cr-seen { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+        .cr-seen span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: var(--fill); font-size: 12.5px; }
+        .cr-seen i { width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 0 6px currentColor; }
+        .cr-p { font-size: 13.5px; line-height: 1.55; margin: 6px 0; color: var(--text); } .cr-p.mut { color: var(--text-2); }
+        .cr-fog { display: flex; align-items: center; gap: 12px; margin: 6px 0; } .cr-fog b { font-size: 20px; letter-spacing: .12em; } .cr-fog.big { justify-content: center; padding: 30px 0; } .cr-fog.big b { font-size: 30px; }
+        .cr-ul, .cr-ol { margin: 6px 0 0; padding-left: 20px; font-size: 13.5px; line-height: 1.55; } .cr-ul li, .cr-ol li { margin-bottom: 4px; }
+        .cr-range { width: 100%; margin: 6px 0; }
+        .cr-sg { fill: color-mix(in srgb, #22c55e 16%, transparent); } .cr-sr { fill: color-mix(in srgb, #ef4444 14%, transparent); } .cr-sw { fill: color-mix(in srgb, var(--text) 6%, transparent); }
+        .cr-ring { fill: none; stroke: var(--sep-strong); } .cr-sect { stroke: var(--muted); stroke-dasharray: 4 4; }
+        .cr-lab { fill: var(--text-2); font: 600 10.5px var(--font); } .cr-lab.g { fill: #15803d; } .cr-lab.r { fill: #b91c1c; }
+        .cr-own { fill: var(--accent); stroke: #fff; stroke-width: 1.5; } .cr-oth { stroke: #fff; stroke-width: 1.5; } .cr-oth.give { fill: #16a34a; } .cr-oth.stand { fill: #dc2626; }
+        .cr-los { stroke: var(--muted); stroke-dasharray: 2 4; } .cr-hv { stroke: var(--text); stroke-width: 2; }
+        .cr-seenbox { fill: #0b1222; }
+        .cr-score { font-size: 13px; color: var(--text-2); align-self: flex-end; padding-bottom: 8px; } .cr-score b { color: var(--text); font-size: 15px; }
+        .cr-qt { font-weight: 700; font-size: 15px; margin: 6px 0; }
+        .cr-opts { display: flex; flex-direction: column; gap: 8px; }
+        .cr-opt { text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--sep-strong); background: var(--surface-2, var(--fill)); color: var(--text); font: 600 14px var(--font); cursor: pointer; }
+        .cr-opt:hover { border-color: var(--accent); }
+        .cr-opt.ok { background: color-mix(in srgb, var(--ok) 18%, transparent); border-color: var(--ok); } .cr-opt.bad { background: color-mix(in srgb, var(--bad) 16%, transparent); border-color: var(--bad); }
+        .sn-list { display: flex; flex-direction: column; gap: 4px; }
+        .sn-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto 22px; gap: 10px; align-items: center; padding: 7px 4px; border-bottom: 1px solid var(--sep); }
+        .sn-sig { font-size: 17px; font-weight: 800; letter-spacing: .1em; }
+        .sn-mean { font-size: 13px; } .sn-mean small { display: block; color: var(--muted); font-size: 11.5px; }
+        .sn-btn { min-height: 30px; padding: 3px 10px; white-space: nowrap; }
+        .sn-lamp { width: 16px; height: 16px; border-radius: 50%; background: #334155; } .sn-lamp.on { background: #fff; box-shadow: 0 0 14px 5px rgba(255,255,255,.8), 0 0 0 1px #94a3b8; }
+        .by-svg { display: block; } .by-svg .by-sea { fill: #1d4ed8; opacity: .55; } .by-svg.night { background: #020617; border-radius: 8px; } .by-dark { fill: #0f172a; }
+        .by-out { fill: none; stroke: #0f172a; stroke-width: 1.5; } .by-pole { stroke: #1f2937; stroke-width: 3; }
+        .by-flash { display: inline-block; border-radius: 50%; border: 1px solid #334155; transition: background .05s; }
+        .by-pair { display: flex; align-items: flex-end; justify-content: center; gap: 22px; }
+        .by-night { display: flex; flex-direction: column; align-items: center; gap: 10px; background: #020617; padding: 18px 16px 12px; border-radius: 12px; min-width: 120px; }
+        .by-night small { color: #cbd5e1; font-size: 12px; text-align: center; } .by-night.big { padding: 46px 30px 18px; min-width: 200px; }
+        .by-facts { display: flex; flex-direction: column; gap: 4px; font-size: 13px; } .by-facts b { display: inline-block; width: 64px; color: var(--muted); font-weight: 600; }
+        .by-chan, .by-card { width: 100%; max-width: 440px; display: block; margin: 8px auto; border-radius: 12px; }
+        .by-water { fill: color-mix(in srgb, #0ea5e9 22%, var(--surface, #fff)); } .by-land { fill: color-mix(in srgb, #a3a35b 45%, var(--surface, #fff)); }
+        .by-ship { fill: var(--text); } .by-dir { stroke: var(--accent); stroke-width: 3; } .by-dirh { fill: var(--accent); }
+        .by-t { fill: var(--text-2); font: 700 11px var(--font); letter-spacing: .04em; } .by-t.mut { fill: var(--muted); font-weight: 600; } .by-t.b { fill: var(--text); font-size: 12.5px; }
+        .by-quad { stroke: var(--muted); stroke-dasharray: 6 5; } .by-rock { fill: #78350f; stroke: #451a03; } .by-selc { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: var(--accent); }
+        .by-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+        .by-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 10px; border: 1px solid var(--sep); background: transparent; color: var(--text); font-size: 11.5px; cursor: pointer; text-align: center; }
+        .by-tile.on { border-color: var(--accent); background: var(--accent-soft); }
+        .by-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+        .by-qpic { display: flex; justify-content: center; padding: 10px 0; }
+        .sr-ghost { fill: none; stroke: var(--sep-strong); stroke-width: 1.5; } .sr-trk { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+        .sr-orig { stroke: var(--muted); stroke-dasharray: 6 5; } .sr-person { fill: #f97316; stroke: #fff; stroke-width: 2; } .sr-ship { fill: var(--text); }
+        .sr-t { fill: var(--text-2); font: 600 11.5px var(--font); } .sr-t.mut { fill: var(--muted); font-weight: 500; }
+        .sr-leg { stroke: var(--accent); stroke-width: 2.2; } .sr-ah { fill: var(--accent); } .sr-n { fill: var(--text); font: 700 11px var(--font); }
+        .sr-area { fill: color-mix(in srgb, var(--accent) 8%, transparent); stroke: var(--muted); stroke-dasharray: 5 4; }
+        .sr-mark { fill: #f59e0b; stroke: #fff; stroke-width: 1.5; }
+        .sr-datum { fill: #f97316; stroke: #fff; stroke-width: 2; } .sr-csp { fill: var(--text); }
+        .sr-pc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; font-size: 13px; } .sr-pc p { margin: 4px 0 0; line-height: 1.5; }
+        @media (max-width: 640px) { .cr-ctl { grid-template-columns: 1fr; } .sn-row { grid-template-columns: 74px minmax(0, 1fr) auto; } .sn-row .sn-lamp { display: none; } .by-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sr-pc { grid-template-columns: 1fr; } }
         .ce-sky { width: 100%; max-width: 460px; display: block; margin: 0 auto 8px; }
         .ce-sky .ce-card { fill: rgba(255,255,255,.75); font: 700 12px var(--font); }
         .ce-sky .ce-lbl { fill: rgba(255,255,255,.85); font: 500 9.5px var(--font); pointer-events: none; }
@@ -8655,6 +8763,783 @@ const Proof = (function () {
             );
         }
 
+        // ===== Bridge diagrams =====
+        function GcMap({ a1, o1, a2, o2, r }) {
+            const A = bV(a1, o1), B = bV(a2, o2);
+            const unwrap = (pts) => { const out = []; let off = 0, prev = null; pts.forEach(([la, lo]) => { if (prev !== null) { const d = lo + off - prev; if (d > 180) off -= 360; else if (d < -180) off += 360; } const L = lo + off; out.push([la, L]); prev = L; }); return out; };
+            const gc = unwrap(Array.from({ length: 121 }, (_, i) => bP(bSlerp(A, B, i / 120))));
+            const dlon = bDz(o2, o1), Y = (la) => Math.log(Math.tan((45 + Math.max(-89.5, Math.min(89.5, la)) / 2) * AD));
+            const rl = Array.from({ length: 61 }, (_, i) => { const f = i / 60; const y = Y(a1) + (Y(a2) - Y(a1)) * f; const la = Math.abs(a2 - a1) < 1e-6 ? a1 : (2 * Math.atan(Math.exp(y)) / AD - 90); return [la, o1 + dlon * f]; });
+            const wps = unwrap([r.legs[0].from, ...r.legs.map((l) => l.to)]);
+            const uw = (lo) => lo + 360 * Math.round((gc[60][1] - lo) / 360);
+            const X = (lo) => (lo + 180) * 10, Yp = (la) => (90 - la) * 10;
+            const path = (pts) => pts.map((p, i) => (i ? 'L' : 'M') + X(p[1]).toFixed(1) + ' ' + Yp(p[0]).toFixed(1)).join(' ');
+            const allP = [...gc, ...rl.map((p) => [p[0], p[1] + 360 * Math.round((gc[60][1] - (o1 + dlon / 2)) / 360)])];
+            let mnx = Math.min(...allP.map((p) => X(p[1]))), mxx = Math.max(...allP.map((p) => X(p[1]))), mny = Math.min(...allP.map((p) => Yp(p[0]))), mxy = Math.max(...allP.map((p) => Yp(p[0])));
+            let w = mxx - mnx, h = mxy - mny; const padX = Math.max(w * 0.14, 160), padY = Math.max(h * 0.25, 120);
+            mnx -= padX; mxx += padX; mny -= padY; mxy += padY; w = mxx - mnx; h = mxy - mny;
+            const AR = 2; if (w / h > AR) { const nh = w / AR; mny -= (nh - h) / 2; h = nh; } else { const nw = h * AR; mnx -= (nw - w) / 2; w = nw; }
+            if (mny < 0) mny = 0; if (mny + h > 1800) mny = Math.max(0, 1800 - h);
+            const z = 1000 / w, sw = 2 / z, rr = 4.5 / z, fs = 13 / z;
+            const shift = 360 * Math.round((gc[60][1] - (o1 + dlon / 2)) / 360);
+            const grat = [];
+            for (let lo = Math.floor((mnx / 10 - 180) / 10) * 10; lo <= mxx / 10 - 180; lo += 10) grat.push(<line key={'o' + lo} x1={X(lo)} x2={X(lo)} y1={mny} y2={mny + h} className="gcm-gr" style={{ strokeWidth: sw * 0.4 }} />);
+            for (let la = -80; la <= 80; la += 10) grat.push(<line key={'a' + la} x1={mnx} x2={mnx + w} y1={Yp(la)} y2={Yp(la)} className="gcm-gr" style={{ strokeWidth: sw * 0.4 }} />);
+            const glab = [];
+            for (let la = -80; la <= 80; la += 20) if (Yp(la) > mny + fs && Yp(la) < mny + h - 4) glab.push(<text key={'la' + la} x={mnx + 6 / z} y={Yp(la) - 4 / z} className="gcm-gl" style={{ fontSize: fs * 0.8 }}>{Math.abs(la)}°{la > 0 ? 'N' : la < 0 ? 'S' : ''}</text>);
+            for (let lo = Math.ceil((mnx / 10 - 180) / 20) * 20; lo <= mxx / 10 - 180; lo += 20) { const L = anrm(lo + 180) - 180; glab.push(<text key={'lo' + lo} x={X(lo) + 4 / z} y={mny + h - 6 / z} className="gcm-gl" style={{ fontSize: fs * 0.8 }}>{Math.abs(L)}°{L > 0 && L < 180 ? 'E' : L < 0 ? 'W' : ''}</text>); }
+            return (
+                <div>
+                    <svg className="gcm-svg" viewBox={`${mnx} ${mny} ${w} ${h}`} role="img" aria-label="Great circle and rhumb line chart">
+                        <rect x={mnx} y={mny} width={w} height={h} className="wm-sea" />
+                        {[-3600, 0, 3600].map((dx) => <path key={dx} d={WM_LAND} transform={`translate(${dx} 0)`} className="wm-land" />)}
+                        {grat}
+                        <path d={path(rl.map((p) => [p[0], p[1] + shift]))} className="gcm-rl" style={{ strokeWidth: sw, strokeDasharray: `${10 / z} ${7 / z}` }} />
+                        <path d={path(gc)} className="gcm-gc" style={{ strokeWidth: sw * 1.4 }} />
+                        {wps.slice(1, -1).map((p, i) => <circle key={i} cx={X(p[1])} cy={Yp(p[0])} r={rr * 0.7} className="gcm-wp" />)}
+                        {r.vtx && <circle cx={X(uw(r.vtx[1]))} cy={Yp(r.vtx[0])} r={rr * 1.2} className="gcm-vx" />}
+                        {r.comp && <line x1={X(uw(r.comp.v1[1]))} y1={Yp(r.comp.v1[0])} x2={X(uw(r.comp.v2[1]))} y2={Yp(r.comp.v2[0])} className="gcm-lim" style={{ strokeWidth: sw }} />}
+                        <circle cx={X(gc[0][1])} cy={Yp(gc[0][0])} r={rr * 1.2} className="gcm-a" />
+                        <circle cx={X(gc[120][1])} cy={Yp(gc[120][0])} r={rr * 1.2} className="gcm-b" />
+                        <text x={X(gc[0][1]) + 9 / z} y={Yp(gc[0][0]) + 20 / z} className="gcm-t" style={{ fontSize: fs, strokeWidth: 3 / z }}>From</text>
+                        <text x={X(gc[120][1]) + 9 / z} y={Yp(gc[120][0]) + 20 / z} className="gcm-t" style={{ fontSize: fs, strokeWidth: 3 / z }}>To</text>
+                        {glab}
+                    </svg>
+                    <div className="gcm-key"><span><i className="gc" />Great circle</span><span><i className="rl" />Rhumb line</span><span><i className="vx" />Vertex</span><span><i className="wp" />Waypoints</span>{r.comp && <span><i className="lim" />Limiting latitude</span>}</div>
+                    <div className="cx-hint">On this plate carrée chart the great circle bows towards the pole; on the globe it is the shorter track. On a Mercator chart the rhumb line is the straight one.</div>
+                </div>
+            );
+        }
+
+        function UkcDiagram({ depth, tide, T, sq, heel, swell, req, ukc }) {
+            if (![depth, T].every(isFinite) || depth <= 0 || T <= 0) return <div className="cx-hint" style={{ padding: 20, textAlign: 'center' }}>Enter the depth and draft to draw the diagram.</div>;
+            const W = 560, H = 300, x0 = 140, x1 = 470, top = 40;
+            const h = depth + (tide || 0), total = Math.max(h, T + sq + heel + swell) * 1.08 + 0.5;
+            const k = (H - top - 40) / total; // px per metre
+            const ySea = top, yCD = top + (tide || 0) * k, yBed = top + h * k;
+            const kAft = T, kFwd = T + sq, kHeel = heel, kSw = swell;
+            const yKa = ySea + kAft * k, yKf = ySea + kFwd * k;
+            const hull = `M${x0} ${ySea - 24} L${x1 - 18} ${ySea - 24} L${x1 + 22} ${ySea - 32} L${x1} ${yKf} L${x0 + 30} ${yKa} Q${x0} ${yKa} ${x0} ${yKa - 18} Z`;
+            const dim = (x, ya, yb, txt, cls, left, rot) => (Math.abs(yb - ya) < 1 ? null : <g className={'ukd-dim ' + (cls || '')}><line x1={x} y1={ya} x2={x} y2={yb} markerStart="url(#ukA)" markerEnd="url(#ukA)" />{rot ? <text x={x - 6} y={(ya + yb) / 2} textAnchor="middle" transform={`rotate(-90 ${x - 6} ${(ya + yb) / 2})`}>{txt}</text> : <text x={left ? x - 6 : x + 6} y={(ya + yb) / 2 + 4} textAnchor={left ? 'end' : 'start'}>{txt}</text>}</g>);
+            const yLow = yKf + (kHeel + kSw) * k;
+            return (
+                <svg className="ukd-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Under keel clearance diagram">
+                    <defs><marker id="ukA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" className="ukd-ah" /></marker>
+                        <pattern id="ukBed" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" className="ukd-hatch" /></pattern></defs>
+                    <rect x="0" y={ySea} width={W} height={yBed - ySea} className="ukd-water" />
+                    <rect x="0" y={yBed} width={W} height={H - yBed} fill="url(#ukBed)" className="ukd-bed" />
+                    <line x1="0" y1={yBed} x2={W} y2={yBed} className="ukd-bedl" />
+                    <line x1="0" y1={ySea} x2={W} y2={ySea} className="ukd-sea" />
+                    {tide ? <line x1="0" y1={yCD} x2={W} y2={yCD} className="ukd-cd" /> : null}
+                    <text x={W - 6} y={ySea - 5} textAnchor="end" className="ukd-lbl">Sea level</text>
+                    {tide ? <text x={W - 6} y={yCD - 4} textAnchor="end" className="ukd-lbl mut">Chart datum</text> : null}
+                    <text x={W - 6} y={yBed + 15} textAnchor="end" className="ukd-lbl">Seabed</text>
+                    <path d={hull} className="ukd-hull" />
+                    <line x1={x0} y1={yKa} x2={x1 + 4} y2={ySea + T * k} className="ukd-static" />
+                    <text x={x0 + 6} y={ySea - 10} className="ukd-lbl inv">AFT</text><text x={x1 - 34} y={ySea - 10} className="ukd-lbl inv">FWD</text>
+                    {(kHeel + kSw) > 0 && <rect x={x1 - 60} y={yKf} width="60" height={(kHeel + kSw) * k} className="ukd-allow" />}
+                    {dim(40, ySea, yBed, 'Depth ' + h.toFixed(2) + ' m', '', false, true)}
+                    {tide ? dim(90, ySea, yCD, 'Tide ' + tide.toFixed(2), 'mut', false, (yCD - ySea) > 60) : null}
+                    {dim(x0 + 70, ySea, yKa, 'Draft ' + T.toFixed(2) + ' m', '', false)}
+                    {sq > 0.005 && dim(x1 + 30, ySea + T * k, yKf, 'Squat ' + sq.toFixed(2), 'sq', false)}
+                    {(kHeel + kSw) > 0.005 && dim(x1 - 66, yKf, yLow, 'Heel + waves ' + (kHeel + kSw).toFixed(2), 'mut', true)}
+                    {dim(x1 - 20, yLow, yBed, 'UKC ' + ukc.toFixed(2) + ' m', ukc >= req ? 'ok' : 'bad', false)}
+                    {isFinite(req) && req > 0 && <g><line x1={x1 - 90} x2={W} y1={yBed - req * k} y2={yBed - req * k} className="ukd-req" /><text x={W - 6} y={yBed - req * k - 4} textAnchor="end" className="ukd-lbl req">Required UKC {req.toFixed(2)} m</text></g>}
+                </svg>
+            );
+        }
+
+        function WopDiagram({ c1, c2, R, wo, delayNm }) {
+            if (![c1, c2, R, wo].every(isFinite) || R <= 0) return <div className="cx-hint" style={{ padding: 20, textAlign: 'center' }}>Enter both courses, the speed and the rate of turn or radius.</div>;
+            const a = bDz(c2, c1), stb = a > 0, d = R * Math.tan(Math.abs(a) / 2 * AD);
+            const u1 = [Math.sin(c1 * AD), Math.cos(c1 * AD)], u2 = [Math.sin(c2 * AD), Math.cos(c2 * AD)];
+            const n1 = stb ? [u1[1], -u1[0]] : [-u1[1], u1[0]];
+            const T1 = [-d * u1[0], -d * u1[1]], T2 = [d * u2[0], d * u2[1]], C = [T1[0] + R * n1[0], T1[1] + R * n1[1]];
+            const Wp = [-(wo) * u1[0], -(wo) * u1[1]];
+            const L = Math.max(wo * 1.8, R * 1.6, d * 2.2, 0.3);
+            const S0 = [-L * u1[0], -L * u1[1]], E0 = [L * u2[0], L * u2[1]];
+            const pts = [S0, E0, Wp, T1, T2, [0, 0], C];
+            const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+            const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
+            const W = 440, H = 380, pad = 46, sc = Math.min((W - 2 * pad) / Math.max(maxx - minx, 1e-6), (H - 2 * pad) / Math.max(maxy - miny, 1e-6));
+            const P = (p) => [pad + (p[0] - minx) * sc + ((W - 2 * pad) - (maxx - minx) * sc) / 2, H - pad - (p[1] - miny) * sc - ((H - 2 * pad) - (maxy - miny) * sc) / 2];
+            const [sx, sy] = P(S0), [ex, ey] = P(E0), [ox, oy] = P([0, 0]), [t1x, t1y] = P(T1), [t2x, t2y] = P(T2), [wx, wy] = P(Wp), [cx, cy] = P(C);
+            const rp = R * sc;
+            const sweep = stb ? 1 : 0, large = Math.abs(a) > 180 ? 1 : 0;
+            const lbl = (x, y, t, cls, anc) => <text x={x} y={y} className={'wod-t ' + (cls || '')} textAnchor={anc || 'start'}>{t}</text>;
+            return (
+                <svg className="wod-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Wheel over diagram">
+                    <defs><marker id="woA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" className="wod-ah" /></marker></defs>
+                    <line x1={W - 26} y1="44" x2={W - 26} y2="14" className="wod-n" markerEnd="url(#woA)" /><text x={W - 26} y="58" textAnchor="middle" className="wod-t mut">N</text>
+                    <line x1={sx} y1={sy} x2={ox} y2={oy} className="wod-trk" />
+                    <line x1={ox} y1={oy} x2={ex} y2={ey} className="wod-trk" markerEnd="url(#woA)" />
+                    <line x1={cx} y1={cy} x2={t1x} y2={t1y} className="wod-rad" /><line x1={cx} y1={cy} x2={t2x} y2={t2y} className="wod-rad" />
+                    {lbl((cx + t1x) / 2 + 4, (cy + t1y) / 2 - 4, 'R ' + R.toFixed(2), 'mut')}
+                    <path d={`M${t1x} ${t1y} A${rp} ${rp} 0 ${large} ${sweep} ${t2x} ${t2y}`} className="wod-arc" />
+                    {delayNm > 0 && <line x1={wx} y1={wy} x2={t1x} y2={t1y} className="wod-delay" />}
+                    <circle cx={ox} cy={oy} r="5" className="wod-cap" />{(() => { const dx = ox - cx, dy = oy - cy, l = Math.hypot(dx, dy) || 1; const lx = ox + dx / l * 16, ly = oy + dy / l * 16 + 4; return lbl(lx, ly, 'Course alteration point', '', dx >= 0 ? 'start' : 'end'); })()}
+                    <circle cx={wx} cy={wy} r="7" className="wod-wop" />{lbl(wx + 10, wy - 8, 'Wheel over ' + wo.toFixed(2) + ' NM', 'hi')}
+                    <circle cx={cx} cy={cy} r="2.5" className="wod-c" />
+                    {lbl(sx + 6, sy - 6, bZ(c1), 'mut')}{lbl(ex - 6, ey + 16, bZ(c2), 'mut', 'end')}
+                    <text x="10" y="18" className="wod-t mut">{stb ? 'Starboard' : 'Port'} turn of {Math.abs(a).toFixed(0)}°{delayNm > 0 ? ', dashed: run before the rudder bites' : ''}</text>
+                </svg>
+            );
+        }
+
+        function LightsDiagram({ he, hl, geo, lum }) {
+            if (!(he > 0) || !(hl > 0)) return <div className="cx-hint" style={{ padding: 20, textAlign: 'center' }}>Enter the height of eye and the elevation of the light.</div>;
+            const W = 560, H = 230, cx = W / 2, R = 1500, cy = 168 + R; // earth circle
+            const d1 = 2.08 * Math.sqrt(he), d2 = 2.08 * Math.sqrt(hl), tot = d1 + d2;
+            const ang = 0.27 / Math.max(tot, 1); // radians per NM on the drawing
+            const ptA = (nm, up) => { const t = (nm - tot / 2) * ang; return [cx + (R + up) * Math.sin(t), cy - (R + up) * Math.cos(t)]; };
+            const sh = 70 / Math.max(Math.sqrt(he), Math.sqrt(hl)); // exaggerated heights
+            const o0 = ptA(0, 0), o1 = ptA(0, Math.sqrt(he) * sh), l0 = ptA(tot, 0), l1 = ptA(tot, Math.sqrt(hl) * sh), hz = ptA(d1, 0);
+            const arc = Array.from({ length: 41 }, (_, i) => ptA(-tot * 0.1 + tot * 1.2 * i / 40, 0));
+            return (
+                <svg className="lrd-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Geographical range of a light">
+                    <path d={'M' + arc.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') + ` L${W} ${H} L0 ${H} Z`} className="lrd-sea" />
+                    <path d={`M${o1[0]} ${o1[1]} L${hz[0]} ${hz[1]} L${l1[0]} ${l1[1]}`} className="lrd-ray" fill="none" />
+                    <line x1={o0[0]} y1={o0[1]} x2={o1[0]} y2={o1[1]} className="lrd-mast" />
+                    <path d={`M${o0[0] - 22} ${o0[1] - 4} L${o0[0] + 22} ${o0[1] - 4} L${o0[0] + 14} ${o0[1] + 6} L${o0[0] - 16} ${o0[1] + 6}Z`} className="lrd-ship" />
+                    <circle cx={o1[0]} cy={o1[1]} r="4" className="lrd-eye" />
+                    <path d={`M${l0[0] - 9} ${l0[1]} L${l1[0] - 4} ${l1[1]} L${l1[0] + 4} ${l1[1]} L${l0[0] + 9} ${l0[1]}Z`} className="lrd-tower" />
+                    <circle cx={l1[0]} cy={l1[1]} r="6" className="lrd-light" />
+                    <circle cx={hz[0]} cy={hz[1]} r="3.5" className="lrd-hz" />
+                    <text x={hz[0]} y={hz[1] + 18} textAnchor="middle" className="lrd-t">Sea horizon</text>
+                    <text x={o1[0] - 8} y={o1[1] - 8} textAnchor="end" className="lrd-t">Eye {he} m</text>
+                    <text x={l1[0] + 10} y={l1[1] + 4} className="lrd-t">Light {hl} m</text>
+                    <text x={(o0[0] + hz[0]) / 2} y={hz[1] + 40} textAnchor="middle" className="lrd-t mut">{d1.toFixed(1)} NM</text>
+                    <text x={(hz[0] + l0[0]) / 2} y={hz[1] + 40} textAnchor="middle" className="lrd-t mut">{d2.toFixed(1)} NM</text>
+                    <text x={cx} y="20" textAnchor="middle" className="lrd-t hi">Geographical range {geo.toFixed(1)} NM{isFinite(lum) ? ' · luminous range ' + lum.toFixed(1) + ' NM' : ''}</text>
+                    <text x={cx} y="38" textAnchor="middle" className="lrd-t mut">{isFinite(lum) ? (lum < geo ? 'Visibility limits it: the light appears at ' + lum.toFixed(1) + ' NM, already above the horizon' : 'The light rises over the horizon (dips) at ' + geo.toFixed(1) + ' NM') : 'Heights exaggerated, earth curvature to scale with distance'}</text>
+                </svg>
+            );
+        }
+
+        // ===== Bridge learning: shared sound engine =====
+        let snAC = null;
+        function snCtx() { if (!snAC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; snAC = new C(); } if (snAC.state === 'suspended') snAC.resume(); return snAC; }
+        // tokens: s short blast 1 s, p prolonged 4.5 s, b bell rung rapidly 5 s, g gong 5 s, k three bell strokes
+        function snPlay(tokens, onStep) {
+            const ac = snCtx(); if (!ac) return () => {};
+            const out = ac.createGain(); out.gain.value = 0.25; out.connect(ac.destination);
+            let t = ac.currentTime + 0.08; const t0 = t; const marks = [];
+            const horn = (dur) => {
+                const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 0.06); g.gain.setValueAtTime(1, t + dur - 0.08); g.gain.linearRampToValueAtTime(0, t + dur);
+                const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100; lp.connect(g); g.connect(out);
+                [150, 300, 451].forEach((f, i) => { const o = ac.createOscillator(); o.type = i ? 'sine' : 'sawtooth'; o.frequency.value = f; const og = ac.createGain(); og.gain.value = [0.7, 0.35, 0.2][i]; o.connect(og); og.connect(lp); o.start(t); o.stop(t + dur + 0.05); });
+                marks.push([t - t0, dur]); t += dur;
+            };
+            const strike = (at, f, decay, vol) => { const g = ac.createGain(); g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(0.001, at + decay); g.connect(out); [1, 2.76, 5.4].forEach((m, i) => { const o = ac.createOscillator(); o.frequency.value = f * m; const og = ac.createGain(); og.gain.value = [1, 0.4, 0.15][i]; o.connect(og); og.connect(g); o.start(at); o.stop(at + decay); }); };
+            tokens.split('').forEach((c) => {
+                if (c === 's') { horn(1); t += 1; } else if (c === 'p') { horn(4.5); t += 1.2; }
+                else if (c === 'b') { for (let x = 0; x < 5; x += 0.13) strike(t + x, 1150, 0.5, 0.35); marks.push([t - t0, 5]); t += 5.6; }
+                else if (c === 'g') { for (let x = 0; x < 5; x += 0.22) strike(t + x, 170, 1.2, 0.6); marks.push([t - t0, 5]); t += 5.6; }
+                else if (c === 'k') { for (let x = 0; x < 3; x++) strike(t + x * 0.9, 1150, 0.8, 0.6); marks.push([t - t0, 2.6]); t += 3.2; }
+            });
+            const timers = onStep ? marks.map(([st, d], i) => [setTimeout(() => onStep(i, true), st * 1000 + 80), setTimeout(() => onStep(i, false), (st + d) * 1000 + 80)]).flat() : [];
+            const endT = setTimeout(() => onStep && onStep(-1, false), (t - t0) * 1000 + 200);
+            return () => { try { out.gain.cancelScheduledValues(ac.currentTime); out.gain.setValueAtTime(0, ac.currentTime); out.disconnect(); } catch (e) {} timers.forEach(clearTimeout); clearTimeout(endT); onStep && onStep(-1, false); };
+        }
+        const snTxt = (tk) => tk.split('').map((c) => ({ s: '•', p: '—', b: 'bell 5 s', g: 'gong 5 s', k: '3 strokes' })[c]).join(' ');
+        function SnButton({ tokens, label, onLamp }) {
+            const [on, setOn] = useState(false); const stop = useRef(null);
+            useEffect(() => () => stop.current && stop.current(), []);
+            const go = () => { if (on) { stop.current && stop.current(); setOn(false); return; } setOn(true); stop.current = snPlay(tokens, (i, lit) => { if (i < 0) { setOn(false); onLamp && onLamp(false); } else onLamp && onLamp(lit); }); };
+            return <button type="button" className={'btn-ghost sn-btn' + (on ? ' on' : '')} onClick={go} aria-label={(on ? 'Stop ' : 'Play ') + (label || 'signal')}>{on ? '■ Stop' : '▶ Play'}</button>;
+        }
+
+        // ===== COLREGs: lights, shapes, sound signals, situations =====
+        const CR_KEY = 'tfm_br_colreg_v1';
+        const CR_DEF = () => ({ view: 'lights', type: 'pd', aspect: 'stbd', night: true, big: true, way: true, long: false, brg: '40', hdg: '250', qMode: 'mix' });
+        const CR_TYPES = [
+            ['pd', 'Power-driven vessel underway', '23'], ['sail', 'Sailing vessel underway', '25'], ['sailpow', 'Sailing vessel also under engine', '25(e)'],
+            ['trawl', 'Fishing: trawling', '26(b)'], ['fish', 'Fishing: other than trawling', '26(c)'], ['nuc', 'Not under command', '27(a)'],
+            ['ram', 'Restricted in ability to manoeuvre', '27(b)'], ['cbd', 'Constrained by her draught', '28'], ['tow', 'Power-driven vessel towing astern', '24(a)'],
+            ['pilot', 'Pilot vessel on duty', '29'], ['mine', 'Mine clearance', '27(f)'], ['anchor', 'At anchor', '30'], ['aground', 'Aground', '30(d)']
+        ];
+        const CR_ASPECTS = [['ahead', 'Ahead (her bow)'], ['stbd', 'Her starboard side'], ['port', 'Her port side'], ['astern', 'Astern (her stern)']];
+        function crSpec(type, o) {
+            const big = o.big, way = o.way;
+            const pdM = big ? 2 : 1;
+            const base = { mast: 0, towM: 0, sides: false, stern: false, towL: false, ar: [], anch: false, shapes: [], fog: '', fogT: '', note: '' };
+            const S = {
+                pd: { mast: pdM, sides: true, stern: true, fog: way ? 'p' : 'pp', fogT: way ? 'Making way: one prolonged blast every 2 minutes' : 'Underway, not making way: two prolonged blasts every 2 minutes', note: 'Second masthead light abaft and higher than the forward one for a vessel of 50 m or more. Masthead lights 225° (from right ahead to 22.5° abaft the beam), sidelights 112.5°, stern light 135°.' },
+                sail: { sides: true, stern: true, ar: [['R', 'G']], fog: 'pss', fogT: 'One prolonged and two short every 2 minutes', note: 'Sidelights and stern light only. May also carry red over green all-round lights at the masthead (shown here). Never with a combined lantern.' },
+                sailpow: { mast: pdM, sides: true, stern: true, shapes: ['cone-d'], fog: way ? 'p' : 'pp', fogT: 'As a power-driven vessel', note: 'She is a power-driven vessel under the Rules. By day: a cone, apex downwards, forward where best seen.' },
+                trawl: { mast: big ? 1 : 0, ar: [['G', 'W']], sides: way, stern: way, shapes: ['cone-d', 'cone-u'], fog: 'pss', fogT: 'One prolonged and two short every 2 minutes', note: 'Green over white all-round. A masthead light abaft and higher than the green light if 50 m or more. Sidelights and stern light only when making way. Day: two cones with apexes together.' },
+                fish: { ar: [['R', 'W']], sides: way, stern: way, shapes: ['cone-d', 'cone-u'], fog: 'pss', fogT: 'One prolonged and two short every 2 minutes', note: 'Red over white all-round. Gear extending more than 150 m: an all-round white light (by day a cone apex up) in the direction of the gear. Sidelights and stern light only when making way.' },
+                nuc: { ar: [['R', 'R']], sides: way, stern: way, shapes: ['ball', 'ball'], fog: 'pss', fogT: 'One prolonged and two short every 2 minutes', note: 'Two all-round red in a vertical line. Sidelights and stern light only when making way. No masthead lights. Day: two balls.' },
+                ram: { mast: way ? pdM : 0, ar: [['R', 'W', 'R']], sides: way, stern: way, shapes: ['ball', 'diamond', 'ball'], fog: 'pss', fogT: 'One prolonged and two short every 2 minutes', note: 'Red, white, red all-round. When making way also masthead lights, sidelights and stern light; at anchor also anchor lights. Day: ball, diamond, ball.' },
+                cbd: { mast: pdM, sides: true, stern: true, ar: [['R', 'R', 'R']], shapes: ['cyl'], fog: 'pss', fogT: 'One prolonged and two short every 2 minutes', note: 'Power-driven lights plus three all-round red in a vertical line. Day: a cylinder.' },
+                tow: { mast: big ? 1 : 0, towM: o.long ? 3 : 2, sides: true, stern: true, towL: true, shapes: o.long ? ['diamond'] : [], fog: 'pss', fogT: 'One prolonged and two short every 2 minutes; the towed vessel, if manned, one prolonged and three short', note: (o.long ? 'Tow longer than 200 m: three masthead lights in a vertical line and a diamond by day.' : 'Tow 200 m or less: two masthead lights in a vertical line.') + ' Yellow towing light above the stern light.' },
+                pilot: { ar: [['W', 'R']], sides: true, stern: true, shapes: [], fog: 'ssss', fogT: 'May sound four short (identity) in addition to the signal for a power-driven vessel', note: 'White over red all-round at or near the masthead. Underway also sidelights and stern light; at anchor also anchor lights. Day: flag H.' },
+                mine: { mast: pdM, sides: true, stern: true, ar: [], mine: true, shapes: ['mine'], fog: 'pss', fogT: 'As a vessel restricted in her ability to manoeuvre', note: 'Three all-round green: one near the foremast head and one at each end of the fore yard. Dangerous to approach within 1000 m. Day: three balls in the same places.' },
+                anchor: { anch: true, shapes: ['ball'], fog: 'b', fogT: 'Bell rung rapidly for 5 seconds every minute; 100 m or more: also a gong aft for 5 seconds. May sound one short, one prolonged, one short to warn', note: 'All-round white forward and a lower all-round white aft (one light enough under 50 m). Vessels of 100 m or more also use working lights to light the decks. Day: one ball forward.' },
+                aground: { anch: true, ar: [['R', 'R']], shapes: ['ball', 'ball', 'ball'], fog: 'kbk', fogT: 'Three separate strokes on the bell, the rapid ringing, then three separate strokes', note: 'Anchor lights plus two all-round red in a vertical line. Day: three balls in a vertical line.' }
+            };
+            return { ...base, ...S[type] };
+        }
+        // which lights are seen from an aspect
+        function crSeen(sp, aspect) {
+            const out = [];
+            if (aspect !== 'astern') { for (let i = 0; i < sp.mast; i++) out.push('W masthead'); for (let i = 0; i < sp.towM; i++) out.push('W masthead (towing)'); }
+            if (sp.sides) { if (aspect === 'ahead') out.push('G starboard sidelight', 'R port sidelight'); else if (aspect === 'stbd') out.push('G starboard sidelight'); else if (aspect === 'port') out.push('R port sidelight'); }
+            if (aspect === 'astern') { if (sp.stern) out.push('W stern light'); if (sp.towL) out.push('Y towing light'); }
+            sp.ar.forEach((st) => st.forEach((c) => out.push(c + ' all-round')));
+            if (sp.mine) out.push('G all-round', 'G all-round', 'G all-round');
+            if (sp.anch) out.push('W anchor light forward', 'W anchor light aft');
+            return out;
+        }
+        const CR_COL = { W: '#ffffff', R: '#ff3b30', G: '#22e06b', Y: '#ffd21f' };
+        function CrVessel({ type, aspect, night, big, way, long, small }) {
+            const sp = crSpec(type, { big, way, long });
+            const W = 420, H = 260, sea = 205;
+            const side = aspect === 'stbd' || aspect === 'port';
+            const fx = (x) => (aspect === 'port' ? W - x : x); // mirror for port side view (bow to the left)
+            const L = []; // [x, y, colour]
+            const shp = []; // [x, y, kind]
+            const sail = type === 'sail';
+            if (side) {
+                const fwd = 285, aft = 170;
+                // masthead lights
+                if ((sp.mast >= 1 && type !== 'trawl') || sp.towM) { const n = Math.max(sp.towM, sp.mast >= 1 ? 1 : 0); for (let i = 0; i < n; i++) L.push([fx(fwd), 112 + i * 18, 'W']); }
+                if (sp.mast >= 2 || (type === 'trawl' && sp.mast === 1) || (type === 'tow' && sp.mast === 1)) L.push([fx(aft), 82, 'W']);
+                if (sp.sides) L.push([fx(312), 168, aspect === 'stbd' ? 'G' : 'R']);
+                sp.ar.forEach((st) => st.forEach((c, i) => L.push([fx(sail ? 215 : type === 'trawl' ? fwd - 26 : 228), (sail ? 46 : type === 'trawl' ? 104 : 52) + i * 22, c])));
+                if (sp.mine) { L.push([fx(fwd), 66, 'G'], [fx(fwd - 18), 90, 'G'], [fx(fwd + 18), 90, 'G']); }
+                if (sp.anch) { L.push([fx(352), 128, 'W']); if (big) L.push([fx(80), 150, 'W']); }
+                sp.shapes.forEach((k, i) => shp.push([fx(k === 'mine' ? fwd : k === 'ball' && sp.anch && sp.shapes.length === 1 ? 340 : 228), 52 + i * 28, k]));
+            } else {
+                const cx = W / 2;
+                if (aspect === 'ahead') {
+                    const n = type === 'trawl' ? 0 : Math.max(sp.towM, sp.mast >= 1 ? 1 : 0); for (let i = 0; i < n; i++) L.push([cx, 122 + i * 18, 'W']);
+                    if (sp.mast >= 2 || (type === 'trawl' && sp.mast === 1) || (type === 'tow' && sp.mast === 1)) L.push([cx, type === 'trawl' ? 72 : 94, 'W']);
+                    if (sp.sides) { L.push([cx - 44, 176, 'G'], [cx + 44, 176, 'R']); }
+                } else {
+                    if (sp.stern) L.push([cx, 176, 'W']);
+                    if (sp.towL) L.push([cx, 158, 'Y']);
+                }
+                sp.ar.forEach((st) => st.forEach((c, i) => L.push([cx, (type === 'trawl' ? 100 : 22) + i * 22, c])));
+                if (sp.mine) { L.push([cx, 60, 'G'], [cx - 38, 80, 'G'], [cx + 38, 80, 'G']); }
+                if (sp.anch) { if (aspect === 'ahead') { L.push([cx, 104, 'W']); if (big) L.push([cx, 140, 'W']); } else { if (big) L.push([cx, 140, 'W']); L.push([cx, 104, 'W']); } }
+                sp.shapes.forEach((k, i) => shp.push([cx, 46 + i * 28, k]));
+            }
+            const hull = side ? `M${fx(60)} ${sea - 40} L${fx(330)} ${sea - 40} L${fx(368)} ${sea - 52} L${fx(350)} ${sea} L${fx(78)} ${sea} Z` : aspect === 'ahead' ? `M${W / 2 - 62} ${sea - 44} L${W / 2 + 62} ${sea - 44} L${W / 2 + 18} ${sea} L${W / 2 - 18} ${sea} Z` : `M${W / 2 - 66} ${sea - 40} L${W / 2 + 66} ${sea - 40} L${W / 2 + 52} ${sea} L${W / 2 - 52} ${sea} Z`;
+            const mastsX = side ? (sail ? [fx(215)] : [fx(285), ...(big || type === 'trawl' || type === 'tow' ? [fx(170)] : []), fx(228)]) : [W / 2];
+            const shapeEl = ([x, y, k], i) => {
+                const c = 'cr-shape';
+                if (k === 'ball') return <circle key={i} cx={x} cy={y} r="10" className={c} />;
+                if (k === 'cone-d') return <path key={i} d={`M${x - 11} ${y - 10} L${x + 11} ${y - 10} L${x} ${y + 11} Z`} className={c} />;
+                if (k === 'cone-u') return <path key={i} d={`M${x - 11} ${y + 10} L${x + 11} ${y + 10} L${x} ${y - 11} Z`} className={c} />;
+                if (k === 'diamond') return <path key={i} d={`M${x} ${y - 13} L${x + 10} ${y} L${x} ${y + 13} L${x - 10} ${y} Z`} className={c} />;
+                if (k === 'cyl') return <rect key={i} x={x - 8} y={y - 13} width="16" height="26" rx="2" className={c} />;
+                if (k === 'mine') return <g key={i}><circle cx={x} cy={44} r="9" className={c} /><circle cx={x - 26} cy={70} r="9" className={c} /><circle cx={x + 26} cy={70} r="9" className={c} /><line x1={x - 30} y1={60} x2={x + 30} y2={60} className="cr-yard" /></g>;
+                return null;
+            };
+            return (
+                <svg className={'cr-svg' + (night ? ' night' : ' day') + (small ? ' small' : '')} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Vessel lights and shapes">
+                    <defs><radialGradient id="crGlow"><stop offset="0%" stopColor="#fff" stopOpacity=".9" /><stop offset="100%" stopColor="#fff" stopOpacity="0" /></radialGradient></defs>
+                    <rect x="0" y="0" width={W} height={sea} className="cr-sky" />
+                    <rect x="0" y={sea} width={W} height={H - sea} className="cr-sea" />
+                    <path d={hull} className="cr-hull" />
+                    {mastsX.map((x, i) => <line key={i} x1={x} y1={sea - 40} x2={x} y2={sail ? 36 : 40} className="cr-mast" />)}
+                    {sail && side && <path d={`M${fx(215)} 40 L${fx(215)} ${sea - 50} L${fx(130)} ${sea - 50} Z M${fx(215)} 44 L${fx(300)} ${sea - 50} L${fx(220)} ${sea - 50} Z`} className="cr-sails" />}
+                    {sail && !side && <path d={`M${W / 2} 40 L${W / 2} ${sea - 50} L${W / 2 + 40} ${sea - 50} Z`} className="cr-sails" />}
+                    {type === 'tow' && side && <path d={`M${fx(70)} ${sea - 30} Q${fx(20)} ${sea - 5} ${fx(-10)} ${sea - 10}`} className="cr-towline" />}
+                    {night ? L.map(([x, y, c], i) => <g key={i}><circle cx={x} cy={y} r="11" fill={CR_COL[c]} opacity=".3" /><circle cx={x} cy={y} r="5.5" fill={CR_COL[c]} /></g>) : shp.map(shapeEl)}
+                    {!night && !shp.length && <text x={W / 2} y="30" textAnchor="middle" className="cr-note">No day shape{type === 'pilot' ? ' (flag H)' : ''}</text>}
+                </svg>
+            );
+        }
+        // Rule 13 to 17 situation: other vessel at relative bearing brg (from own ship heading 000), her heading hdg (true, own heading 000)
+        function crSituation(brg, hdg) {
+            const back = anrm(brg + 180 - hdg); // where we are, seen from her (relative to her head)
+            const near = (a, b, t) => Math.abs(bDz(a, b)) <= t;
+            if (back > 112.5 && back < 247.5) return { k: 'we-ot', t: 'You are overtaking', rule: 'Rule 13', act: 'Keep out of her way until finally past and clear. You see only her stern light at night.', you: 'give' };
+            if (brg > 112.5 && brg < 247.5) return { k: 'ot-us', t: 'She is overtaking you', rule: 'Rules 13 and 17', act: 'You are the stand-on vessel: keep course and speed, but act if she does not keep clear.', you: 'stand' };
+            if (near(brg, 0, 6) && near(back, 0, 6)) return { k: 'head', t: 'Head-on', rule: 'Rule 14', act: 'Both vessels alter course to starboard so each passes on the port side of the other. Sound one short blast.', you: 'give' };
+            if (brg > 0 && brg <= 112.5) return { k: 'cross-give', t: 'Crossing, she is on your starboard side', rule: 'Rules 15 and 16', act: 'You are the give-way vessel. Take early and substantial action; avoid crossing ahead of her. Usually alter to starboard, or slow down.', you: 'give' };
+            return { k: 'cross-stand', t: 'Crossing, she is on your port side', rule: 'Rules 15 and 17', act: 'You are the stand-on vessel. Keep course and speed. If she does not act, you may act; when collision cannot be avoided by her alone, you must act. Do not alter to port for a vessel on your port side.', you: 'stand' };
+        }
+        function CrSitDiagram({ brg, hdg, onSet }) {
+            const W = 420, H = 420, c = 210, R = 160;
+            const ref = useRef(null);
+            const pt = (b, r) => [c + r * Math.sin(b * AD), c - r * Math.cos(b * AD)];
+            const sit = crSituation(brg, hdg);
+            const [tx, ty] = pt(brg, 120);
+            const ship = (x, y, h, cls) => <path d={`M0 -20 L8 -6 L8 16 L-8 16 L-8 -6 Z`} transform={`translate(${x} ${y}) rotate(${h})`} className={cls} />;
+            const back = anrm(brg + 180 - hdg);
+            const seen = []; if (back < 112.5 || back > 247.5) seen.push('W'); if (back <= 112.5 || back > 354) seen.push('G'); if (back >= 247.5 || back < 6) seen.push('R'); if (back > 112.5 && back < 247.5) seen.push('Ws');
+            const sector = (a0, a1, cls) => { const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R); return <path d={`M${c} ${c} L${x0} ${y0} A${R} ${R} 0 ${anrm(a1 - a0) > 180 ? 1 : 0} 1 ${x1} ${y1} Z`} className={cls} />; };
+            const click = (e) => { const r = ref.current.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * W - c, y = (e.clientY - r.top) / r.height * H - c; if (Math.hypot(x, y) < 20) return; onSet(Math.round(anrm(Math.atan2(x, -y) / AD))); };
+            return (
+                <svg ref={ref} className="cr-sit" viewBox={`0 0 ${W} ${H}`} onClick={click} role="img" aria-label="Collision situation diagram. Click to place the other vessel.">
+                    {sector(0, 112.5, 'cr-sg')}{sector(247.5, 360, 'cr-sr')}{sector(112.5, 247.5, 'cr-sw')}
+                    <circle cx={c} cy={c} r={R} className="cr-ring" />
+                    {[0, 112.5, 247.5].map((a) => { const [x, y] = pt(a, R); return <line key={a} x1={c} y1={c} x2={x} y2={y} className="cr-sect" />; })}
+                    <text x={c + 70} y={c - 150} className="cr-lab g">Starboard side: give way</text>
+                    <text x={c - 70} y={c - 150} textAnchor="end" className="cr-lab r">Port side: stand on</text>
+                    <text x={c} y={c + R + 26} textAnchor="middle" className="cr-lab">Overtaking sector (abaft 22.5° behind the beam)</text>
+                    {ship(c, c, 0, 'cr-own')}
+                    <line x1={c} y1={c} x2={tx} y2={ty} className="cr-los" />
+                    {ship(tx, ty, hdg, 'cr-oth ' + (sit.you === 'give' ? 'give' : 'stand'))}
+                    <line x1={tx} y1={ty} x2={tx + 46 * Math.sin(hdg * AD)} y2={ty - 46 * Math.cos(hdg * AD)} className="cr-hv" />
+                    <g transform={`translate(${W - 80} 30)`}><rect x="-10" y="-18" width="84" height="40" rx="8" className="cr-seenbox" />{seen.map((k, i) => <circle key={k} cx={6 + i * 20} cy="2" r="6" fill={CR_COL[k === 'Ws' ? 'W' : k]} />)}<text x="32" y="38" textAnchor="middle" className="cr-lab">her lights</text></g>
+                </svg>
+            );
+        }
+        const CR_SND = [
+            ['34(a)', 'I am altering my course to starboard', 's', 'man'], ['34(a)', 'I am altering my course to port', 'ss', 'man'], ['34(a)', 'I am operating astern propulsion', 'sss', 'man'],
+            ['34(c)(i)', 'I intend to overtake you on your starboard side (narrow channel)', 'pps', 'man'], ['34(c)(i)', 'I intend to overtake you on your port side (narrow channel)', 'ppss', 'man'],
+            ['34(c)(ii)', 'Agreement by the vessel about to be overtaken', 'psps', 'man'], ['34(d)', 'Doubt or warning: I do not understand your intentions or doubt your action is enough', 'sssss', 'man'],
+            ['34(e)', 'Approaching a bend or an area where other vessels may be hidden (answer with the same)', 'p', 'man'],
+            ['35(a)', 'Restricted visibility: power-driven vessel making way (every 2 min)', 'p', 'fog'], ['35(b)', 'Restricted visibility: power-driven vessel underway but stopped (every 2 min)', 'pp', 'fog'],
+            ['35(c)', 'Restricted visibility: NUC, RAM, CBD, sailing, fishing, towing or pushing (every 2 min)', 'pss', 'fog'], ['35(e)', 'Restricted visibility: vessel towed, last of the tow, if manned', 'psss', 'fog'],
+            ['35(g)', 'Restricted visibility: at anchor (every minute)', 'b', 'fog'], ['35(g)', 'At anchor: warning to an approaching vessel', 'sps', 'fog'], ['35(h)', 'Restricted visibility: aground', 'kbk', 'fog'],
+            ['35(k)', 'Pilot vessel on duty: identity signal', 'ssss', 'fog'], ['37', 'Distress: continuous sounding of any fog signal apparatus', 'pppp', 'dis']
+        ];
+        function crRnd(n) { return Math.floor(Math.random() * n); }
+        function crShuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = crRnd(i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+        function crMakeQ(mode) {
+            const kind = mode === 'mix' ? ['night', 'night', 'day', 'sound', 'sit'][crRnd(5)] : mode;
+            if (kind === 'sound') { const q = CR_SND[crRnd(CR_SND.length)]; const opts = crShuffle([q, ...crShuffle(CR_SND.filter((x) => x[2] !== q[2])).slice(0, 3)]); return { kind, q, opts: opts.map((o) => o[1]), ans: q[1], exp: 'Rule ' + q[0] + ': ' + snTxt(q[2]) }; }
+            if (kind === 'sit') { const brg = crRnd(360), hdg = crRnd(360); const s = crSituation(brg, hdg); const all = ['Head-on', 'Crossing, she is on your starboard side', 'Crossing, she is on your port side', 'You are overtaking', 'She is overtaking you']; return { kind, brg, hdg, opts: all, ans: s.t, exp: s.rule + '. ' + s.act }; }
+            let pool = CR_TYPES; if (kind === 'day') pool = CR_TYPES.filter((t) => crSpec(t[0], { big: true, way: true }).shapes.length);
+            const t = pool[crRnd(pool.length)]; const aspect = CR_ASPECTS[crRnd(4)][0]; const big = Math.random() < 0.7, way = Math.random() < 0.7, long = Math.random() < 0.4;
+            const opts = crShuffle([t, ...crShuffle(pool.filter((x) => x[0] !== t[0])).slice(0, 3)]).map((x) => x[1]);
+            const sp = crSpec(t[0], { big, way, long });
+            return { kind, type: t[0], aspect, big, way, long, opts, ans: t[1], exp: 'Rule ' + t[2] + '. Seen from ' + (CR_ASPECTS.find((a) => a[0] === aspect)[1]).toLowerCase() + '. ' + sp.note };
+        }
+        function ColregTab() {
+            const [s, setS, set] = useErStore(CR_KEY, CR_DEF);
+            const [lamp, setLamp] = useState(-1);
+            const [q, setQ] = useState(() => crMakeQ(s.qMode || 'mix'));
+            const [pick, setPick] = useState(null);
+            const [score, setScore] = useState([0, 0]);
+            const sp = crSpec(s.type, s);
+            const tInfo = CR_TYPES.find((t) => t[0] === s.type) || CR_TYPES[0];
+            const brg = anrm(pn(s.brg) || 0), hdg = anrm(pn(s.hdg) || 0);
+            const sit = crSituation(brg, hdg);
+            const next = () => { setQ(crMakeQ(s.qMode || 'mix')); setPick(null); };
+            const answer = (o) => { if (pick) return; setPick(o); setScore(([a, b]) => [a + (o === q.ans ? 1 : 0), b + 1]); };
+            const needWay = ['trawl', 'fish', 'nuc', 'ram', 'pd', 'sailpow'].includes(s.type);
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">COLREGs</h2>
+                    <ErTabs tabs={[['lights', 'Lights and shapes'], ['sound', 'Sound signals'], ['sit', 'Situations'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'lights' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <div className="cr-ctl">
+                                <ErSel label="Vessel" value={s.type} onChange={set('type')} opts={CR_TYPES.map((t) => [t[0], t[1]])} />
+                                <ErSel label="You see" value={s.aspect} onChange={set('aspect')} opts={CR_ASPECTS} />
+                            </div>
+                            <div className="cx-btns" style={{ marginTop: 0 }}>
+                                <ErTabs tabs={[['n', 'Night: lights'], ['d', 'Day: shapes']]} value={s.night ? 'n' : 'd'} onChange={(v) => set('night')(v === 'n')} />
+                                <label className="cx-check" style={{ minHeight: 0 }}><input type="checkbox" checked={!!s.big} onChange={(e) => set('big')(e.target.checked)} /> 50 m or more</label>
+                                {needWay && <label className="cx-check" style={{ minHeight: 0 }}><input type="checkbox" checked={!!s.way} onChange={(e) => set('way')(e.target.checked)} /> Making way</label>}
+                                {s.type === 'tow' && <label className="cx-check" style={{ minHeight: 0 }}><input type="checkbox" checked={!!s.long} onChange={(e) => set('long')(e.target.checked)} /> Tow over 200 m</label>}
+                            </div>
+                            <CrVessel type={s.type} aspect={s.aspect} night={s.night} big={s.big} way={s.way} long={s.long} />
+                            <div className="cr-arrows">{CR_ASPECTS.map(([k, l]) => <button key={k} type="button" className={'btn-ghost' + (s.aspect === k ? ' on' : '')} onClick={() => set('aspect')(k)}>{l}</button>)}</div>
+                        </div>
+                        <div className="card cx-card">
+                            <div className="card-title">{tInfo[1]} <small className="cr-rule">Rule {tInfo[2]}</small></div>
+                            <div className="cx-sub">Lights you see from {CR_ASPECTS.find((a) => a[0] === s.aspect)[1].toLowerCase()}</div>
+                            <div className="cr-seen">{crSeen(sp, s.aspect).map((x, i) => <span key={i}><i style={{ background: CR_COL[x[0]] }} />{x.slice(2)}</span>)}{!crSeen(sp, s.aspect).length && <span>None</span>}</div>
+                            <p className="cr-p">{sp.note}</p>
+                            <div className="cx-sub">In restricted visibility</div>
+                            <div className="cr-fog"><b>{snTxt(sp.fog)}</b><SnButton tokens={sp.fog} label="fog signal" /></div>
+                            <p className="cr-p mut">{sp.fogT}</p>
+                            <div className="cx-hint">Arcs: masthead 225° forward, sidelights 112.5° each from right ahead, stern light 135° aft. Minimum ranges for 50 m or more: masthead 6 NM, sidelights, stern, towing and all-round 3 NM.</div>
+                        </div>
+                    </div>}
+                    {s.view === 'sound' && <div className="cx-two">
+                        {[['man', 'Manoeuvring and warning (in sight of one another)'], ['fog', 'Restricted visibility'], ['dis', 'Distress']].map(([g, title]) => <div key={g} className="card cx-card" style={g === 'dis' ? { gridColumn: '1 / -1' } : null}>
+                            <div className="card-title">{title}</div>
+                            <div className="sn-list">{CR_SND.map((x, i) => x[3] === g && <div key={i} className="sn-row"><span className="sn-sig">{snTxt(x[2])}</span><span className="sn-mean">{x[1]}<small>Rule {x[0]}</small></span><SnButton tokens={x[2]} onLamp={(on) => setLamp(on ? i : -1)} />{g === 'man' && <span className={'sn-lamp' + (lamp === i ? ' on' : '')} title="Light signal, Rule 34(b)" />}</div>)}</div>
+                            {g === 'man' && <div className="cx-hint">Short blast about 1 s, prolonged 4 to 6 s. Rule 34(b): the same meanings may be given by all-round white flashes of about 1 s, shown on the lamp beside each row.</div>}
+                        </div>)}
+                    </div>}
+                    {s.view === 'sit' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <CrSitDiagram brg={brg} hdg={hdg} onSet={(b) => set('brg')(String(b))} />
+                            <div className="cx-row">
+                                <CxField label="Her relative bearing (°)" value={s.brg} onChange={set('brg')} hint="Click the diagram to place her" />
+                                <CxField label="Her heading (° relative to yours)" value={s.hdg} onChange={set('hdg')} />
+                            </div>
+                            <input type="range" min="0" max="359" value={hdg} onChange={(e) => set('hdg')(e.target.value)} className="cr-range" aria-label="Her heading" />
+                            <div className="cx-btns"><button type="button" className="btn-ghost" onClick={() => setS((o) => ({ ...o, brg: String(crRnd(360)), hdg: String(crRnd(360)) }))}>Random situation</button></div>
+                        </div>
+                        <div className="card cx-card">
+                            <div className="card-title">{sit.t}</div>
+                            <div className={'cx-status ' + (sit.you === 'give' ? 'bad' : 'ok')}>{sit.you === 'give' ? 'You are the give-way vessel' : 'You are the stand-on vessel'}{sit.k === 'head' ? ' (both give way)' : ''}</div>
+                            <p className="cr-p"><b>{sit.rule}.</b> {sit.act}</p>
+                            <div className="cx-sub">Remember</div>
+                            <ul className="cr-ul">
+                                <li>Both vessels power-driven, in sight of one another, with risk of collision (a steady compass bearing and a closing range).</li>
+                                <li>Rule 18 order: NUC, RAM, CBD, fishing, sailing, then power-driven. In restricted visibility Rule 19 applies instead: no stand-on vessel.</li>
+                                <li>When in doubt whether you are overtaking, assume you are (Rule 13(c)). Doubt about head-on: assume it is (Rule 14(c)).</li>
+                                <li>Rule 8: action early, substantial, readily apparent; a succession of small alterations is wrong.</li>
+                            </ul>
+                        </div>
+                    </div>}
+                    {s.view === 'quiz' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <div className="cx-btns" style={{ marginTop: 0, justifyContent: 'space-between' }}>
+                                <ErSel label="Questions" value={s.qMode || 'mix'} onChange={(v) => { set('qMode')(v); setQ(crMakeQ(v)); setPick(null); }} opts={[['mix', 'Mixed'], ['night', 'Lights at night'], ['day', 'Day shapes'], ['sound', 'Sound signals'], ['sit', 'Situations']]} />
+                                <div className="cr-score">Score <b>{score[0]} / {score[1]}</b></div>
+                            </div>
+                            {(q.kind === 'night' || q.kind === 'day') && <><div className="cr-qt">{q.kind === 'night' ? 'You see these lights. What is she?' : 'You see this by day. What is she?'}</div><CrVessel type={q.type} aspect={q.aspect} night={q.kind === 'night'} big={q.big} way={q.way} long={q.long} /></>}
+                            {q.kind === 'sound' && <><div className="cr-qt">What does this signal mean?</div><div className="cr-fog big"><b>{pick ? snTxt(q.q[2]) : '? ? ?'}</b><SnButton tokens={q.q[2]} /></div></>}
+                            {q.kind === 'sit' && <><div className="cr-qt">Power-driven vessels, risk of collision. What is the situation?</div><CrSitDiagram brg={q.brg} hdg={q.hdg} onSet={() => {}} /></>}
+                        </div>
+                        <div className="card cx-card">
+                            <div className="cr-opts">{q.opts.map((o) => <button key={o} type="button" className={'cr-opt' + (pick ? (o === q.ans ? ' ok' : o === pick ? ' bad' : '') : '')} onClick={() => answer(o)}>{o}</button>)}</div>
+                            {pick && <div className={'cx-status ' + (pick === q.ans ? 'ok' : 'bad')} style={{ marginTop: 10 }}>{pick === q.ans ? 'Correct.' : 'Not quite: ' + q.ans + '.'}</div>}
+                            {pick && <p className="cr-p">{q.exp}</p>}
+                            <div className="cx-btns"><button type="button" className="btn btn-primary" style={{ marginTop: 0 }} onClick={next}>{pick ? 'Next question' : 'Skip'}</button><button type="button" className="btn-ghost" onClick={() => { setScore([0, 0]); next(); }}>Reset score</button></div>
+                        </div>
+                    </div>}
+                </div>
+            );
+        }
+
+        // ===== IALA buoyage =====
+        const BY_KEY = 'tfm_br_buoy_v1';
+        const BY_DEF = () => ({ view: 'lat', region: 'A', night: false, dir: 'in', sel: 'N' });
+        const BY_C = { R: '#dc2626', G: '#16a34a', Y: '#facc15', B: '#111827', W: '#f8fafc', Bu: '#2563eb' };
+        const byQ = (n, per, col = 'W', on = 300, off = 700) => { const a = []; for (let i = 0; i < n; i++) a.push([col, on], [null, off]); const used = n * (on + off); if (per > used) a[a.length - 1][1] += per - used; return a; };
+        const BY_LIGHTS = {
+            portA: ['Fl R 4s', [['R', 500], [null, 3500]]], stbdA: ['Fl G 4s', [['G', 500], [null, 3500]]],
+            portB: ['Fl G 4s', [['G', 500], [null, 3500]]], stbdB: ['Fl R 4s', [['R', 500], [null, 3500]]],
+            prefR: ['Fl(2+1) R 10s', [['R', 500], [null, 500], ['R', 500], [null, 1500], ['R', 500], [null, 6500]]], prefG: ['Fl(2+1) G 10s', [['G', 500], [null, 500], ['G', 500], [null, 1500], ['G', 500], [null, 6500]]],
+            N: ['Q or VQ (continuous)', byQ(1, 1000)], E: ['Q(3) 10s or VQ(3) 5s', byQ(3, 10000)], S: ['Q(6) + LFl 15s or VQ(6) + LFl 10s', [...byQ(6, 6000), ['W', 2000], [null, 7000]]], W: ['Q(9) 15s or VQ(9) 10s', byQ(9, 15000)],
+            iso: ['Fl(2) 5s', [['W', 400], [null, 600], ['W', 400], [null, 3600]]], safe: ['Iso, Oc, LFl 10s or Mo(A)', [['W', 500], [null, 500], ['W', 1500], [null, 5500]]],
+            spec: ['Fl Y 5s', [['Y', 700], [null, 4300]]], wreck: ['Al Bu Y 3s', [['Bu', 1000], [null, 500], ['Y', 1000], [null, 500]]]
+        };
+        // marks: key, name, shape, bands (top to bottom) or stripes, topmark, light key, how to pass
+        function byMarks(region) {
+            const A = region !== 'B';
+            const pc = A ? 'R' : 'G', sc = A ? 'G' : 'R';
+            return [
+                { k: 'port', g: 'lat', n: 'Port hand lateral mark', shape: 'can', bands: [pc], top: 'can', topC: pc, light: A ? 'portA' : 'portB', pass: 'Keep it on your port side when going in the direction of buoyage (entering harbour). Leaving, keep it to starboard.' },
+                { k: 'stbd', g: 'lat', n: 'Starboard hand lateral mark', shape: 'cone', bands: [sc], top: 'cone', topC: sc, light: A ? 'stbdA' : 'stbdB', pass: 'Keep it on your starboard side when going in the direction of buoyage. Leaving, keep it to port.' },
+                { k: 'prefS', g: 'lat', n: 'Preferred channel to starboard', shape: 'can', bands: [pc, sc, pc], top: 'can', topC: pc, light: A ? 'prefR' : 'prefG', pass: 'Main channel is to starboard. Going in the direction of buoyage, treat it as a port hand mark.' },
+                { k: 'prefP', g: 'lat', n: 'Preferred channel to port', shape: 'cone', bands: [sc, pc, sc], top: 'cone', topC: sc, light: A ? 'prefG' : 'prefR', pass: 'Main channel is to port. Going in the direction of buoyage, treat it as a starboard hand mark.' },
+                { k: 'N', g: 'card', n: 'North cardinal mark', shape: 'pillar', bands: ['B', 'Y'], top: '2up', topC: 'B', light: 'N', pass: 'Safe water is to the north. Pass north of it.' },
+                { k: 'E', g: 'card', n: 'East cardinal mark', shape: 'pillar', bands: ['B', 'Y', 'B'], top: 'bb', topC: 'B', light: 'E', pass: 'Safe water is to the east. Pass east of it.' },
+                { k: 'S', g: 'card', n: 'South cardinal mark', shape: 'pillar', bands: ['Y', 'B'], top: '2down', topC: 'B', light: 'S', pass: 'Safe water is to the south. Pass south of it.' },
+                { k: 'W', g: 'card', n: 'West cardinal mark', shape: 'pillar', bands: ['Y', 'B', 'Y'], top: 'aa', topC: 'B', light: 'W', pass: 'Safe water is to the west. Pass west of it.' },
+                { k: 'iso', g: 'other', n: 'Isolated danger mark', shape: 'pillar', bands: ['B', 'R', 'B'], top: '2balls', topC: 'B', light: 'iso', pass: 'Erected on or moored over a small danger with navigable water all round. Give it a good berth.' },
+                { k: 'safe', g: 'other', n: 'Safe water mark', shape: 'pillar', stripes: ['R', 'W'], top: 'ball', topC: 'R', light: 'safe', pass: 'Navigable water all round: mid-channel or landfall. Pass either side, usually leave it to port.' },
+                { k: 'spec', g: 'other', n: 'Special mark', shape: 'pillar', bands: ['Y'], top: 'x', topC: 'Y', light: 'spec', pass: 'Not mainly for navigation: spoil ground, cable or pipeline, exercise area, ODAS buoy, traffic separation where conventional marks could confuse. Check the chart.' },
+                { k: 'wreck', g: 'other', n: 'Emergency wreck marking buoy', shape: 'pillar', stripes: ['Bu', 'Y'], top: 'cross', topC: 'Y', light: 'wreck', pass: 'A new, uncharted wreck. Treat as a lateral or cardinal mark would tell you; often several buoys. Stays until the wreck is surveyed and promulgated.' }
+            ];
+        }
+        function ByFlasher({ seq, size = 34 }) {
+            const [c, setC] = useState(null);
+            useEffect(() => {
+                const tot = seq.reduce((a, x) => a + x[1], 0); let raf = 0; const t0 = performance.now(); let last;
+                const tick = () => { let t = (performance.now() - t0) % tot, col = null; for (const [cc, d] of seq) { if (t < d) { col = cc; break; } t -= d; } if (col !== last) { last = col; setC(col); } raf = requestAnimationFrame(tick); };
+                raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
+            }, [seq]);
+            return <span className="by-flash" style={{ width: size, height: size, background: c ? BY_C[c] : 'transparent', boxShadow: c ? `0 0 ${size * 0.6}px ${size * 0.25}px ${BY_C[c]}` : 'none' }} />;
+        }
+        function ByBuoy({ m, night, w = 120 }) {
+            const id = 'by' + String(React.useId()).replace(/[^a-zA-Z0-9]/g, '');
+            const body = m.shape === 'can' ? 'M36 108 L84 108 L84 178 L36 178 Z' : m.shape === 'cone' ? 'M30 178 L90 178 L60 96 Z' : 'M45 70 L75 70 L79 160 L96 166 L96 180 L24 180 L24 166 L41 160 Z';
+            const yTop = m.shape === 'pillar' ? 70 : m.shape === 'can' ? 108 : 98, yBot = 180;
+            const tc = BY_C[m.topC] || '#111';
+            const cone = (y, up) => (up ? `M49 ${y + 16} L71 ${y + 16} L60 ${y} Z` : `M49 ${y} L71 ${y} L60 ${y + 16} Z`);
+            const tops = {
+                can: <rect x="50" y="66" width="20" height="22" fill={tc} />, cone: <path d={cone(68, true)} fill={tc} transform="translate(0 4)" />,
+                '2up': <><path d={cone(14, true)} fill={tc} /><path d={cone(34, true)} fill={tc} /></>, '2down': <><path d={cone(14, false)} fill={tc} /><path d={cone(34, false)} fill={tc} /></>,
+                bb: <><path d={cone(16, true)} fill={tc} /><path d={cone(33, false)} fill={tc} /></>, aa: <><path d={cone(14, false)} fill={tc} /><path d={cone(32, true)} fill={tc} /></>,
+                '2balls': <><circle cx="60" cy="24" r="8" fill={tc} /><circle cx="60" cy="44" r="8" fill={tc} /></>, ball: <circle cx="60" cy="40" r="10" fill={tc} />,
+                x: <><path d="M50 28 L70 50 M70 28 L50 50" stroke={tc} strokeWidth="6" strokeLinecap="round" /></>, cross: <><path d="M60 22 L60 54 M46 36 L74 36" stroke={tc} strokeWidth="6" strokeLinecap="round" /></>
+            };
+            const poleTop = m.shape === 'pillar' ? 20 : m.shape === 'can' ? 80 : 84;
+            const bands = m.stripes ? m.stripes.concat(m.stripes, m.stripes).map((c, i, a) => <rect key={i} x={24 + i * 72 / a.length} y={yTop} width={72 / a.length + 0.5} height={yBot - yTop} fill={BY_C[c]} />)
+                : m.bands.map((c, i) => <rect key={i} x="20" y={yTop + (yBot - yTop) * i / m.bands.length} width="80" height={(yBot - yTop) / m.bands.length + 0.5} fill={BY_C[c]} />);
+            return (
+                <svg className={'by-svg' + (night ? ' night' : '')} viewBox="0 0 120 214" width={w} role="img" aria-label={night ? 'Buoy at night' : m.n}>
+                    <defs><clipPath id={id}><path d={body} /></clipPath></defs>
+                    <rect x="0" y="182" width="120" height="32" className="by-sea" />
+                    {!night && <>
+                        <line x1="60" y1={yTop} x2="60" y2={poleTop} className="by-pole" />
+                        {tops[m.top]}
+                        <g clipPath={`url(#${id})`}>{bands}</g>
+                        <path d={body} className="by-out" />
+                    </>}
+                    {night && <path d={body} className="by-dark" />}
+                </svg>
+            );
+        }
+        function ByChannel({ region, dir, onPick }) {
+            const ms = byMarks(region), P = ms[0], S = ms[1];
+            const W = 420, H = 380;
+            const pos = [130, 290];
+            const mini = (m, x, y) => <g key={m.k + x + y} transform={`translate(${x - 17} ${y - 52})`} onClick={() => onPick(m.k)} style={{ cursor: 'pointer' }}><ByBuoyMini m={m} /></g>;
+            const inb = dir === 'in';
+            return (
+                <svg className="by-chan" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Lateral marks in a channel">
+                    <rect x="0" y="0" width={W} height={H} className="by-water" />
+                    <path d={`M0 0 L95 0 Q80 120 100 200 Q118 300 90 ${H} L0 ${H} Z`} className="by-land" />
+                    <path d={`M${W} 0 L325 0 Q340 120 320 200 Q302 300 330 ${H} L${W} ${H} Z`} className="by-land" />
+                    <text x="20" y="24" className="by-t">HARBOUR</text><text x="20" y={H - 12} className="by-t">SEA</text>
+                    {[310, 205, 100].map((y) => mini(P, pos[0], y))}{[330, 225, 120].map((y) => mini(S, pos[1], y))}
+                    <g transform={`translate(210 ${inb ? 250 : 130}) rotate(${inb ? 0 : 180})`}><path d="M0 -26 L10 -8 L10 22 L-10 22 L-10 -8 Z" className="by-ship" /></g>
+                    <line x1="210" y1={inb ? 190 : 190} x2="210" y2={inb ? 60 : 320} className="by-dir" markerEnd="url(#byArr)" />
+                    <defs><marker id="byArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" className="by-dirh" /></marker></defs>
+                    <text x="210" y={H - 40} textAnchor="middle" className="by-t b">{inb ? 'Direction of buoyage: entering from seaward' : 'Leaving harbour: against the direction of buoyage'}</text>
+                </svg>
+            );
+        }
+        function ByBuoyMini({ m }) { return <svg width="34" height="60" viewBox="0 0 120 214"><ByBuoyInner m={m} /></svg>; }
+        function ByBuoyInner({ m }) {
+            const tc = BY_C[m.topC];
+            const c0 = BY_C[m.bands ? m.bands[0] : m.stripes[0]];
+            return <g>{m.shape === 'can' ? <><rect x="36" y="108" width="48" height="72" style={{ fill: c0 }} className="by-out" /><rect x="50" y="66" width="20" height="22" fill={tc} /><line x1="60" y1="88" x2="60" y2="108" className="by-pole" /></> : <><path d="M30 178 L90 178 L60 96 Z" style={{ fill: c0 }} className="by-out" /><path d="M49 88 L71 88 L60 66 Z" fill={tc} /><line x1="60" y1="88" x2="60" y2="98" className="by-pole" /></>}</g>;
+        }
+        function ByCardinal({ sel, onPick }) {
+            const ms = byMarks('A').filter((m) => m.g === 'card');
+            const W = 420, H = 420, c = 210;
+            const at = { N: [c, 70], E: [350, c], S: [c, 350], W: [70, c] };
+            return (
+                <svg className="by-card" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Cardinal marks around a danger">
+                    <rect x="0" y="0" width={W} height={H} className="by-water" />
+                    {[45, 135, 225, 315].map((a) => <line key={a} x1={c} y1={c} x2={c + 300 * Math.sin(a * AD)} y2={c - 300 * Math.cos(a * AD)} className="by-quad" />)}
+                    <path d={`M${c - 34} ${c + 8} Q${c - 20} ${c - 30} ${c + 6} ${c - 26} Q${c + 38} ${c - 18} ${c + 30} ${c + 12} Q${c + 10} ${c + 36} ${c - 34} ${c + 8} Z`} className="by-rock" />
+                    <text x={c} y={c + 4} textAnchor="middle" className="by-t">DANGER</text>
+                    {[['NE', 45], ['SE', 135], ['SW', 225], ['NW', 315]].map(([t, a]) => <text key={t} x={c + 186 * Math.sin(a * AD)} y={c - 186 * Math.cos(a * AD) + 4} textAnchor="middle" className="by-t mut">{t}</text>)}
+                    {ms.map((m) => { const [x, y] = at[m.k]; return <g key={m.k} transform={`translate(${x - 26} ${y - 66})`} onClick={() => onPick(m.k)} style={{ cursor: 'pointer' }}>{sel === m.k && <circle cx="26" cy="46" r="40" className="by-selc" />}<svg width="52" height="92" viewBox="0 0 120 214"><ByCardInner m={m} /></svg><text x="26" y="104" textAnchor="middle" className="by-t b">{m.k}</text></g>; })}
+                    <text x={c} y={H - 12} textAnchor="middle" className="by-t mut">Pass on the side named: north of a north mark</text>
+                </svg>
+            );
+        }
+        function ByCardInner({ m }) {
+            const id = 'byc' + m.k;
+            const tc = BY_C[m.topC];
+            const cone = (y, up) => (up ? `M49 ${y + 16} L71 ${y + 16} L60 ${y} Z` : `M49 ${y} L71 ${y} L60 ${y + 16} Z`);
+            const t = { '2up': [cone(14, true), cone(34, true)], '2down': [cone(14, false), cone(34, false)], bb: [cone(16, true), cone(33, false)], aa: [cone(14, false), cone(32, true)] }[m.top];
+            const body = 'M45 70 L75 70 L79 160 L96 166 L96 180 L24 180 L24 166 L41 160 Z';
+            return <g><defs><clipPath id={id}><path d={body} /></clipPath></defs><line x1="60" y1="70" x2="60" y2="20" className="by-pole" />{t.map((d, i) => <path key={i} d={d} fill={tc} />)}<g clipPath={`url(#${id})`}>{m.bands.map((c, i) => <rect key={i} x="20" y={70 + 110 * i / m.bands.length} width="80" height={110 / m.bands.length + 0.5} fill={BY_C[c]} />)}</g><path d={body} className="by-out" /></g>;
+        }
+        function BuoyTab() {
+            const [s, setS, set] = useErStore(BY_KEY, BY_DEF);
+            const ms = byMarks(s.region);
+            const [q, setQ] = useState(null); const [pick, setPick] = useState(null); const [score, setScore] = useState([0, 0]);
+            const newQ = () => { const region = Math.random() < 0.5 ? 'A' : 'B'; const all = byMarks(region); const m = all[crRnd(all.length)]; const night = m.g !== 'lat' && Math.random() < 0.4; const opts = crShuffle([m, ...crShuffle(all.filter((x) => x.k !== m.k && (!night || BY_LIGHTS[x.light][0] !== BY_LIGHTS[m.light][0]))).slice(0, 3)]).map((x) => x.n); setQ({ m, region, night, opts }); setPick(null); };
+            useEffect(() => { if (s.view === 'quiz' && !q) newQ(); }, [s.view]);
+            const selM = ms.find((m) => m.k === s.sel) || ms[0];
+            const Detail = ({ m }) => <div className="by-detail">
+                <div className="by-pair"><ByBuoy m={m} w={110} /><div className="by-night"><ByFlasher seq={BY_LIGHTS[m.light][1]} /><small>{BY_LIGHTS[m.light][0]}</small></div></div>
+                <div className="card-title" style={{ marginTop: 6 }}>{m.n}</div>
+                <p className="cr-p">{m.pass}</p>
+                <div className="by-facts"><span><b>Colour</b>{(m.stripes ? m.stripes.map((c) => ({ R: 'red', W: 'white', Bu: 'blue', Y: 'yellow' })[c]).join(' and ') + ' vertical stripes' : m.bands.map((c) => ({ R: 'red', G: 'green', Y: 'yellow', B: 'black' })[c]).join(', '))}</span><span><b>Shape</b>{({ can: 'Can', cone: 'Conical', pillar: 'Pillar or spar' })[m.shape]}</span><span><b>Light</b>{BY_LIGHTS[m.light][0]}</span></div>
+            </div>;
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">IALA Buoyage</h2>
+                    <div className="cx-btns" style={{ marginTop: 0 }}>
+                        <ErTabs tabs={[['lat', 'Lateral marks'], ['card', 'Cardinal marks'], ['other', 'Other marks'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                        {s.view !== 'quiz' && s.view !== 'card' && <ErTabs tabs={[['A', 'Region A'], ['B', 'Region B']]} value={s.region} onChange={set('region')} />}
+                    </div>
+                    {s.view === 'lat' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <ErTabs tabs={[['in', 'Entering harbour'], ['out', 'Leaving harbour']]} value={s.dir} onChange={set('dir')} />
+                            <ByChannel region={s.region} dir={s.dir} onPick={(k) => set('sel')(k)} />
+                            <div className={'cx-status ok'} style={{ marginTop: 8 }}>{s.dir === 'in' ? (s.region === 'A' ? 'Region A entering: red cans to port, green cones to starboard.' : 'Region B entering: green cans to port, red cones to starboard ("red right returning").') : (s.region === 'A' ? 'Leaving in Region A: red cans now on your starboard side.' : 'Leaving in Region B: red cones now on your port side.')}</div>
+                            <div className="cx-hint">Region B: the Americas (North, Central and South), Japan, Korea and the Philippines. Region A: the rest of the world. Shapes do not change between regions, only the colours of lateral marks.</div>
+                        </div>
+                        <div className="card cx-card">
+                            <div className="by-tiles">{ms.filter((m) => m.g === 'lat').map((m) => <button key={m.k} type="button" className={'by-tile' + (selM.k === m.k ? ' on' : '')} onClick={() => set('sel')(m.k)}><ByBuoy m={m} w={56} /><span>{m.n}</span></button>)}</div>
+                            {selM.g === 'lat' ? <Detail m={selM} /> : <Detail m={ms[0]} />}
+                        </div>
+                    </div>}
+                    {s.view === 'card' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <ByCardinal sel={s.sel} onPick={(k) => set('sel')(k)} />
+                            <div className="cx-hint">Topmarks point to where the black is: N both up (black on top), S both down (black below), E base to base (black top and bottom), W apex to apex (black in the middle). Light flashes follow a clock face: E 3, S 6, W 9, N continuous.</div>
+                        </div>
+                        <div className="card cx-card">{['N', 'E', 'S', 'W'].includes(s.sel) ? <Detail m={byMarks('A').find((m) => m.k === s.sel)} /> : <Detail m={byMarks('A').find((m) => m.k === 'N')} />}</div>
+                    </div>}
+                    {s.view === 'other' && <div className="by-grid">{ms.filter((m) => m.g === 'other' || m.k.startsWith('pref')).map((m) => <div key={m.k} className="card cx-card"><Detail m={m} /></div>)}</div>}
+                    {s.view === 'quiz' && q && <div className="cx-two">
+                        <div className="card cx-card">
+                            <div className="cx-btns" style={{ marginTop: 0, justifyContent: 'space-between' }}><div className="cr-qt">{q.night ? 'At night you see this light. Which mark is it?' : 'Which mark is this?' + (q.m.g === 'lat' ? ' (IALA Region ' + q.region + ', entering harbour)' : '')}</div><div className="cr-score">Score <b>{score[0]} / {score[1]}</b></div></div>
+                            <div className="by-qpic">{q.night ? <div className="by-night big"><ByFlasher seq={BY_LIGHTS[q.m.light][1]} size={46} />{pick && <small>{BY_LIGHTS[q.m.light][0]}</small>}</div> : <ByBuoy m={q.m} w={150} />}</div>
+                        </div>
+                        <div className="card cx-card">
+                            <div className="cr-opts">{q.opts.map((o) => <button key={o} type="button" className={'cr-opt' + (pick ? (o === q.m.n ? ' ok' : o === pick ? ' bad' : '') : '')} onClick={() => { if (pick) return; setPick(o); setScore(([a, b]) => [a + (o === q.m.n ? 1 : 0), b + 1]); }}>{o}</button>)}</div>
+                            {pick && <div className={'cx-status ' + (pick === q.m.n ? 'ok' : 'bad')} style={{ marginTop: 10 }}>{pick === q.m.n ? 'Correct.' : 'It is the ' + q.m.n.toLowerCase() + '.'}</div>}
+                            {pick && <p className="cr-p">{q.m.pass} Light: {BY_LIGHTS[q.m.light][0]}.</p>}
+                            <div className="cx-btns"><button type="button" className="btn btn-primary" style={{ marginTop: 0 }} onClick={newQ}>{pick ? 'Next question' : 'Skip'}</button><button type="button" className="btn-ghost" onClick={() => { setScore([0, 0]); newQ(); }}>Reset score</button></div>
+                        </div>
+                    </div>}
+                </div>
+            );
+        }
+
+        // ===== SAR search patterns and man overboard manoeuvres =====
+        const SR_KEY = 'tfm_br_sar_v1';
+        const SR_DEF = () => ({ view: 'mob', mob: 'will', side: 's', R: '0.25', v: '12', delay: '0', pat: 'ss', S: '1', Rv: '2', c: '000', spd: '10', legs: '12', aw: '10', al: '20', lat: '', lon: '' });
+        const SR_MOB = {
+            will: { n: 'Williamson turn', steps: ['Rudder hard over to the side the person fell (if immediate action).', 'After 60° off the original course, rudder hard over to the other side.', 'When 20° short of the reciprocal course, rudder midships and steady on the reciprocal.', 'The ship comes back along her own track. Reduce speed and look out ahead.'], good: 'Immediate or delayed action. Good at night and in restricted visibility: it brings the ship back onto her own track.', bad: 'Slow; takes the ship further from the person than other turns. Sensitive to the ship\'s turning data.' },
+            ander: { n: 'Anderson turn (single turn)', steps: ['Rudder hard over to the side the person fell.', 'After about 250° off the original course, rudder midships and stop the engine when the person is about 20° on the bow.', 'Approach slowly, put the person on the lee side.'], good: 'Fastest recovery when the person is in sight. Best for ships with tight turning and good engine response.', bad: 'Difficult for a single-screw ship to approach in a straight line. Not for delayed action.' },
+            schar: { n: 'Scharnow turn', steps: ['Rudder hard over (either side).', 'After 240° off the original course, rudder hard over to the other side.', 'When 20° short of the reciprocal, rudder midships and steady on the reciprocal.'], good: 'Delayed action: returns the ship into her own wake quicker and shorter than the Williamson turn.', bad: 'Not for immediate action: the ship passes too far astern of the person. Only works if the time since the person went over is short.' }
+        };
+        function srMobPath(kind, R, delay, side) {
+            const sg = side === 's' ? 1 : -1, pts = [[0, 0, 0]], marks = []; let x = 0, y = 0, h = 0;
+            const straight = (d) => { const n = Math.max(2, Math.ceil(d / 0.01)); for (let i = 0; i < n; i++) { x += d / n * Math.sin(h * AD); y += d / n * Math.cos(h * AD); pts.push([x, y, h]); } };
+            const turn = (deg, dir) => { const n = Math.ceil(Math.abs(deg) / 2); const st = deg / n; for (let i = 0; i < n; i++) { const ds = R * Math.abs(st) * AD; x += ds * Math.sin((h + st * dir / 2) * AD); y += ds * Math.cos((h + st * dir / 2) * AD); h += st * dir; pts.push([x, y, h]); } };
+            if (delay > 0) straight(delay);
+            // the swing carries on about 30° after the rudder is reversed
+            const mark = (t) => marks.push([x, y, t]);
+            if (kind === 'will') { turn(60, sg); mark('Rudder reversed at 60°'); turn(30, sg); turn(270, -sg); mark('Steady on reciprocal'); straight(Math.max(0.2, y + 0.05)); }
+            else if (kind === 'schar') { turn(240, sg); mark('Rudder reversed at 240°'); turn(30, sg); turn(90, -sg); mark('Steady on reciprocal'); straight(Math.max(0.2, y + 0.3)); }
+            else { turn(250, sg); mark('Midships at 250°'); for (let k = 0; k < 400; k++) { const want = anrm(Math.atan2(-x, -y) / AD), d = bDz(want, h); if (Math.abs(d) < 3) break; turn(Math.min(Math.abs(d), 4), Math.sign(d)); } const dist = Math.hypot(x, y); straight(Math.max(0, dist - 0.03)); }
+            pts.marks = marks; return pts;
+        }
+        function SrMob({ kind, R, delay, side }) {
+            const pts = useMemo(() => srMobPath(kind, R, delay, side), [kind, R, delay, side]);
+            const [f, setF] = useState(1); const [rk, setRk] = useState(0);
+            useEffect(() => { let raf = 0; const t0 = performance.now(), dur = 6500; const tick = () => { const p = Math.min(1, (performance.now() - t0) / dur); setF(p); if (p < 1) raf = requestAnimationFrame(tick); }; setF(0); raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf); }, [kind, R, delay, side, rk]);
+            const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+            const minx = Math.min(...xs, -0.1), maxx = Math.max(...xs, 0.1), miny = Math.min(...ys, -0.1), maxy = Math.max(...ys, 0.1);
+            const W = 420, H = 400, pad = 40, sc = Math.min((W - 2 * pad) / (maxx - minx), (H - 2 * pad) / (maxy - miny));
+            const P = (x, y) => [pad + (x - minx) * sc + ((W - 2 * pad) - (maxx - minx) * sc) / 2, H - pad - (y - miny) * sc - ((H - 2 * pad) - (maxy - miny) * sc) / 2];
+            const n = Math.max(1, Math.round(f * (pts.length - 1)));
+            const d = pts.slice(0, n + 1).map((p, i) => (i ? 'L' : 'M') + P(p[0], p[1]).map((v) => v.toFixed(1)).join(' ')).join(' ');
+            const cur = pts[n]; const [sx, sy] = P(cur[0], cur[1]); const [px, py] = P(0, 0);
+            const full = pts.map((p, i) => (i ? 'L' : 'M') + P(p[0], p[1]).map((v) => v.toFixed(1)).join(' ')).join(' ');
+            return (
+                <div>
+                    <svg className="sr-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={SR_MOB[kind].n + ' track'}>
+                        <path d={full} className="sr-ghost" />
+                        <path d={d} className="sr-trk" />
+                        <line x1={px} y1={P(0, miny)[1]} x2={px} y2={P(0, maxy)[1]} className="sr-orig" />
+                        {(pts.marks || []).map(([mx, my, t], i) => { const [qx, qy] = P(mx, my); return <g key={i}><circle cx={qx} cy={qy} r="4.5" className="sr-mark" /><text x={qx + (mx >= 0 ? 8 : -8)} y={qy + 4} textAnchor={mx >= 0 ? 'start' : 'end'} className="sr-t">{t}</text></g>; })}
+                        <circle cx={px} cy={py} r="7" className="sr-person" /><text x={px + 10} y={py + 4} className="sr-t">Person in the water</text>
+                        <g transform={`translate(${sx} ${sy}) rotate(${cur[2]})`}><path d="M0 -12 L6 -3 L6 9 L-6 9 L-6 -3 Z" className="sr-ship" /></g>
+                        <text x="10" y="18" className="sr-t mut">Dashed: original track. Turning radius {R} NM{delay > 0 ? ', ' + delay.toFixed(2) + ' NM run before action' : ''}</text>
+                    </svg>
+                    <div className="cx-btns" style={{ justifyContent: 'center' }}><button type="button" className="btn-ghost" onClick={() => setRk((k) => k + 1)}>▶ Replay</button></div>
+                </div>
+            );
+        }
+        function srPattern(s) {
+            const c = anrm(pn(s.c) || 0), S = pn(s.S), legs = [];
+            if (s.pat === 'ss') { const n = Math.min(40, Math.max(2, Math.round(pn(s.legs) || 12))); for (let i = 1; i <= n; i++) legs.push([anrm(c + 90 * (i - 1)), S * Math.ceil(i / 2)]); }
+            else if (s.pat === 'vs') { const R = pn(s.Rv); [0, 120, 240, 30, 150, 270, 60, 180, 300].forEach((a) => legs.push([anrm(c + a), R])); }
+            else { const Wd = pn(s.aw), L = pn(s.al); if (!(S > 0 && Wd > 0 && L > 0)) return null; const along = s.pat === 'ps' ? L : Wd, across = s.pat === 'ps' ? Wd : L; const n = Math.max(1, Math.round(across / S)); for (let i = 0; i < n; i++) { legs.push([anrm(c + (i % 2 ? 180 : 0)), along - S]); if (i < n - 1) legs.push([anrm(c + 90), S]); } }
+            if (!legs.length || legs.some((l) => !(l[1] > 0))) return null;
+            let x = 0, y = 0; if (s.pat === 'ps' || s.pat === 'cs') { x = S / 2 * Math.sin((c + 90) * AD) + S / 2 * Math.sin(c * AD); y = S / 2 * Math.cos((c + 90) * AD) + S / 2 * Math.cos(c * AD); }
+            const pts = [[x, y]]; legs.forEach(([cc, d]) => { x += d * Math.sin(cc * AD); y += d * Math.cos(cc * AD); pts.push([x, y]); });
+            return { legs, pts, tot: legs.reduce((a, l) => a + l[1], 0) };
+        }
+        function SrPatDiagram({ r, s }) {
+            const pts = r.pts, xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+            let extra = []; if (s.pat === 'ps' || s.pat === 'cs') { const c = anrm(pn(s.c) || 0), L = s.pat === 'ps' ? pn(s.al) : pn(s.aw), Wd = s.pat === 'ps' ? pn(s.aw) : pn(s.al); const u = [Math.sin(c * AD), Math.cos(c * AD)], v = [Math.sin((c + 90) * AD), Math.cos((c + 90) * AD)]; extra = [[0, 0], [u[0] * L, u[1] * L], [u[0] * L + v[0] * Wd, u[1] * L + v[1] * Wd], [v[0] * Wd, v[1] * Wd]]; }
+            const all = [...pts, ...extra, [0, 0]]; const minx = Math.min(...all.map((p) => p[0])), maxx = Math.max(...all.map((p) => p[0])), miny = Math.min(...all.map((p) => p[1])), maxy = Math.max(...all.map((p) => p[1]));
+            const W = 440, H = 400, pad = 36, sc = Math.min((W - 2 * pad) / Math.max(maxx - minx, 0.1), (H - 2 * pad) / Math.max(maxy - miny, 0.1));
+            const P = (p) => [pad + (p[0] - minx) * sc + ((W - 2 * pad) - (maxx - minx) * sc) / 2, H - pad - (p[1] - miny) * sc - ((H - 2 * pad) - (maxy - miny) * sc) / 2];
+            const [dx, dy] = P([0, 0]);
+            return (
+                <svg className="sr-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Search pattern">
+                    <defs><marker id="srA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" className="sr-ah" /></marker></defs>
+                    {extra.length > 0 && <path d={'M' + extra.map((p) => P(p).join(' ')).join(' L') + ' Z'} className="sr-area" />}
+                    {pts.slice(1).map((p, i) => { const [x1, y1] = P(pts[i]), [x2, y2] = P(p); return <g key={i}><line x1={x1} y1={y1} x2={x2} y2={y2} className="sr-leg" markerEnd="url(#srA)" />{pts.length < 30 && <text x={(x1 + x2) / 2 + 4} y={(y1 + y2) / 2 - 4} className="sr-n">{i + 1}</text>}</g>; })}
+                    <circle cx={dx} cy={dy} r="6" className="sr-datum" /><text x={dx + 9} y={dy + 16} className="sr-t">{s.pat === 'ps' || s.pat === 'cs' ? 'Area corner' : 'Datum'}</text>
+                    {(() => { const [x, y] = P(pts[0]); return <g><rect x={x - 5} y={y - 5} width="10" height="10" className="sr-csp" /><text x={x + 9} y={y - 7} className="sr-t">CSP</text></g>; })()}
+                    <line x1={W - 24} y1="40" x2={W - 24} y2="12" className="sr-leg" markerEnd="url(#srA)" /><text x={W - 24} y="54" textAnchor="middle" className="sr-t mut">N</text>
+                </svg>
+            );
+        }
+        function SarTab() {
+            const [s, , set] = useErStore(SR_KEY, SR_DEF);
+            const R = Math.max(0.05, pn(s.R) || 0.25), v = pn(s.v) || 12, delayS = pn(s.delay) || 0;
+            const delayNm = v * delayS / 3600;
+            const m = SR_MOB[s.mob] || SR_MOB.will;
+            const r = s.view === 'pat' ? srPattern(s) : null;
+            const spd = pn(s.spd);
+            const la = bLat(s.lat), lo = bLon(s.lon), geo = isFinite(la) && isFinite(lo);
+            const toLL = (p) => [la + p[1] / 60, lo + p[0] / (60 * Math.cos(la * AD))];
+            const patInfo = { ss: ['Expanding square (SS)', 'Datum known within close limits, small area. Start at the datum; legs grow by one track spacing every second leg, all turns 90° to starboard.'], vs: ['Sector search (VS)', 'Datum accurately known, small area, for example a person overboard. Legs equal to the radius, turns 120° to starboard; after the first triangle the pattern is turned 30°.'], ps: ['Parallel track (PS)', 'Large area, location uncertain. Tracks parallel to the long side of the area, spaced by the track spacing. Several ships can search side by side.'], cs: ['Creeping line (CS)', 'Long, narrow area where the target is more likely at one end. Tracks across the area, advancing along it.'] };
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">SAR and Man Overboard</h2>
+                    <ErTabs tabs={[['mob', 'Man overboard turns'], ['pat', 'Search patterns'], ['act', 'Immediate actions']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'mob' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <ErTabs tabs={[['will', 'Williamson'], ['ander', 'Anderson'], ['schar', 'Scharnow']]} value={s.mob} onChange={set('mob')} />
+                            <SrMob kind={s.mob} R={R} delay={delayNm} side={s.side} />
+                            <div className="cx-row">
+                                <CxField label="Turning radius (NM)" value={s.R} onChange={set('R')} hint="About half the tactical diameter" />
+                                <CxField label="Speed (kn)" value={s.v} onChange={set('v')} />
+                                <CxField label="Time before the turn starts (s)" value={s.delay} onChange={set('delay')} />
+                                <ErSel label="Person fell from" value={s.side} onChange={set('side')} opts={[['s', 'Starboard side'], ['p', 'Port side']]} />
+                            </div>
+                        </div>
+                        <div className="card cx-card">
+                            <div className="card-title">{m.n}</div>
+                            <ol className="cr-ol">{m.steps.map((t, i) => <li key={i}>{t}</li>)}</ol>
+                            <div className="sr-pc"><div><b>Use when</b><p>{m.good}</p></div><div><b>Limits</b><p>{m.bad}</p></div></div>
+                            <div className="cx-sub">Which turn?</div>
+                            <table className="bw-steps er-pt"><thead><tr><th>Situation</th><th>Turn</th></tr></thead><tbody>
+                                <tr><td>Immediate action, person in sight</td><td>Anderson or Williamson</td></tr>
+                                <tr><td>Delayed action, person not seen, short time</td><td>Scharnow or Williamson</td></tr>
+                                <tr><td>Person missing, time unknown</td><td>Williamson, then a search pattern</td></tr>
+                                <tr><td>Night or restricted visibility</td><td>Williamson</td></tr></tbody></table>
+                        </div>
+                    </div>}
+                    {s.view === 'pat' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <ErTabs tabs={[['ss', 'Expanding square'], ['vs', 'Sector'], ['ps', 'Parallel track'], ['cs', 'Creeping line']]} value={s.pat} onChange={set('pat')} />
+                            {r ? <SrPatDiagram r={r} s={s} /> : <div className="cx-hint" style={{ padding: 20, textAlign: 'center' }}>Enter the pattern values.</div>}
+                            <div className="cx-row">
+                                {s.pat !== 'vs' && <CxField label="Track spacing S (NM)" value={s.S} onChange={set('S')} />}
+                                {s.pat === 'vs' && <CxField label="Radius (NM)" value={s.Rv} onChange={set('Rv')} hint="Usually 2 to 5 NM for ships" />}
+                                <CxField label={s.pat === 'ps' || s.pat === 'cs' ? 'Major axis / first course (°T)' : 'First course (°T)'} value={s.c} onChange={set('c')} />
+                                <CxField label="Search speed (kn)" value={s.spd} onChange={set('spd')} />
+                                {s.pat === 'ss' && <CxField label="Number of legs" value={s.legs} onChange={set('legs')} />}
+                                {(s.pat === 'ps' || s.pat === 'cs') && <><CxField label="Area length, along the axis (NM)" value={s.al} onChange={set('al')} /><CxField label="Area width (NM)" value={s.aw} onChange={set('aw')} /></>}
+                            </div>
+                            <ErPosPair title={s.pat === 'ps' || s.pat === 'cs' ? 'Area corner (optional)' : 'Datum (optional)'} lat={s.lat} lon={s.lon} setLat={set('lat')} setLon={set('lon')} />
+                        </div>
+                        <div className="card cx-card">
+                            <div className="card-title">{patInfo[s.pat][0]}</div>
+                            <p className="cr-p">{patInfo[s.pat][1]}</p>
+                            {r && <div className="cx-grid" style={{ marginTop: 0 }}><CxOut l="Track length" v={r.tot.toFixed(1)} u="NM" hi /><CxOut l="Time" v={spd > 0 ? (r.tot / spd).toFixed(1) : '-'} u="h" sub={spd > 0 ? Math.round(r.tot / spd * 60) + ' min' : ''} /><CxOut l="Legs" v={r.legs.length} /></div>}
+                            {r && <div className="bw-scroll"><table className="bw-steps er-pt"><thead><tr><th>Leg</th><th className="n">Course</th><th className="n">NM</th><th className="n">Min</th>{geo && <th>End position</th>}</tr></thead>
+                                <tbody>{r.legs.map((l, i) => { const e = geo ? toLL(r.pts[i + 1]) : null; return <tr key={i}><td>{i + 1}</td><td className="n">{bZ(l[0])}</td><td className="n">{l[1].toFixed(2)}</td><td className="n">{spd > 0 ? Math.round(l[1] / spd * 60) : '-'}</td>{geo && <td>{aFmtDM(e[0], 'N', 'S')} {aFmtDM(e[1], 'E', 'W')}</td>}</tr>; })}</tbody></table></div>}
+                            {r && geo && <div className="cx-hint">Commence search point {aFmtDM(toLL(r.pts[0])[0], 'N', 'S')} {aFmtDM(toLL(r.pts[0])[1], 'E', 'W')}. Positions by plane sailing.</div>}
+                            <div className="cx-hint" style={{ marginTop: 6 }}>From IAMSAR Volume III. The SMC or OSC assigns the pattern, track spacing and area; use these to plan and check. Allow for drift of the target and of your ship.</div>
+                        </div>
+                    </div>}
+                    {s.view === 'act' && <div className="cx-two">
+                        <div className="card cx-card"><div className="card-title">Person overboard: first minute</div><ol className="cr-ol">
+                            <li>Shout "Man overboard, starboard (port) side" and keep pointing at the person. Post a lookout whose only job is to watch.</li>
+                            <li>Release the lifebuoy with light and smoke signal (bridge wing MOB buoy).</li>
+                            <li>Press MOB on the GPS and ECDIS; note time and position.</li>
+                            <li>Start the turn (Williamson, Anderson or Scharnow); engine on standby, inform the Master.</li>
+                            <li>Sound three prolonged blasts (Oscar), hoist flag O; general alarm.</li>
+                            <li>Broadcast: DSC urgency or distress as the Master decides, then Mayday relay or Pan-Pan on VHF 16; inform MRCC.</li>
+                            <li>Prepare the rescue boat crew, PPE, recovery gear and the hospital.</li></ol></div>
+                        <div className="card cx-card"><div className="card-title">Receiving a distress alert</div><ol className="cr-ol">
+                            <li>Note position, time, nature of distress and the number of persons.</li>
+                            <li>Acknowledge as instructed (VHF/MF voice after delay if no coast station answers); inform the Master.</li>
+                            <li>Inform the MRCC; plot the position, course and ETA to the scene.</li>
+                            <li>Keep watch on 16 and the distress frequencies, radar for SART, AIS for AIS-SART.</li>
+                            <li>Prepare: lookouts, lights, scrambling nets, pilot ladder, lifebuoys, rescue boat, medical.</li>
+                            <li>On scene: report to the OSC, follow the assigned pattern and record everything in the log.</li></ol>
+                            <div className="cx-hint">SOLAS V/33: the master must proceed with all speed to assist persons in distress and record any reason for not doing so.</div></div>
+                    </div>}
+                </div>
+            );
+        }
+
         // =====================================================================
         // ===== Bridge tools =====
         // =====================================================================
@@ -8934,6 +9819,10 @@ const Proof = (function () {
                         </div>
                     </div>
                     {r && <div className="card cx-card">
+                        <div className="card-title">Chart</div>
+                        <GcMap a1={a1} o1={o1} a2={a2} o2={o2} r={r} />
+                    </div>}
+                    {r && <div className="card cx-card">
                         <div className="card-title">Waypoints</div>
                         <div className="bw-scroll"><table className="bw-steps er-pt"><thead><tr><th>WP</th><th>Latitude</th><th>Longitude</th><th className="n">Course to next</th><th className="n">Distance (NM)</th><th className="n">To go (NM)</th></tr></thead>
                             <tbody>{[r.legs[0].from, ...r.legs.map((l) => l.to)].map((p, i) => { const togo = r.legs.slice(i).reduce((x, l) => x + l.d, 0); return <tr key={i}><td>{i}</td><td>{aFmtDM(p[0], 'N', 'S')}</td><td>{aFmtDM(p[1], 'E', 'W')}</td><td className="n">{i < r.legs.length ? bZ(r.legs[i].c) : '-'}</td><td className="n">{i < r.legs.length ? r.legs[i].d.toFixed(1) : '-'}</td><td className="n">{togo.toFixed(1)}</td></tr>; })}</tbody></table></div>
@@ -9114,6 +10003,11 @@ const Proof = (function () {
                             <div className="cx-hint" style={{ marginTop: 8 }}>Squat by Barrass: Cb × S^0.81 × V^2.08 / 20, maximum at the bow for full ships (Cb over 0.7). Valid for H/T 1.1 to 1.4. Follow the company UKC policy and the port's requirement.</div>
                         </div>
                     </div>
+                    <div className="card cx-card">
+                        <div className="card-title">Diagram</div>
+                        <UkcDiagram depth={depth} tide={tide} T={T} sq={sq} heel={heel} swell={swell} req={reqUkc} ukc={ukc} />
+                        <div className="cx-hint">Dashed line on the hull: static keel. The bow sinks by the squat (full ships, Cb over 0.7), the shaded band is the heel and wave allowance. Vertical scale only; length not to scale.</div>
+                    </div>
                 </div>
             );
         }
@@ -9228,6 +10122,10 @@ const Proof = (function () {
                             <div className="cx-hint" style={{ marginTop: 8 }}>Radius = speed / rate of turn. Wheel over distance = R × tan(alteration / 2) plus the distance run while the rudder takes effect. Mark the wheel over position with a parallel index or bearing.</div>
                         </div>
                     </div>
+                    <div className="card cx-card">
+                        <div className="card-title">Diagram</div>
+                        <WopDiagram c1={c1} c2={c2} R={R} wo={wo} delayNm={v * delay / 3600} />
+                    </div>
                 </div>
             );
         }
@@ -9266,6 +10164,7 @@ const Proof = (function () {
                                 <CxOut l="Light first seen at about" v={cxF(visible, 1)} u="NM" hi sub={isFinite(geo) && isFinite(lum) ? (lum < geo ? 'limited by visibility' : 'limited by the horizon, will rise') : ''} />
                             </div>
                             <div className="cx-hint" style={{ marginTop: 8 }}>Geographical range 2.08 (√h + √H) with h and H in metres. Luminous range from the nominal range by Allard's law (IALA E-200), the same as the luminous range diagram.</div>
+                            <LightsDiagram he={he} hl={hl} geo={geo} lum={lum} />
                         </div>
                         <div>
                             <div className="card cx-card">
@@ -10303,8 +11202,9 @@ const Proof = (function () {
             );
         }
 
-        const APP_VERSION = '3.8.0';
+        const APP_VERSION = '3.9.0';
         const WHATS_NEW = [
+            ['3.9.0', ['Bridge tools sorted into Passage, Position, Watch, Weather and Learn', 'New diagrams: great circle and rhumb line on a world map, UKC and squat profile, wheel over turn plan, geographical range of a light', 'New COLREGs: lights and day shapes for 13 vessel types from every aspect, sound signals you can play with light signals, collision situations by Rules 13 to 17, and a quiz', 'New IALA Buoyage: Region A and B lateral marks in a channel, cardinal marks around a danger, other marks with flashing light characteristics, and a quiz', 'New SAR and MOB: animated Williamson, Anderson and Scharnow turns, expanding square, sector, parallel track and creeping line search patterns with legs and positions, and immediate actions']],
             ['3.8.0', ['Compass Error, Sky: new Horizon view like a night sky app. Look around by dragging, zoom with scroll or pinch, tap any star, planet, Sun or Moon to see its name, constellation, azimuth and altitude. Constellation patterns and names, alt/az grid, celestial equator and ecliptic, Moon phase, ground on or see-through, full screen, find object, and play time forward. The old dome chart is still there']],
             ['3.7.1', ['Fixed: Meteorology, Humidity, fog, icing no longer crashes when the boxes are empty']],
             ['3.7.0', ['Meteorology: animated sea and swell comparison, swell classification with the WMO swell code and storm distance from swell, and an interactive ocean currents map with monsoon currents, types of current, Ekman transport and upwelling, set and drift, and course to steer']],
@@ -10358,11 +11258,14 @@ const Proof = (function () {
             { key: 'lights', label: 'Light Ranges', c: '#ca8a04', cd: '#fde047' },
             { key: 'storm', label: 'Storm Avoidance', c: '#475569', cd: '#cbd5e1' },
             { key: 'anch', label: 'Anchor Watch', c: '#9d174d', cd: '#f9a8d4' },
-            { key: 'met', label: 'Meteorology', c: '#65a30d', cd: '#bef264' }
+            { key: 'met', label: 'Meteorology', c: '#65a30d', cd: '#bef264' },
+            { key: 'colreg', label: 'COLREGs', c: '#b91c1c', cd: '#fca5a5' },
+            { key: 'buoy', label: 'IALA Buoyage', c: '#047857', cd: '#6ee7b7' },
+            { key: 'sar', label: 'SAR & MOB', c: '#c2410c', cd: '#fdba74' }
         ];
         const TAB_GROUPS = [
             { name: 'Voyage', icon: 'g0', keys: ['rob', 'eta', 'speed', 'time', 'load'] },
-            { name: 'Bridge', icon: 'gB', keys: ['cerr', 'cfix', 'gcs', 'rplot', 'ukc', 'tide', 'wop', 'lights', 'storm', 'anch', 'met'] },
+            { name: 'Bridge', icon: 'gB', keys: ['gcs', 'tide', 'ukc', 'wop', 'cfix', 'cerr', 'lights', 'rplot', 'anch', 'met', 'storm', 'colreg', 'buoy', 'sar'], secs: { gcs: 'Passage', cfix: 'Position', rplot: 'Watch', met: 'Weather', colreg: 'Learn' } },
             { name: 'Cargo & Stability', short: 'Cargo', icon: 'g1', keys: ['vent', 'dwt', 'hydro', 'bwe', 'calc'] },
             { name: 'Engine Room', short: 'Engine', icon: 'gE', keys: ['orb', 'fco', 'bunk', 'perf', 'ecalc'] },
             { name: "Ship's Office", short: 'Office', icon: 'g2', keys: ['ot', 'garbage', 'conv'] },
@@ -10384,6 +11287,9 @@ const Proof = (function () {
             nre: 'Days in India and NRI status per financial year',
             cerr: 'Azimuth and amplitude, sky chart and almanac',
             met: 'Wind, Beaufort, pressure, fog, systems, swell, currents',
+            colreg: 'Lights, shapes, sound signals, situations, quiz',
+            buoy: 'IALA lateral, cardinal and other marks, quiz',
+            sar: 'Man overboard turns, search patterns, actions',
             cfix: 'Sights to intercepts, fix and plot',
             gcs: 'Great circle and rhumb line, vertex, waypoints',
             rplot: 'CPA, TCPA, target course and speed, action',
@@ -10417,6 +11323,9 @@ const Proof = (function () {
             lights: 'light range geographical luminous nominal visibility dipping distance horizon radar horizon vertical sextant angle distance off',
             storm: 'tropical revolving storm cyclone typhoon hurricane dangerous navigable semicircle buys ballot 1-2-3 rule avoidance',
             anch: 'anchor watch anchoring swinging circle drag alarm scope shackles cable gps',
+            colreg: 'colregs collision regulations rules of the road lights shapes day shapes navigation lights masthead sidelight stern light sound signals fog signals whistle restricted visibility head on crossing overtaking give way stand on quiz nuc ram cbd fishing trawler towing pilot anchor aground',
+            buoy: 'iala buoyage buoys marks lateral cardinal isolated danger safe water special mark emergency wreck region a region b topmark light characteristics quiz',
+            sar: 'sar search and rescue iamsar man overboard mob williamson turn anderson scharnow expanding square sector search parallel track creeping line distress',
             met: 'meteorology weather true wind apparent wind beaufort sea state douglas barometer pressure tendency msl dew point humidity fog icing depression front warm cold occlusion anticyclone isobars waves fetch swell sea difference swell code douglas classification currents ocean gulf stream kuroshio agulhas somali monsoon ekman upwelling set drift course to steer encounter period synchronous parametric rolling cloud cirrus cumulonimbus visibility',
             cerr: 'compass error gyro error deviation variation azimuth amplitude sun moon star polaris planet venus jupiter almanac gha dec sha aries sunrise sunset twilight meridian passage night sky chart celestial',
             orb: 'oil record book orb part i marpol annex i sludge bilge incinerator evaporation 15 ppm ows reception facility bunkering code c d e f h i 11.1 12.1 12.2 12.3 12.4 circ 736',
@@ -10466,6 +11375,9 @@ const Proof = (function () {
             storm: <><path d="M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0" /><path d="M12 3a9 9 0 0 1 7 4" /><path d="M21 12a9 9 0 0 1-4 7" /><path d="M12 21a9 9 0 0 1-7-4" /><path d="M3 12a9 9 0 0 1 4-7" /></>,
             anch: <><circle cx="12" cy="5" r="2" /><path d="M12 7v14" /><path d="M5 13a7 7 0 0 0 14 0" /><path d="M9 10h6" /></>,
             met: <><path d="M7 17h9a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 17z" /><path d="M4 21h9M15 21h5" /></>,
+            colreg: <><path d="M12 3v18" /><circle cx="12" cy="6" r="2" /><circle cx="7" cy="13" r="2" /><circle cx="17" cy="13" r="2" /><path d="M5 20h14" /></>,
+            buoy: <><path d="M9 21h6l-1-9h-4z" /><path d="M12 12V6" /><path d="m9.5 3 2.5 3 2.5-3z" /><path d="M4 21h16" /></>,
+            sar: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.5" /><path d="M6.3 6.3l3.2 3.2M17.7 6.3l-3.2 3.2M6.3 17.7l3.2-3.2M17.7 17.7l-3.2-3.2" /></>,
             cerr: <><circle cx="12" cy="12" r="9" /><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21" /><path d="m12 7.5 1.6 4.5-1.6 4.5-1.6-4.5z" /></>,
             gE: <><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></>,
             orb: <><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /><path d="M5 17a3 3 0 0 1 3-3h11" /><path d="M9 8h6" /></>,
@@ -10929,10 +11841,11 @@ const Proof = (function () {
                         </header>
                         <div className="ribbon">
                             <div className="tools" ref={ribbonRef} role="tablist" aria-label={TAB_GROUPS[curGroup].name + ' tools'} onKeyDown={ribbonKey} key={curGroup}>
-                                {TAB_GROUPS[curGroup].keys.map(keyIdx).filter((i) => i >= 0).map((idx) => { const t = TABS[idx]; return (
+                                {TAB_GROUPS[curGroup].keys.map(keyIdx).filter((i) => i >= 0).map((idx) => { const t = TABS[idx]; const sec = TAB_GROUPS[curGroup].secs && TAB_GROUPS[curGroup].secs[t.key]; return (
+                                    <React.Fragment key={t.key}>{sec && <span className="tm-sec" aria-hidden="true">{sec}</span>}
                                     <button key={t.key} id={'tab-' + t.key} type="button" role="tab" aria-selected={activeTab === idx} aria-pressed={activeTab === idx} tabIndex={activeTab === idx ? 0 : -1} className="tool" style={{ '--tc': t.c }} onClick={() => openTab(idx)} title={TAB_DESC[t.key]}>
                                         <span className="tm-tile"><Icon name={t.key} /></span><span className="tl">{t.label}</span>
-                                    </button>
+                                    </button></React.Fragment>
                                 ); })}
                             </div>
                         </div>
@@ -11520,6 +12433,9 @@ const Proof = (function () {
                             {activeTab === 30 && <StormTab />}
                             {activeTab === 31 && <AnchTab />}
                             {activeTab === 32 && <MetTab />}
+                            {activeTab === 33 && <ColregTab />}
+                            {activeTab === 34 && <BuoyTab />}
+                            {activeTab === 35 && <SarTab />}
                         </div>
                     </div>
                     </main>
