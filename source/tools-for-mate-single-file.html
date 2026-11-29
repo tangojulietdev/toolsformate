@@ -2003,7 +2003,20 @@
         .bp-bb { min-height: 36px; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer; }
         .bp-bb b { color: var(--accent); margin-right: 3px; } .bp-bb:hover { border-color: var(--accent); }
         .bp-bb.pri { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } .bp-bb.pri b { color: var(--on-accent); }
-        @media print { .bp-nav, .bp-bar, .bp-tools, .bp-ib, .bp .btn { display: none !important; } .bp-st { break-inside: avoid; } }
+        .bp-plans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; padding: 8px 10px; border-radius: 10px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border)); }
+        .bp-pl-l { font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+        .bp-pl-s { flex: 1 1 240px; min-width: 0; min-height: 36px; padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 14px; }
+        .bp-pl-new { min-height: 36px; padding: 6px 10px; border-radius: 9px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); font-weight: 700; font-size: 13px; }
+        .bp-cmp td { cursor: pointer; } .bp-cmp tr.cur td { background: var(--accent-soft); } .bp-cmp td.bp-best { background: var(--ok-soft); color: var(--ok); font-weight: 800; }
+        .bp-cmp td.bp-name { white-space: normal; } .bp-cmp th { font-size: 9.5px; } .bp-cmp th:first-child { width: 17%; }
+        @media (max-width: 760px) {
+            .bp-cmp thead { display: none; } .bp-cmp, .bp-cmp tbody { display: block; }
+            .bp-cmp tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 6px; padding: 8px 4px; border-bottom: 1px solid var(--border); }
+            .bp-cmp td { border: none; padding: 0; text-align: left !important; }
+            .bp-cmp td::before { content: attr(data-l); display: block; font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+            .bp-cmp td.bp-name { grid-column: 1 / -1; font-size: 14px; } .bp-cmp td.bp-name::before { display: none; }
+        }
+        @media print { .bp-nav, .bp-plans, .bp-bar, .bp-tools, .bp-ib, .bp .btn { display: none !important; } .bp-st { break-inside: avoid; } }
 </style>
 </head>
 <body>
@@ -5492,8 +5505,25 @@ const Proof = (function () {
             ['Drafts (BWMP 7.2)', [['minDF', 'Min draft F m (6.60 rough sea)'], ['maxDF', 'Max draft F m'], ['minDA', 'Min draft A m (6.80 propeller)'], ['maxDA', 'Max draft A m'], ['maxTrim', 'Max trim by stern m'], ['maxHead', 'Max trim by head m']]],
             ['Strength and stability', [['maxSF', 'SF % must be below'], ['maxBM', 'BM % must be below'], ['minGM', 'Min GM m (Final Stab. Manual)'], ['maxList', 'Max list deg']]],
             ['Bridge visibility (drawing DCY427-050-015)', [['LOA', 'LOA m (2 x LOA = 399.4)'], ['LBP', 'LBP m'], ['eyeH', 'Eye height above keel m'], ['eyeX', 'Eye fwd of AP m'], ['obsH', 'Obstruction height above keel m'], ['obsX', 'Obstruction fwd of AP m'], ['bowX', 'Stem fwd of AP m']]]];
-        const bpFresh = () => ({ set: { ...BP_SET }, tanks: bpTanksDef(), stages: bpBwmp(), st0: {}, run: 0 });
-        function bpLoad() { try { const x = JSON.parse(localStorage.getItem(BP_KEY)); if (x && x.tanks && x.stages) return { ...bpFresh(), ...x, set: { ...BP_SET, ...(x.set || {}) } }; } catch (e) {} return bpFresh(); }
+        const bpPlanNew = (name, stages) => ({ id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, stages, st0: {}, run: 0 });
+        const bpFresh = () => { const a = bpPlanNew('BWMP sequence', bpBwmp()), b = bpPlanNew('Plan 1: A.PEAK first', bpPlan1()); return { set: { ...BP_SET }, tanks: bpTanksDef(), plans: [a, b], cur: a.id }; };
+        function bpMigrate(x) {
+            const f = bpFresh(), o = { ...f, ...x, set: { ...BP_SET, ...(x.set || {}) }, tanks: Array.isArray(x.tanks) ? x.tanks : f.tanks };
+            if (!Array.isArray(x.plans) || !x.plans.length) { const a = { ...bpPlanNew('BWMP sequence', Array.isArray(x.stages) ? x.stages : bpBwmp()), st0: x.st0 || {}, run: x.run || 0 }; o.plans = [a, bpPlanNew('Plan 1: A.PEAK first', bpPlan1())]; o.cur = a.id; }
+            if (!o.plans.some((p) => p.id === o.cur)) o.cur = o.plans[0].id;
+            delete o.stages; delete o.st0; delete o.run; return o;
+        }
+        function bpStats(DD, p) {
+            const V = { ...DD, stages: p.stages, st0: p.st0 || {} }, rows = bpSim(V), ch = p.stages.map((s, i) => bpCheck(V, s, rows[i + 1])), last = rows[rows.length - 1];
+            const vals = (k) => [p.st0 || {}].concat(p.stages).map((s) => bpN(s[k])).filter((x) => x != null);
+            const bl = ch.map((c) => c.blind).filter((x) => typeof x === 'number');
+            const t = rows.slice(1).reduce((a, r) => ({ out: a.out + r.out, inn: a.inn + r.inn, h: a.h + (r.h || 0) }), { out: 0, inn: 0, h: 0 });
+            const lightest = rows.reduce((m, r, i) => (r.tot < m.v ? { v: r.tot, i } : m), { v: Infinity, i: 0 });
+            return { n: p.stages.length, ...t, minDF: vals('df').length ? Math.min(...vals('df')) : null, minDA: vals('da').length ? Math.min(...vals('da')) : null, maxSF: vals('sf').length ? Math.max(...vals('sf')) : null, maxBM: vals('bm').length ? Math.max(...vals('bm')) : null,
+                blind: bl.length ? Math.max(...bl) : null, chk: ch.filter((c) => c.status === 'CHECK').length, ent: ch.filter((c) => c.status === 'ENTER DRAFTS').length, done: p.stages.filter((s) => s.done).length,
+                atF: last.lev.filter((v, i) => Math.abs(v - (bpN(DD.tanks[i].fVol) || 0)) < 1).length, light: lightest.v, lightAt: lightest.i };
+        }
+        function bpLoad() { try { const x = JSON.parse(localStorage.getItem(BP_KEY)); if (x && x.tanks && (x.stages || x.plans)) return bpMigrate(x); } catch (e) {} return bpFresh(); }
         const bpN = (x) => { if (x === '' || x == null) return null; const n = parseFloat(x); return isNaN(n) ? null : n; };
         const bpF0 = (n) => (n == null || isNaN(n) ? '' : Math.round(n).toLocaleString('en-US'));
         const bpF1 = (n) => (n == null || isNaN(n) ? '' : (Math.round(n * 10) / 10).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
@@ -5623,7 +5653,7 @@ const Proof = (function () {
             sheets.forEach((s, i) => files.push(['xl/worksheets/sheet' + (i + 1) + '.xml', s[1]]));
             return otxZip(files);
         }
-        function bpExcel(D, rows) {
+        function bpExcel(D, rows, cmp) {
             const T = D.tanks, NT = T.length, NS = D.stages.length, C = (v, s) => ({ v: v == null || (typeof v === 'number' && !isFinite(v)) ? '' : v, s: bx(s) }), F = (f, s) => ({ f, s: bx(s) });
             const nv = (x) => { const n = bpN(x); return n == null ? '' : n; };
             const R = Math.round, r1 = (x) => R(x * 10) / 10;
@@ -5657,7 +5687,7 @@ const Proof = (function () {
                 ['Q' + T0 + ':Q' + T1, ['ABS(Q' + T0 + '-F' + T0 + ')<1', 1], ['ABS(Q' + T0 + '-F' + T0 + ')>=1', 0]],
                 ['D' + T0 + ':D' + T1, ['AND(ISNUMBER(C' + T0 + '),D' + T0 + '>C' + T0 + '+0.5)', 0]], ['F' + T0 + ':F' + T1, ['AND(ISNUMBER(C' + T0 + '),F' + T0 + '>C' + T0 + '+0.5)', 0]]];
             // ---- Stage Plan
-            const P0 = 6, stg = [[C('Ballast exchange: stage plan (BWMP sequence, sequential method)', 'title')], [C('Each row = condition at the END of the stage. Type drafts, SF, BM, GM and list from the loading computer (yellow). Trim, propeller, blind zone and Check are formulas against the Settings sheet. RED = limit crossed.', 'note')], [],
+            const P0 = 6, stg = [[C('Ballast exchange stage plan: ' + (D.planName || 'plan'), 'title')], [C('Each row = condition at the END of the stage. Type drafts, SF, BM, GM and list from the loading computer (yellow). Trim, propeller, blind zone and Check are formulas against the Settings sheet. RED = limit crossed.', 'note')], [],
                 [C('STAGE', 'hdrD')].concat(Array(8).fill(C('', 'hdrD'))).concat([C('LOADING COMPUTER (type)', 'hdrY')]).concat(Array(7).fill(C('', 'hdrY'))).concat([C('CHECKS', 'hdrD'), C('', 'hdrD'), C('', 'hdrD'), C('', 'hdrD'), C('', 'hdrD')]),
                 ['Stage', 'Operation', 'Tanks', 'Pump out m3', 'Take in m3', 'Hours', 'Start', 'End', 'Ballast after m3', 'Draft F m', 'Draft A m', 'Trim m (+ stern)', 'Propeller', 'SF %', 'BM %', 'GM m', 'List deg', 'Blind zone m', 'Check', 'Issues (at export)', 'Remarks', 'Done'].map((h, j) => C(h, j >= 9 && j <= 16 ? 'hdrY' : 'hdr'))];
             const blindF = (r) => { const dr = (x) => '(K' + r + '+(J' + r + '-K' + r + ')*' + S$(x) + '/' + S$('LBP') + ')', he = '(' + S$('eyeH') + '-' + dr('eyeX') + ')', ho = '(' + S$('obsH') + '-' + dr('obsX') + ')';
@@ -5707,23 +5737,42 @@ const Proof = (function () {
             lv.push([C('End minus planned', 'txtB'), C('', 'n')].concat(T.map((t, i) => F(otxCol(2 + i) + (LE + 1) + '-' + otxCol(2 + i) + '6', 'chg'))).concat([C('', 'n')]));
             const lc = 'C7:' + otxCol(1 + NT) + LE, dfr = 'C' + (LE + 2) + ':' + otxCol(1 + NT) + (LE + 2);
             const lvCf = [[lc, ['OR(C7<-0.5,C7>C$5+0.5)', 0], ['ABS(C7-C$6)<0.5', 3]], [dfr, ['ABS(C' + (LE + 2) + ')<1', 1], ['ABS(C' + (LE + 2) + ')>=1', 0]]];
+            const cm = [[C('Ballast exchange: plans compared', 'title')], [C('Same tanks and settings, different stage orders. Values from the loading computer as typed in each plan. Green = best of the plans. The exported plan is marked.', 'note')], [],
+                ['Plan', 'Exported', 'Stages', 'Pump out m3', 'Take in m3', 'Pump time h', 'Lightest m3', 'At stage', 'Lowest draft F m', 'Lowest draft A m', 'Highest SF %', 'Highest BM %', 'Largest blind m', 'Stages CHECK', 'Stages with drafts', 'Tanks at final', 'Done'].map((h) => C(h, 'hdr'))];
+            (cmp || []).forEach((x) => { const t = x.st; cm.push([C(x.name, x.cur ? 'fT' : 'txtB'), C(x.cur ? 'YES' : '', 'bc'), C(t.n, 'n0'), C(R(t.out), 'out0'), C(R(t.inn), 'in0'), C(R(t.h * 100) / 100, 'n2'), C(R(t.light), 'n0'), C(t.lightAt, 'n0'), C(t.minDF, 'n2'), C(t.minDA, 'n2'), C(t.maxSF, 'n0'), C(t.maxBM, 'n0'), C(t.blind, 'n0'), C(t.chk, 'n0'), C(t.n - t.ent, 'n0'), C(t.atF + ' / ' + NT, 'bc'), C(t.done, 'n0')]); });
+            const cr = 5, ce = 4 + (cmp || []).length, cc = (col, fn) => [col + cr + ':' + col + ce, ['AND(ISNUMBER(' + col + cr + '),' + col + cr + '=' + fn + '(' + col + '$' + cr + ':' + col + '$' + ce + '))', 3]];
+            const cmCf = (cmp || []).length > 1 ? [cc('F', 'MIN'), cc('G', 'MAX'), cc('I', 'MAX'), cc('J', 'MAX'), cc('K', 'MIN'), cc('L', 'MIN'), ['N' + cr + ':N' + ce, ['N' + cr + '>0', 0]]] : [];
             return bpBookX([
                 ['Stage Plan', bpSheetX(stg, [7, 10, 34, 10, 10, 7, 12, 12, 11, 8, 8, 8, 10, 7, 7, 7, 7, 9, 13, 36, 48, 6], { freeze: [3, 5], cf: stCf, merge: ['A4:I4', 'J4:Q4', 'R4:V4', 'A2:V2'].concat(stM), ht: { 4: 42 } })],
                 ['Before-After', bpSheetX(ba, [14, 12, 12, 12, 12, 11, 13, 10], { cf: baCf, merge: baM.concat(['A2:H2']) })],
                 ['Tanks', bpSheetX(tk, [5, 13, 11, 11, 8, 11, 8, 14, 12, 10, 9, 11, 11, 12, 9, 44, 12], { freeze: [2, 5], cf: tkCf, merge: ['D4:E4', 'F4:G4', 'H4:Q4', 'A2:Q2'], ht: { 4: 44 } })],
                 ['Levels', bpSheetX(lv, [9, 10].concat(T.map(() => 7)).concat([9]), { freeze: [2, 4], cf: lvCf, merge: ['A2:' + otxCol(2 + NT) + '2'] })],
+                ['Compare plans', bpSheetX(cm, [30, 9, 8, 11, 11, 10, 11, 8, 10, 10, 9, 9, 10, 9, 10, 10, 7], { cf: cmCf, merge: ['A2:Q2'], ht: { 3: 32 } })],
                 ['Settings', bpSheetX(se, [46, 16], { freeze: [0, 3], merge: ['A2:B2', 'A' + (se.length) + ':B' + (se.length)], ht: { [se.length - 1]: 54 } })]]);
         }
         function BwpTab() {
-            const [D, setD] = useState(bpLoad);
+            const [DD, setD] = useState(bpLoad);
+            const P = DD.plans.find((p) => p.id === DD.cur) || DD.plans[0];
+            const D = { ...DD, stages: P.stages, st0: P.st0 || {}, run: P.run || 0, planName: P.name };
             const [pg, setPg] = useState('stage');
             const [pick, setPick] = useState(-1);
             const [msg, setMsg] = useState('');
             const [raw, setRaw] = useState('');
             const fileRef = useRef(null);
-            useEffect(() => { try { localStorage.setItem(BP_KEY, JSON.stringify(D)); } catch (e) {} }, [D]);
+            useEffect(() => { try { localStorage.setItem(BP_KEY, JSON.stringify(DD)); } catch (e) {} }, [DD]);
             const flash = (m) => { setMsg(m); setTimeout(() => setMsg(''), 2500); };
-            const up = (fn) => setD((o) => { const n = JSON.parse(JSON.stringify(o)); fn(n); return n; });
+            const up = (fn) => setD((o) => {
+                const n = JSON.parse(JSON.stringify(o)), p = n.plans.find((x) => x.id === n.cur) || n.plans[0];
+                const w = { set: n.set, tanks: n.tanks, get stages() { return p.stages; }, set stages(v) { p.stages = v; }, get st0() { return p.st0 || (p.st0 = {}); }, set st0(v) { p.st0 = v; }, get run() { return p.run || 0; }, set run(v) { p.run = v; } };
+                fn(w); return n;
+            });
+            const upAll = (fn) => setD((o) => { const n = JSON.parse(JSON.stringify(o)); fn(n); return n; });
+            const newPlan = (kind) => { if (!kind) return; const dn = kind === 'copy' ? P.name + ' (copy)' : kind === 'bwmp' ? 'BWMP sequence' : kind === 'p1' ? 'Plan 1: A.PEAK first' : 'New plan ' + (DD.plans.length + 1); const nm = prompt('Name for the new plan', dn); if (nm == null) return;
+                const st = kind === 'copy' ? JSON.parse(JSON.stringify(P.stages)).map((x) => ({ ...x, done: false, aS: '', aE: '' })) : kind === 'bwmp' ? bpBwmp() : kind === 'p1' ? bpPlan1() : [bpS('Pump out', [], '')];
+                const np = bpPlanNew(nm.trim() || dn, st); if (kind === 'copy') np.st0 = { ...(P.st0 || {}) };
+                upAll((n) => { n.plans.push(np); n.cur = np.id; }); flash('Plan "' + np.name + '" made and opened.'); };
+            const renamePlan = () => { const nm = prompt('Rename plan', P.name); if (nm && nm.trim()) upAll((n) => { n.plans.find((x) => x.id === n.cur).name = nm.trim(); }); };
+            const delPlan = () => { if (DD.plans.length < 2) { flash('Keep at least one plan.'); return; } if (!confirm('Delete plan "' + P.name + '"? Its stages and typed drafts are lost (make a Backup file first if unsure).')) return; upAll((n) => { n.plans = n.plans.filter((x) => x.id !== n.cur); n.cur = n.plans[0].id; }); };
             const rows = useMemo(() => bpSim(D), [D]);
             const T = D.tanks, ix = {}; T.forEach((t, i) => { ix[t.name] = i; });
             const tcs = T.map((t) => bpTank(D, t)), tg = bpTarget(D);
@@ -5738,9 +5787,9 @@ const Proof = (function () {
             const move = (i, d) => up((n) => { const j = i + d; if (j < 0 || j >= n.stages.length) return; const x = n.stages[i]; n.stages[i] = n.stages[j]; n.stages[j] = x; });
             const toggleTank = (i, name) => up((n) => { const s = n.stages[i]; if (s.tanks.includes(name)) s.tanks = s.tanks.filter((x) => x !== name); else if (s.tanks.length < 6) s.tanks.push(name); else return; s.tanks.sort((a, b) => ix[a] - ix[b]); });
             const stamp = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()); };
-            const backup = () => { try { const t = JSON.stringify({ app: 'tfm-bwe-planner', v: 1, saved: new Date().toISOString(), data: D }); const u = URL.createObjectURL(new Blob([t], { type: 'application/json' })); const a = document.createElement('a'); a.href = u; a.download = 'bwe-planner-backup-' + stamp() + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); flash('Backup saved. Keep the .json file safe (email it or copy to USB).'); } catch (e) { flash('Backup failed.'); } };
-            const restoreFile = (f) => { if (!f) return; const rd = new FileReader(); rd.onload = () => { try { const j = JSON.parse(rd.result), d = j && j.data ? j.data : j; if (!d || !Array.isArray(d.tanks) || !Array.isArray(d.stages)) throw 0; if (!confirm('Restore this backup? The current plan on this device is replaced.')) return; setD({ ...bpFresh(), ...d, set: { ...BP_SET, ...(d.set || {}) } }); flash('Backup restored' + (j.saved ? ' (saved ' + bpTime(new Date(j.saved).getTime()) + ')' : '') + '.'); } catch (e) { flash('Not a BWE Planner backup file.'); } }; rd.readAsText(f); };
-            const exportX = () => { try { const blob = bpExcel(D, rows); const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'bwe-stage-plan-' + stamp() + '.xlsx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); flash('Excel saved: Stage Plan, Before-After, Tanks, Levels, Settings.'); } catch (e) { flash('Excel export failed.'); } };
+            const backup = () => { try { const t = JSON.stringify({ app: 'tfm-bwe-planner', v: 2, saved: new Date().toISOString(), data: DD }); const u = URL.createObjectURL(new Blob([t], { type: 'application/json' })); const a = document.createElement('a'); a.href = u; a.download = 'bwe-planner-backup-' + stamp() + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); flash('Backup saved. Keep the .json file safe (email it or copy to USB).'); } catch (e) { flash('Backup failed.'); } };
+            const restoreFile = (f) => { if (!f) return; const rd = new FileReader(); rd.onload = () => { try { const j = JSON.parse(rd.result), d = j && j.data ? j.data : j; if (!d || !Array.isArray(d.tanks) || !(Array.isArray(d.stages) || Array.isArray(d.plans))) throw 0; if (!confirm('Restore this backup? All plans on this device are replaced.')) return; setD(bpMigrate(d)); flash('Backup restored' + (j.saved ? ' (saved ' + bpTime(new Date(j.saved).getTime()) + ')' : '') + '.'); } catch (e) { flash('Not a BWE Planner backup file.'); } }; rd.readAsText(f); };
+            const exportX = () => { try { const blob = bpExcel(D, rows, DD.plans.map((p) => ({ name: p.name, cur: p.id === DD.cur, st: bpStats(DD, p) }))); const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'bwe-' + P.name.replace(/[^\w-]+/g, '-').replace(/-+/g, '-').toLowerCase() + '-' + stamp() + '.xlsx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); flash('Excel saved: Stage Plan, Before-After, Tanks, Levels, Settings.'); } catch (e) { flash('Excel export failed.'); } };
             const ld = (s, i, c) => (
                 <div className="bp-ld">
                     {[['df', 'Draft F'], ['da', 'Draft A'], ['sf', 'SF %'], ['bm', 'BM %'], ['gm', 'GM'], ['list', 'List']].map(([k, l]) => (
@@ -5749,12 +5798,20 @@ const Proof = (function () {
                     <div className="bp-calc"><span>Trim <b className={c.bad.tr ? 'bp-bad' : ''}>{bpF2(c.trim) || '-'}</b></span><span>Prop <b className={c.prop === '100%' ? 'bp-ok' : c.prop ? 'bp-bad' : ''}>{c.prop || '-'}</b></span><span>Blind <b className={c.bad.vis ? 'bp-bad' : c.blind != null ? 'bp-ok' : ''}>{c.blind == null ? '-' : c.blind + (c.blind === 'BLOCKED' ? '' : ' m')}</b></span>{pill(c.status)}</div>
                 </div>
             );
-            const NAV = [['set', 'Setup'], ['tank', 'Tanks'], ['stage', 'Stage plan'], ['run', 'Run stage'], ['lev', 'Levels'], ['sum', 'Summary']];
+            const NAV = [['set', 'Setup'], ['tank', 'Tanks'], ['stage', 'Stage plan'], ['run', 'Run stage'], ['lev', 'Levels'], ['sum', 'Summary'], ['cmp', 'Compare plans']];
             const run = Math.min(D.run || 0, Math.max(0, D.stages.length - 1));
             return (
                 <div className="tab-pane bp">
-                    <h2 className="section-title">BWE Planner: BWMP sequence</h2>
+                    <h2 className="section-title">BWE Planner</h2>
                     <p className="bp-sub">Sequential exchange, stage by stage, as BWMP Ch.7 (KGJS 5th Gen) steps 1 to 10. Starts with the 29-Nov loadicator condition and the planned final. Every stage must be run on the loading computer before starting it.</p>
+                    <div className="bp-plans">
+                        <span className="bp-pl-l">Plan</span>
+                        <select className="bp-pl-s" value={DD.cur} onChange={(e) => upAll((n) => { n.cur = e.target.value; })}>{DD.plans.map((p, j) => <option key={p.id} value={p.id}>{(j + 1) + '. ' + p.name + ' (' + p.stages.length + ' stages)'}</option>)}</select>
+                        <select className="bp-pl-new" value="" onChange={(e) => newPlan(e.target.value)}><option value="">+ New plan...</option><option value="copy">Copy of this plan</option><option value="bwmp">BWMP sequence</option><option value="p1">Plan 1: A.PEAK first</option><option value="blank">Blank plan</option></select>
+                        <button className="bp-bb" onClick={renamePlan}>Rename</button>
+                        <button className="bp-bb" onClick={delPlan}>Delete</button>
+                        <button className="bp-bb" onClick={() => setPg('cmp')}>Compare {DD.plans.length}</button>
+                    </div>
                     <div className="mode-btns bp-nav">{NAV.map(([k, l], j) => <button key={k} className={'mode-btn' + (pg === k ? ' active' : '')} onClick={() => setPg(k)}>{j + 1}. {l}</button>)}</div>
                     <div className="bp-kpis">
                         <div><span>Stages</span><b>{D.stages.length}{nDone ? ' (' + nDone + ' done)' : ''}</b></div>
@@ -5784,13 +5841,13 @@ const Proof = (function () {
                         </div>
                         <div className="card bp-card"><div className="card-title">Plans and data</div>
                             <div className="bp-btns">
-                                <button className="btn btn-primary" onClick={() => { if (confirm('Replace stages with the BWMP sequence? Typed drafts in stages are lost.')) up((n) => { n.stages = bpBwmp(); n.run = 0; }); }}>Load BWMP sequence</button>
-                                <button className="btn btn-primary" onClick={() => { if (confirm('Replace stages with Plan 1 (A.PEAK first)?')) up((n) => { n.stages = bpPlan1(); n.run = 0; }); }}>Load Plan 1 (A.PEAK first)</button>
-                                <button className="btn btn-danger" onClick={() => { if (confirm('Reset settings, tanks and stages to the 29-Nov data?')) setD(bpFresh()); }}>Reset to 29-Nov data</button>
+                                <button className="btn btn-primary" onClick={() => { if (confirm('Replace the stages of plan "' + P.name + '" with the BWMP sequence? Typed drafts in its stages are lost.')) up((n) => { n.stages = bpBwmp(); n.run = 0; }); }}>Put BWMP sequence in this plan</button>
+                                <button className="btn btn-primary" onClick={() => { if (confirm('Replace the stages of plan "' + P.name + '" with Plan 1 (A.PEAK first)?')) up((n) => { n.stages = bpPlan1(); n.run = 0; }); }}>Put Plan 1 in this plan</button>
+                                <button className="btn btn-danger" onClick={() => { if (confirm('Reset settings, tanks and ALL plans to the 29-Nov data?')) setD(bpFresh()); }}>Reset to 29-Nov data</button>
                             </div>
                             <div className="bp-btns">
-                                <button className="btn btn-primary" onClick={() => { const t = JSON.stringify(D); setRaw(t); try { navigator.clipboard.writeText(t); flash('Backup copied.'); } catch (e) {} }}>Backup (copy JSON)</button>
-                                <button className="btn btn-primary" onClick={() => { try { const d = JSON.parse(raw); if (!d.tanks || !d.stages) throw 0; setD({ ...bpFresh(), ...d }); flash('Restored.'); } catch (e) { flash('Paste a valid backup in the box first.'); } }}>Restore from box</button>
+                                <button className="btn btn-primary" onClick={() => { const t = JSON.stringify(DD); setRaw(t); try { navigator.clipboard.writeText(t); flash('Backup copied.'); } catch (e) {} }}>Backup (copy JSON)</button>
+                                <button className="btn btn-primary" onClick={() => { try { const d = JSON.parse(raw); if (!d.tanks || !(d.stages || d.plans)) throw 0; setD(bpMigrate(d)); flash('Restored.'); } catch (e) { flash('Paste a valid backup in the box first.'); } }}>Restore from box</button>
                             </div>
                             <textarea className="input-field bp-raw" value={raw} onChange={(e) => setRaw(e.target.value)} placeholder="Backup JSON appears here, or paste one to restore" />
                         </div>
@@ -5910,6 +5967,35 @@ const Proof = (function () {
                                 <button className="btn btn-primary" onClick={exportX}>Export Excel (.xlsx)</button><button className="btn btn-primary" onClick={() => window.print()}>Print</button>
                                 <p className="bp-note">Excel in colour with formulas: Stage Plan (loading computer values, trim, propeller, blind zone and Check against the limits, red when crossed), Before-After (every stage, each tank before in blue, change, after in green), Tanks (initial blue, final green, pump out, take in, new water %), Levels after every stage and Settings. Change a limit or a draft in Excel and the checks update.</p></div>
                         </>); })()}
+
+                    {pg === 'cmp' && (() => { const ST = DD.plans.map((p) => ({ p, st: bpStats(DD, p) })), pick = (f, better) => { const v = ST.map((x) => f(x.st)).filter((x) => x != null); return v.length ? (better === 'min' ? Math.min(...v) : Math.max(...v)) : null; };
+                        const bH = pick((x) => x.h, 'min'), bL = pick((x) => x.light, 'max'), bDF = pick((x) => x.minDF, 'max'), bDA = pick((x) => x.minDA, 'max'), bSF = pick((x) => x.maxSF, 'min'), bBM = pick((x) => x.maxBM, 'min'), bC = pick((x) => (x.ent < x.n ? x.chk : null), 'min');
+                        const best = (v, b) => (v != null && b != null && Math.abs(v - b) < 1e-9 ? ' bp-best' : '');
+                        return (<div className="card bp-card">
+                            <p className="bp-note">Every plan uses the same tanks (initial, final, methods) and settings; only the stages and the loading computer values differ. Green = best of the plans for that column. Type drafts, SF and BM for each plan's stages from the loading computer to compare them. Tap a plan to open it.</p>
+                            <table className="bp-t bp-cmp">
+                                <thead><tr><th>Plan</th><th>Stages</th><th>Out / In m3</th><th>Pump time h</th><th>Lightest point m3 (stage)</th><th>Lowest draft F</th><th>Lowest draft A</th><th>Highest SF %</th><th>Highest BM %</th><th>Largest blind m</th><th>Stages CHECK</th><th>Drafts typed</th><th>Tanks at final</th><th>Done</th></tr></thead>
+                                <tbody>{ST.map(({ p, st }) => (
+                                    <tr key={p.id} className={p.id === DD.cur ? 'cur' : ''} onClick={() => upAll((n) => { n.cur = p.id; })}>
+                                        <td data-l="Plan" className="bp-name">{p.name}{p.id === DD.cur && <span className="bp-pill ok" style={{ marginLeft: 6 }}>open</span>}</td>
+                                        <td data-l="Stages" className="n">{st.n}</td>
+                                        <td data-l="Out / In" className="n">{bpF0(st.out)} / {bpF0(st.inn)}</td>
+                                        <td data-l="Pump h" className={'n' + best(st.h, bH)}>{bpF2(st.h)}</td>
+                                        <td data-l="Lightest" className={'n' + best(st.light, bL)}>{bpF0(st.light)} ({st.lightAt})</td>
+                                        <td data-l="Min draft F" className={'n' + best(st.minDF, bDF) + (st.minDF != null && bpN(DD.set.minDF) != null && st.minDF < bpN(DD.set.minDF) ? ' bp-bad' : '')}>{st.minDF == null ? '-' : bpF2(st.minDF)}</td>
+                                        <td data-l="Min draft A" className={'n' + best(st.minDA, bDA) + (st.minDA != null && bpN(DD.set.minDA) != null && st.minDA < bpN(DD.set.minDA) ? ' bp-bad' : '')}>{st.minDA == null ? '-' : bpF2(st.minDA)}</td>
+                                        <td data-l="Max SF %" className={'n' + best(st.maxSF, bSF) + (st.maxSF != null && st.maxSF >= (bpN(DD.set.maxSF) || 100) ? ' bp-bad' : '')}>{st.maxSF == null ? '-' : st.maxSF}</td>
+                                        <td data-l="Max BM %" className={'n' + best(st.maxBM, bBM) + (st.maxBM != null && st.maxBM >= (bpN(DD.set.maxBM) || 100) ? ' bp-bad' : '')}>{st.maxBM == null ? '-' : st.maxBM}</td>
+                                        <td data-l="Blind m" className="n">{st.blind == null ? '-' : st.blind}</td>
+                                        <td data-l="CHECK" className={'n' + (st.chk ? ' bp-bad' : st.ent < st.n ? ' bp-ok' : '')}>{st.chk}</td>
+                                        <td data-l="Drafts typed" className="n">{st.n - st.ent} / {st.n}</td>
+                                        <td data-l="At final" className={'n ' + (st.atF === DD.tanks.length ? 'bp-ok' : 'bp-bad')}>{st.atF} / {DD.tanks.length}</td>
+                                        <td data-l="Done" className="n">{st.done}</td>
+                                    </tr>))}</tbody>
+                            </table>
+                            <div className="bp-btns"><button className="btn btn-primary" onClick={() => newPlan('copy')}>Copy open plan to a new plan</button><button className="btn btn-primary" onClick={() => newPlan('blank')}>New blank plan</button></div>
+                            <p className="bp-note">Tip: copy a plan, change the order of stages or which tanks go together, run each stage on the loading computer, type the values, then compare. Excel export of any plan also carries this comparison as a sheet.</p>
+                        </div>); })()}
                 </div>
             );
         }
@@ -12433,8 +12519,9 @@ const Proof = (function () {
             );
         }
 
-        const APP_VERSION = '3.11.1';
+        const APP_VERSION = '3.12.0';
         const WHATS_NEW = [
+            ['3.12.0', ['BWE Planner: several stage plans side by side. New plan as a copy, BWMP sequence, Plan 1 or blank; rename, delete, switch; Compare plans page (pump time, lightest point, lowest drafts, highest SF and BM, CHECK stages, tanks at final) with the best in green; Excel carries a Compare plans sheet; backup keeps all plans']],
             ['3.11.1', ['BWE Planner: Backup file and Restore file buttons; Excel export in colour with formulas: Stage Plan with checks, Before-After for every stage, Tanks with initial in blue and final in green, Levels, Settings']],
             ['3.11.0', ['Ship\'s Office: BWE Planner. Ballast exchange stage plan on the BWMP sequence (steps 1 to 10) with the 29-Nov condition and planned final preloaded, up to 6 tanks per stage, run-stage card for the watch, tank levels after every stage, drafts, SF, BM, GM, propeller immersion and bridge visibility checks, Excel export']],
             ['3.10.0', ['Learn: five new topics. GMDSS (sea areas and carriage, frequencies, distress and false alert procedure, MAYDAY, PAN PAN and SECURITE message builder, NAVTEX decoder, SART on radar), ECDIS and ENC (safety contour calculator with depth shading, CATZOC, cell name decoder, display categories, alarms, watch checks), Signals (all code flags, two-letter signals, Morse with sound and lamp, phonetic alphabet), Passage Planning (appraisal to monitoring checklist, parallel indexing on radar) and Radar and ARPA (relative and true vectors, sea and ground stabilisation, X and S band, false echoes, ARPA limits). Every topic has a quiz']],

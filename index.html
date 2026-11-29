@@ -2002,12 +2002,25 @@
         .bp-bb { min-height: 36px; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer; }
         .bp-bb b { color: var(--accent); margin-right: 3px; } .bp-bb:hover { border-color: var(--accent); }
         .bp-bb.pri { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } .bp-bb.pri b { color: var(--on-accent); }
-        @media print { .bp-nav, .bp-bar, .bp-tools, .bp-ib, .bp .btn { display: none !important; } .bp-st { break-inside: avoid; } }
+        .bp-plans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; padding: 8px 10px; border-radius: 10px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border)); }
+        .bp-pl-l { font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+        .bp-pl-s { flex: 1 1 240px; min-width: 0; min-height: 36px; padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 14px; }
+        .bp-pl-new { min-height: 36px; padding: 6px 10px; border-radius: 9px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); font-weight: 700; font-size: 13px; }
+        .bp-cmp td { cursor: pointer; } .bp-cmp tr.cur td { background: var(--accent-soft); } .bp-cmp td.bp-best { background: var(--ok-soft); color: var(--ok); font-weight: 800; }
+        .bp-cmp td.bp-name { white-space: normal; } .bp-cmp th { font-size: 9.5px; } .bp-cmp th:first-child { width: 17%; }
+        @media (max-width: 760px) {
+            .bp-cmp thead { display: none; } .bp-cmp, .bp-cmp tbody { display: block; }
+            .bp-cmp tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 6px; padding: 8px 4px; border-bottom: 1px solid var(--border); }
+            .bp-cmp td { border: none; padding: 0; text-align: left !important; }
+            .bp-cmp td::before { content: attr(data-l); display: block; font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+            .bp-cmp td.bp-name { grid-column: 1 / -1; font-size: 14px; } .bp-cmp td.bp-name::before { display: none; }
+        }
+        @media print { .bp-nav, .bp-plans, .bp-bar, .bp-tools, .bp-ib, .bp .btn { display: none !important; } .bp-st { break-inside: avoid; } }
 </style>
 </head>
 <body>
     <div id="root"></div>
-    <script src="app.js?v=3.11.1" defer></script>
+    <script src="app.js?v=3.12.0" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(e){console.log("SW failed",e)})})}</script>
 </body>
 </html>
