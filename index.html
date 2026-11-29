@@ -1591,6 +1591,13 @@
         @media (max-width: 640px) { .ce-hz-box { height: 58vh; } .ce-hz-hud.tl { font-size: 11px; } }
 
         /* Bridge diagrams and learning tools */
+        .tm-subbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 2px; padding: 14px 0 0; }
+        .tm-subt { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 999px; border: 1px solid var(--sep-strong); background: var(--surface); color: var(--text); font: 600 13.5px var(--font); cursor: pointer; }
+        .tm-subt .tm-tile { width: 24px; height: 24px; border-radius: 7px; }
+        .tm-subt:hover { border-color: var(--tc); }
+        .tm-subt.on { background: var(--tc); border-color: var(--tc); color: #fff; }
+        .tm-subt.on .tm-tile { background: rgba(255,255,255,.22); }
+        @media (max-width: 640px) { .tm-subbar { padding: 10px 0 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .tm-subt { flex: none; font-size: 13px; } }
         .tm-sec { flex: none; align-self: center; font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 2px 0 10px; margin-left: 4px; border-left: 1px solid var(--sep-strong); line-height: 1.1; }
         .tm-sec:first-child { border-left: 0; margin-left: 0; padding-left: 4px; }
         .gcm-svg { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--sep); }
@@ -1862,7 +1869,7 @@
 </head>
 <body>
     <div id="root"></div>
-    <script src="app.js?v=3.9.0" defer></script>
+    <script src="app.js?v=3.9.1" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(e){console.log("SW failed",e)})})}</script>
 </body>
 </html>

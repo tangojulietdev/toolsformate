@@ -1592,6 +1592,13 @@
         @media (max-width: 640px) { .ce-hz-box { height: 58vh; } .ce-hz-hud.tl { font-size: 11px; } }
 
         /* Bridge diagrams and learning tools */
+        .tm-subbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 2px; padding: 14px 0 0; }
+        .tm-subt { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 999px; border: 1px solid var(--sep-strong); background: var(--surface); color: var(--text); font: 600 13.5px var(--font); cursor: pointer; }
+        .tm-subt .tm-tile { width: 24px; height: 24px; border-radius: 7px; }
+        .tm-subt:hover { border-color: var(--tc); }
+        .tm-subt.on { background: var(--tc); border-color: var(--tc); color: #fff; }
+        .tm-subt.on .tm-tile { background: rgba(255,255,255,.22); }
+        @media (max-width: 640px) { .tm-subbar { padding: 10px 0 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .tm-subt { flex: none; font-size: 13px; } }
         .tm-sec { flex: none; align-self: center; font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 2px 0 10px; margin-left: 4px; border-left: 1px solid var(--sep-strong); line-height: 1.1; }
         .tm-sec:first-child { border-left: 0; margin-left: 0; padding-left: 4px; }
         .gcm-svg { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--sep); }
@@ -11202,8 +11209,9 @@ const Proof = (function () {
             );
         }
 
-        const APP_VERSION = '3.9.0';
+        const APP_VERSION = '3.9.1';
         const WHATS_NEW = [
+            ['3.9.1', ['Bridge simplified to five groups: Passage, Position, Watch, Weather and Learn, with the tools of each group as tabs at the top of the page']],
             ['3.9.0', ['Bridge tools sorted into Passage, Position, Watch, Weather and Learn', 'New diagrams: great circle and rhumb line on a world map, UKC and squat profile, wheel over turn plan, geographical range of a light', 'New COLREGs: lights and day shapes for 13 vessel types from every aspect, sound signals you can play with light signals, collision situations by Rules 13 to 17, and a quiz', 'New IALA Buoyage: Region A and B lateral marks in a channel, cardinal marks around a danger, other marks with flashing light characteristics, and a quiz', 'New SAR and MOB: animated Williamson, Anderson and Scharnow turns, expanding square, sector, parallel track and creeping line search patterns with legs and positions, and immediate actions']],
             ['3.8.0', ['Compass Error, Sky: new Horizon view like a night sky app. Look around by dragging, zoom with scroll or pinch, tap any star, planet, Sun or Moon to see its name, constellation, azimuth and altitude. Constellation patterns and names, alt/az grid, celestial equator and ecliptic, Moon phase, ground on or see-through, full screen, find object, and play time forward. The old dome chart is still there']],
             ['3.7.1', ['Fixed: Meteorology, Humidity, fog, icing no longer crashes when the boxes are empty']],
@@ -11265,7 +11273,12 @@ const Proof = (function () {
         ];
         const TAB_GROUPS = [
             { name: 'Voyage', icon: 'g0', keys: ['rob', 'eta', 'speed', 'time', 'load'] },
-            { name: 'Bridge', icon: 'gB', keys: ['gcs', 'tide', 'ukc', 'wop', 'cfix', 'cerr', 'lights', 'rplot', 'anch', 'met', 'storm', 'colreg', 'buoy', 'sar'], secs: { gcs: 'Passage', cfix: 'Position', rplot: 'Watch', met: 'Weather', colreg: 'Learn' } },
+            { name: 'Bridge', icon: 'gB', keys: ['gcs', 'tide', 'ukc', 'wop', 'cfix', 'cerr', 'lights', 'rplot', 'anch', 'met', 'storm', 'colreg', 'buoy', 'sar'], clusters: [
+                { id: 'pass', name: 'Passage', icon: 'gcs', c: '#0369a1', keys: ['gcs', 'tide', 'ukc', 'wop'] },
+                { id: 'pos', name: 'Position', icon: 'cfix', c: '#6d28d9', keys: ['cfix', 'cerr', 'lights'] },
+                { id: 'watch', name: 'Watch', icon: 'rplot', c: '#15803d', keys: ['rplot', 'anch'] },
+                { id: 'wx', name: 'Weather', icon: 'met', c: '#65a30d', keys: ['met', 'storm'] },
+                { id: 'learn', name: 'Learn', icon: 'colreg', c: '#b91c1c', keys: ['colreg', 'buoy', 'sar'] }] },
             { name: 'Cargo & Stability', short: 'Cargo', icon: 'g1', keys: ['vent', 'dwt', 'hydro', 'bwe', 'calc'] },
             { name: 'Engine Room', short: 'Engine', icon: 'gE', keys: ['orb', 'fco', 'bunk', 'perf', 'ecalc'] },
             { name: "Ship's Office", short: 'Office', icon: 'g2', keys: ['ot', 'garbage', 'conv'] },
@@ -11441,6 +11454,8 @@ const Proof = (function () {
             const keyIdx = (k) => TABS.findIndex((t) => t.key === k);
             const hashKey = () => (location.hash || '').replace('#', '');
             const groupOf = (k) => Math.max(0, TAB_GROUPS.findIndex((g) => g.keys.includes(k)));
+            const clusterOf = (k) => { const g = TAB_GROUPS[groupOf(k)]; return g && g.clusters ? g.clusters.find((c) => c.keys.includes(k)) : null; };
+            const lastInCluster = (c) => { try { const k = localStorage.getItem('tfm_c_' + c.id); if (c.keys.includes(k)) return k; } catch (e) {} return c.keys[0]; };
             const [activeTab, setActiveTab] = useState(() => {
                 const h = keyIdx(hashKey()); if (h >= 0) return h;
                 try { const s = keyIdx(localStorage.getItem('tfm_tab') || ''); if (s >= 0) return s; } catch (e) {}
@@ -11462,6 +11477,11 @@ const Proof = (function () {
             const ribbonRef = useRef(null);
             const cur = TABS[activeTab] || TABS[0];
             const curGroup = groupOf(cur.key);
+            const curCluster = clusterOf(cur.key);
+            useEffect(() => { if (curCluster) { try { localStorage.setItem('tfm_c_' + curCluster.id, cur.key); } catch (e) {} } }, [activeTab]);
+            // ribbon items: tools, or clusters of tools for groups that have them
+            const ribbonItems = TAB_GROUPS[curGroup].clusters ? TAB_GROUPS[curGroup].clusters.map((c) => ({ key: 'c-' + c.id, label: c.name, icon: c.icon, c: c.c, on: curCluster && curCluster.id === c.id, idx: TABS.findIndex((t) => t.key === lastInCluster(c)), desc: c.keys.map((k) => (TABS.find((t) => t.key === k) || {}).label).join(', ') }))
+                : TAB_GROUPS[curGroup].keys.map((k) => TABS.findIndex((t) => t.key === k)).filter((i) => i >= 0).map((idx) => ({ key: TABS[idx].key, label: TABS[idx].label, icon: TABS[idx].key, c: TABS[idx].c, on: activeTab === idx, idx, desc: TAB_DESC[TABS[idx].key] }));
             const ql = q.trim().toLowerCase();
             const visibleIdx = TABS.map((t, i) => i).filter((i) => !ql || (TABS[i].label + ' ' + TAB_DESC[TABS[i].key] + ' ' + (TAB_TAGS[TABS[i].key] || '')).toLowerCase().includes(ql));
             const toTop = () => { if (mainRef.current) mainRef.current.scrollTop = 0; setScrolled(false); };
@@ -11469,7 +11489,7 @@ const Proof = (function () {
             const openTab = (idx) => {
                 const k = TABS[idx].key;
                 setActiveTab(idx);
-                try { localStorage.setItem('tfm_tab', k); localStorage.setItem('tfm_g' + groupOf(k), k); } catch (e) {}
+                try { localStorage.setItem('tfm_tab', k); localStorage.setItem('tfm_g' + groupOf(k), k); const cl = clusterOf(k); if (cl) localStorage.setItem('tfm_c_' + cl.id, k); } catch (e) {}
                 try { history.replaceState(null, '', '#' + k); } catch (e) {}
                 setMenu(null);
                 toTop();
@@ -11521,10 +11541,9 @@ const Proof = (function () {
             }, [menu]);
             const ribbonKey = (e) => {
                 if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-                const order = TAB_GROUPS[curGroup].keys.map(keyIdx).filter((i) => i >= 0);
-                const p = order.indexOf(activeTab);
-                const n = order[Math.min(order.length - 1, Math.max(0, p + (e.key === 'ArrowRight' ? 1 : -1)))];
-                if (n !== undefined && n !== activeTab) { e.preventDefault(); openTab(n); setTimeout(() => { const el = document.getElementById('tab-' + TABS[n].key); if (el) el.focus(); }, 0); }
+                const p = ribbonItems.findIndex((it) => it.on);
+                const it = ribbonItems[Math.min(ribbonItems.length - 1, Math.max(0, p + (e.key === 'ArrowRight' ? 1 : -1)))];
+                if (it && !it.on) { e.preventDefault(); openTab(it.idx); setTimeout(() => { const el = document.getElementById('tab-' + it.key); if (el) el.focus(); }, 0); }
             };
             const openInfo = (e) => {
                 if (menu && menu.kind === 'info') { setMenu(null); return; }
@@ -11841,12 +11860,11 @@ const Proof = (function () {
                         </header>
                         <div className="ribbon">
                             <div className="tools" ref={ribbonRef} role="tablist" aria-label={TAB_GROUPS[curGroup].name + ' tools'} onKeyDown={ribbonKey} key={curGroup}>
-                                {TAB_GROUPS[curGroup].keys.map(keyIdx).filter((i) => i >= 0).map((idx) => { const t = TABS[idx]; const sec = TAB_GROUPS[curGroup].secs && TAB_GROUPS[curGroup].secs[t.key]; return (
-                                    <React.Fragment key={t.key}>{sec && <span className="tm-sec" aria-hidden="true">{sec}</span>}
-                                    <button key={t.key} id={'tab-' + t.key} type="button" role="tab" aria-selected={activeTab === idx} aria-pressed={activeTab === idx} tabIndex={activeTab === idx ? 0 : -1} className="tool" style={{ '--tc': t.c }} onClick={() => openTab(idx)} title={TAB_DESC[t.key]}>
-                                        <span className="tm-tile"><Icon name={t.key} /></span><span className="tl">{t.label}</span>
-                                    </button></React.Fragment>
-                                ); })}
+                                {ribbonItems.map((t) => (
+                                    <button key={t.key} id={'tab-' + t.key} type="button" role="tab" aria-selected={t.on} aria-pressed={t.on} tabIndex={t.on ? 0 : -1} className="tool" style={{ '--tc': t.c }} onClick={() => openTab(t.idx)} title={t.desc}>
+                                        <span className="tm-tile"><Icon name={t.icon} /></span><span className="tl">{t.label}</span>
+                                    </button>
+                                ))}
                             </div>
                         </div>
                     </div>
@@ -11856,11 +11874,11 @@ const Proof = (function () {
                         </button>
                         <span className="catsep" aria-hidden="true" />
                         <div className="dk-tools" key={curGroup}>
-                            {TAB_GROUPS[curGroup].keys.map(keyIdx).filter((i) => i >= 0).map((idx) => { const t = TABS[idx]; return (
-                                <button key={t.key} id={'dk-' + t.key} type="button" className="dk-tool" aria-pressed={activeTab === idx} style={{ '--tc': t.c }} onClick={() => openTab(idx)} aria-label={t.label}>
-                                    <span className="tm-tile"><Icon name={t.key} /></span><span className="dl">{t.label}</span>
+                            {ribbonItems.map((t) => (
+                                <button key={t.key} id={'dk-' + t.key} type="button" className="dk-tool" aria-pressed={t.on} style={{ '--tc': t.c }} onClick={() => openTab(t.idx)} aria-label={t.label}>
+                                    <span className="tm-tile"><Icon name={t.icon} /></span><span className="dl">{t.label}</span>
                                 </button>
-                            ); })}
+                            ))}
                         </div>
                     </nav>
                     {menu && <div className={'tm-menu tm-pop' + (menu.up ? ' up' : '') + (menu.kind === 'info' ? ' infopop' : '')} role="menu" style={menu.up ? { left: Math.max(8, menu.x), bottom: window.innerHeight - menu.y } : { left: Math.max(8, menu.x), top: menu.y }}>
@@ -11962,7 +11980,8 @@ const Proof = (function () {
                     {toast && <div className="tm-toast no-print" role="status">{toast}</div>}
                     <main className="content" ref={mainRef} onScroll={(e) => { const s = e.currentTarget.scrollTop > 4; if (s !== scrolled) setScrolled(s); }}>
                     <div className="container">
-                        <div className="tab-content" role="tabpanel" aria-labelledby={'tab-' + cur.key} key={cur.key}>
+                        <div className="tab-content" role="tabpanel" aria-labelledby={'tab-' + (curCluster ? 'c-' + curCluster.id : cur.key)} key={cur.key}>
+                            {curCluster && <div className="tm-subbar no-print" role="tablist" aria-label={curCluster.name + ' tools'}>{curCluster.keys.map((k) => { const ix = keyIdx(k); const t = TABS[ix]; return <button key={k} type="button" role="tab" aria-selected={ix === activeTab} className={'tm-subt' + (ix === activeTab ? ' on' : '')} style={{ '--tc': t.c }} onClick={() => openTab(ix)}><span className="tm-tile"><Icon name={k} /></span>{t.label}</button>; })}</div>}
                             {activeTab === 0 && (
                                 <div>
                                     <h2 className="section-title no-print">Speed Profiles</h2>
