@@ -1748,6 +1748,95 @@
         .pp-hl { stroke: #e5e7eb; stroke-width: 1.2; } .pp-pi { stroke: #38bdf8; stroke-width: 2; stroke-dasharray: 8 5; } .pp-echo { fill: #fbbf24; }
         .ra-vec { stroke: #7dd3fc; stroke-width: 2.5; } .ra-vec.own { stroke: #fde047; } .ra-ext { stroke: #7dd3fc; stroke-dasharray: 4 4; opacity: .7; } .ra-cpa { fill: none; stroke: #f87171; stroke-width: 2; }
         .ra-trail { fill: #86efac; opacity: .8; } .ra-tgt { fill: #fbbf24; } .ra-ownsh { fill: #fde047; }
+        /* ===== Engine Learn ===== */
+        .el-grid { display: grid; grid-template-columns: minmax(260px, 360px) minmax(0, 1fr); gap: 14px; align-items: start; }
+        .el-grid.wide { grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr); }
+        @media (max-width: 900px) { .el-grid, .el-grid.wide { grid-template-columns: minmax(0, 1fr); } }
+        .el-main-c { text-align: center; }
+        .el-cyl { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; }
+        .el-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 6px; }
+        .el-phase { border-left: 4px solid; padding: 8px 12px; background: var(--surface-2); border-radius: var(--r-sm); display: flex; flex-direction: column; gap: 4px; }
+        .el-phase b { font-size: 16px; } .el-phase span { font-size: 13.5px; line-height: 1.45; color: var(--text-2); } .el-phase small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+        .el-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin-top: 8px; }
+        .el-bar .btn-ghost { min-height: 34px; padding: 4px 10px; font-size: 13px; margin: 0; }
+        .el-pp.on { background: var(--accent-soft); }
+        .el-spd { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); } .el-spd input { width: 80px; }
+        .el-scrub { width: 100%; }
+        .el-t { fill: var(--text-2); font-size: 11px; font-family: var(--font); } .el-t.sm { font-size: 10.5px; } .el-t.xs { font-size: 10px; fill: var(--muted); } .el-t.b { font-size: 14px; font-weight: 700; fill: var(--text); }
+        .el-gas { transition: fill .3s; }
+        .el-spray { stroke: #f97316; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-dasharray: 3 3; animation: elDash .4s linear infinite; }
+        .el-port { fill: #475569; } .el-port.on { fill: #38bdf8; }
+        .el-scav { fill: rgba(56, 189, 248, .18); stroke: #38bdf8; }
+        .el-airflow { stroke: #38bdf8; stroke-width: 3; fill: none; stroke-dasharray: 6 5; animation: elDash .5s linear infinite; color: #38bdf8; }
+        .el-exflow { stroke: #94a3b8; stroke-width: 3; fill: none; stroke-dasharray: 6 5; animation: elDash .5s linear infinite; color: #94a3b8; }
+        .el-cover { fill: #64748b; } .el-exh { fill: #475569; }
+        .el-valve { stroke: #94a3b8; stroke-width: 6; stroke-linecap: round; } .el-valve.on { stroke: #f59e0b; } .el-valve.in.on { stroke: #38bdf8; }
+        .el-stem { stroke: #94a3b8; stroke-width: 3; }
+        .el-inj { fill: #f97316; }
+        .el-ring { stroke: #6b7280; stroke-width: 1; }
+        .el-rod { fill: #9ca3af; } .el-xh { fill: #6b7280; } .el-guide { stroke: var(--border); stroke-width: 4; }
+        .el-conrod { stroke: #9ca3af; stroke-width: 10; stroke-linecap: round; }
+        .el-web { fill: var(--surface-2); stroke: var(--border); } .el-throw { stroke: #6b7280; stroke-width: 12; stroke-linecap: round; }
+        .el-pin { fill: #e5e7eb; stroke: #6b7280; } .el-main { fill: #6b7280; } .el-sump { fill: rgba(217, 119, 6, .35); }
+        .el-tim, .el-pv { width: 100%; height: auto; display: block; }
+        .el-tim { max-width: 240px; margin: 0 auto; cursor: crosshair; }
+        .el-tim-r { fill: none; stroke: var(--border); stroke-width: 1.5; } .el-tim-m { stroke: var(--muted); stroke-width: 1; }
+        .el-tim-h { stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; } .el-tim-c { fill: var(--text); }
+        .el-arc { fill: none; stroke-width: 10; stroke-linecap: butt; opacity: .85; }
+        .el-arc.inj { stroke: #f97316; } .el-arc.ex { stroke: #94a3b8; } .el-arc.sc { stroke: #38bdf8; }
+        .el-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--text-2); margin-top: 6px; }
+        .el-key span { display: inline-flex; align-items: center; gap: 6px; }
+        .el-key i { width: 18px; height: 5px; border-radius: 3px; display: inline-block; }
+        .el-key i.dash { background: repeating-linear-gradient(90deg, var(--muted) 0 5px, transparent 5px 9px); }
+        .el-k.inj { background: #f97316; } .el-k.ex { background: #94a3b8; } .el-k.sc { background: #38bdf8; }
+        .el-gl { stroke: var(--border); stroke-width: 1; }
+        .el-pv-l { fill: rgba(249, 115, 22, .12); stroke: #f97316; stroke-width: 2; }
+        .el-pv-d { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+        .el-sch { width: 100%; height: auto; display: block; }
+        .el-pipe { fill: none; stroke-width: 5; opacity: .28; stroke-linejoin: round; }
+        .el-flow { fill: none; stroke-width: 2.5; stroke-dasharray: 7 8; stroke-linejoin: round; animation: elDash .9s linear infinite; }
+        .el-flow.stop { animation: none; }
+        @keyframes elDash { to { stroke-dashoffset: -15; } }
+        .el-sh { fill: var(--surface-2); stroke: var(--border); stroke-width: 1.5; transition: stroke .2s, fill .2s; }
+        .el-sh.pump { fill: var(--surface); stroke: var(--text-2); } .el-sh-in { fill: var(--text-2); }
+        .el-sh.hx { fill: rgba(239, 68, 68, .08); } .el-sh.sep { fill: rgba(167, 139, 250, .14); } .el-sh.filt { fill: rgba(148, 163, 184, .16); }
+        .el-sh.eng { fill: rgba(3, 105, 161, .12); } .el-sh.sea { fill: rgba(14, 165, 233, .16); } .el-sh.valve { fill: var(--surface); stroke: var(--text-2); }
+        .el-sh-zz { fill: none; stroke: var(--muted); stroke-width: 1.5; opacity: .35; }
+        .el-st { fill: var(--text); font-size: 11px; font-weight: 600; font-family: var(--font); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+        .el-node:hover .el-sh, .el-node:focus-visible .el-sh { stroke: var(--accent); }
+        .el-node.on .el-sh { stroke: var(--accent); stroke-width: 3; fill: var(--accent-soft); }
+        g[role="button"]:focus { outline: none; }
+        .el-parts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .el-chip { border: 1px solid var(--border); background: var(--surface); color: var(--text-2); border-radius: 999px; padding: 4px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: var(--font); }
+        .el-chip.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+        .el-discs { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 4px; }
+        .el-disc { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 48px; padding: 6px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface); color: var(--text-2); font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--font); }
+        .el-disc span { border: 3px solid var(--muted); border-radius: 50%; display: block; }
+        .el-disc.best { border-color: var(--ok); } .el-disc.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+        .pu-svg, .rf-svg, .st-svg { width: 100%; height: auto; display: block; max-width: 520px; margin: 0 auto; color: var(--text-2); }
+        .pu-bowl { fill: var(--surface-2); stroke: var(--text-2); stroke-width: 2; }
+        .pu-sludge { fill: #57534e; } .pu-water { fill: rgba(56, 189, 248, .5); } .pu-oil { fill: rgba(161, 98, 7, .5); }
+        .pu-disc { fill: none; stroke: var(--text-2); stroke-width: 1.5; }
+        .pu-discs.spin { animation: puShim 1.2s ease-in-out infinite; } @keyframes puShim { 50% { opacity: .55; } }
+        .pu-axis { stroke: var(--muted); stroke-dasharray: 4 4; }
+        .pu-if { stroke: var(--ok); stroke-width: 2; stroke-dasharray: 5 3; } .pu-if.bad { stroke: var(--bad); }
+        .pu-in, .pu-oilout, .pu-wout { fill: none; stroke-width: 3; stroke-dasharray: 6 5; animation: elDash .7s linear infinite; }
+        .pu-in { stroke: #a16207; } .pu-oilout { stroke: #ca8a04; } .pu-wout { stroke: #38bdf8; }
+        .rf-loop { fill: none; stroke: var(--border); stroke-width: 9; stroke-linejoin: round; }
+        .rf-ph { width: 100%; max-width: 320px; height: auto; display: block; margin: 10px auto 0; }
+        .rf-dome { fill: rgba(56, 189, 248, .1); stroke: var(--muted); stroke-width: 1.5; }
+        .rf-cyc { fill: rgba(249, 115, 22, .12); stroke: #f97316; stroke-width: 2.2; } .rf-pt { fill: #f97316; }
+        .st-cyl { fill: var(--surface-2); stroke: var(--text-2); stroke-width: 1.5; transition: fill .2s; } .st-cyl.press { fill: rgba(249, 115, 22, .3); }
+        .st-ram { fill: #9ca3af; } .st-tiller { stroke: #64748b; stroke-width: 12; stroke-linecap: round; }
+        .st-stock { fill: #475569; } .st-slide { fill: #f59e0b; } .st-rud { fill: #0369a1; }
+        .pr-svg { width: 200px; height: 200px; display: block; margin: 0 auto; }
+        .pr-disc { fill: rgba(14, 165, 233, .1); stroke: var(--border); } .pr-blade { fill: #b45309; stroke: #78350f; } .pr-hub { fill: #78350f; }
+        .pr-swing { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
+        .pr-sea { fill: rgba(14, 165, 233, .1); } .pr-ship { transition: transform .8s ease; } .pr-hull { fill: var(--surface); stroke: var(--text-2); stroke-width: 2; }
+        .pr-arrow { fill: none; stroke: #f97316; stroke-width: 3; } .pr-arrow.b { stroke: #38bdf8; } .pr-mv { stroke: #94a3b8; stroke-width: 3; }
+        .pr-pitch { width: 100%; max-width: 320px; display: block; margin: 8px auto 0; color: var(--text-2); }
+        .pr-helix { fill: none; stroke: #b45309; stroke-width: 2.5; } .pr-dim { stroke: var(--text-2); stroke-width: 1.5; }
+        @media (prefers-reduced-motion: reduce) { .el-flow, .el-spray, .el-airflow, .el-exflow, .pu-in, .pu-oilout, .pu-wout, .pu-discs.spin { animation: none; } }
         .ce-sky { width: 100%; max-width: 460px; display: block; margin: 0 auto 8px; }
         .ce-sky .ce-card { fill: rgba(255,255,255,.75); font: 700 12px var(--font); }
         .ce-sky .ce-lbl { fill: rgba(255,255,255,.85); font: 500 9.5px var(--font); pointer-events: none; }
@@ -10857,6 +10946,769 @@ const Proof = (function () {
             );
         }
 
+        // ===== Engine Learn: shared animation clock =====
+        function useCrank(period, initial = 0) {
+            // period: degrees of crank per full cycle (360 or 720); returns [angle, playing, setPlaying, setAngle, speed, setSpeed]
+            const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const [ang, setAng] = useState(initial);
+            const [play, setPlay] = useState(!reduce);
+            const [spd, setSpd] = useState(1);
+            const aRef = useRef(initial); aRef.current = ang;
+            useEffect(() => {
+                if (!play) return; let raf = 0, last = performance.now();
+                const tick = (now) => { const dt = Math.min(60, now - last) / 1000; last = now; setAng((a) => (a + dt * 60 * spd) % period); raf = requestAnimationFrame(tick); };
+                raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
+            }, [play, spd, period]);
+            return [ang, play, setPlay, setAng, spd, setSpd];
+        }
+        function ElPlayBar({ play, setPlay, spd, setSpd, ang, setAng, period, step = 5 }) {
+            return (
+                <div className="el-bar">
+                    <button type="button" className={'btn-ghost el-pp' + (play ? ' on' : '')} onClick={() => setPlay(!play)} aria-label={play ? 'Pause' : 'Play'}>{play ? '❚❚ Pause' : '▶ Play'}</button>
+                    <button type="button" className="btn-ghost" onClick={() => { setPlay(false); setAng((ang - step + period) % period); }} aria-label="Step back">‹ {step}°</button>
+                    <button type="button" className="btn-ghost" onClick={() => { setPlay(false); setAng((ang + step) % period); }} aria-label="Step forward">{step}° ›</button>
+                    <label className="el-spd">Speed<input type="range" min="0.2" max="3" step="0.1" value={spd} onChange={(e) => setSpd(+e.target.value)} aria-label="Animation speed" /></label>
+                    <input type="range" className="el-scrub" min="0" max={period - 1} step="1" value={Math.round(ang)} onChange={(e) => { setPlay(false); setAng(+e.target.value); }} aria-label="Crank angle" />
+                </div>
+            );
+        }
+        // slider-crank piston travel from TDC (0..2r)
+        const elX = (th, r = 1, l = 3.6) => r * (1 - Math.cos(th * AD)) + l - Math.sqrt(l * l - (r * Math.sin(th * AD)) ** 2);
+        const inArc = (a, s, e) => { a = ((a % 360) + 360) % 360; s = ((s % 360) + 360) % 360; e = ((e % 360) + 360) % 360; return s <= e ? a >= s && a <= e : a >= s || a <= e; };
+
+        // ===== Diesel engines: 2-stroke and 4-stroke =====
+        const DS_KEY = 'tfm_el_diesel_v1';
+        const DS_DEF = () => ({ view: '2s' });
+        // 2-stroke crosshead, uniflow scavenged (typical timing, varies by engine)
+        const T2 = { inj: [355, 15], evo: 115, spo: 140, spc: 220, evc: 255 };
+        function ds2Phase(a) {
+            if (inArc(a, T2.inj[0], T2.inj[1])) return ['Fuel injection and combustion', 'Fuel is injected just before TDC and burns as the piston passes over the top. Peak pressure about 150 to 190 bar.', '#f97316'];
+            if (a > T2.inj[1] && a < T2.evo) return ['Expansion (power stroke)', 'Hot gas pushes the piston down and turns the crankshaft through the crosshead and connecting rod.', '#fb923c'];
+            if (a >= T2.evo && a < T2.spo) return ['Exhaust blowdown', 'The exhaust valve opens before the ports: pressure drops quickly into the exhaust receiver and on to the turbocharger.', '#94a3b8'];
+            if (a >= T2.spo && a <= T2.spc) return ['Scavenging', 'The piston uncovers the scavenge ports. Pressurised air from the turbocharger swirls up the liner and pushes the exhaust out through the valve (uniflow).', '#7dd3fc'];
+            if (a > T2.spc && a < T2.evc) return ['Exhaust valve still open', 'Ports are covered; the exhaust valve closes a little later, setting the start of compression.', '#a5b4fc'];
+            return ['Compression', 'Both closed: the air is compressed to about 100 to 150 bar and over 500°C, hot enough to ignite the fuel.', '#60a5fa'];
+        }
+        const T4 = { ivo: 340, ivc: 575, evo: 140, evc: 375, inj: [710, 725] };
+        function ds4Phase(a) {
+            const m = ((a % 720) + 720) % 720;
+            if (m >= T4.inj[0] || m < T4.inj[1] - 720) return ['Injection and combustion', 'Fuel injected near the end of compression burns as the piston passes TDC.', '#f97316'];
+            if (m < T4.evo) return ['Power stroke', 'Gas pressure drives the piston down.', '#fb923c'];
+            if (m < T4.ivo) return ['Exhaust stroke', 'Exhaust valves open before BDC; the piston rises and pushes the gas out.', '#94a3b8'];
+            if (m < T4.evc) return ['Valve overlap', 'Both valves open around TDC: charge air sweeps through and cools the combustion space.', '#c4b5fd'];
+            if (m < 540) return ['Intake (suction) stroke', 'Inlet valves open, the piston goes down and charge air fills the cylinder.', '#7dd3fc'];
+            if (m < T4.ivc) return ['Intake valves closing', 'Inlet valves close after BDC to use the inertia of the air.', '#a5b4fc'];
+            return ['Compression stroke', 'Valves closed; air is compressed and heated for ignition.', '#60a5fa'];
+        }
+        // pressure model (bar abs) for the indicator diagram
+        function ds2P(a, x) {
+            const CR = 18, Vs = 2, Vc = Vs / (CR - 1), V = Vc + x, ps = 3.4;
+            const Vevc = Vc + elX(T2.evc), pc = ps * Math.pow(Vevc / Vc, 1.36), pmax = pc * 1.25;
+            const Vevo = Vc + elX(T2.evo), Vend = Vc + elX(T2.inj[1]);
+            if (inArc(a, T2.evc, 355)) return ps * Math.pow(Vevc / V, 1.36);
+            if (inArc(a, 355, 15)) { const f = (((a - 355) + 360) % 360) / 20; return pc + (pmax - pc) * Math.sin(Math.min(1, f) * Math.PI / 2); }
+            if (a > 15 && a < T2.evo) return pmax * Math.pow(Vend / V, 1.3);
+            const pe = pmax * Math.pow(Vend / Vevo, 1.3);
+            if (a >= T2.evo && a < T2.spo) { const f = (a - T2.evo) / (T2.spo - T2.evo); return pe - (pe - ps) * Math.sqrt(f); }
+            return ps;
+        }
+        function ds4P(a, x) {
+            const m = ((a % 720) + 720) % 720, CR = 15, Vs = 2, Vc = Vs / (CR - 1), V = Vc + x, pb = 3.0;
+            const Vivc = Vc + elX(T4.ivc - 360), pc = pb * Math.pow(Vivc / Vc, 1.36), pmax = pc * 1.35;
+            const Vend = Vc + elX(10), Vevo = Vc + elX(T4.evo), pe = pmax * Math.pow(Vend / Vevo, 1.3);
+            if (m >= T4.ivc && m < 710) return pb * Math.pow(Vivc / V, 1.36);
+            if (m >= 710 || m < 10) { const f = ((m - 710 + 720) % 720) / 20; return pc + (pmax - pc) * Math.sin(Math.min(1, f) * Math.PI / 2); }
+            if (m < T4.evo) return pmax * Math.pow(Vend / V, 1.3);
+            if (m < 200) { const f = (m - T4.evo) / 60; return pe - (pe - pb * 1.05) * Math.sqrt(f); }
+            if (m < 360) return pb * 1.05;
+            return pb;
+        }
+        function DsCylinder({ type, a }) {
+            const two = type === '2s';
+            const th = two ? a : a % 360; // crank angle for geometry
+            const x = elX(th) / 2; // 0..1 stroke fraction
+            const W = 260, H = 462, cx = 130, linerTop = 70, stroke = 150, pistonTopTDC = 92, pistonH = 34;
+            const py = pistonTopTDC + x * stroke;
+            const crankY = two ? 395 : 360, r = 38;
+            const pinX = cx + r * Math.sin(th * AD), pinY = crankY - r * Math.cos(th * AD);
+            const xhY = py + pistonH + (two ? 70 : 0); // crosshead (2-stroke) or gudgeon pin (4-stroke)
+            const ph = two ? ds2Phase(a) : ds4Phase(a);
+            const m = ((a % 720) + 720) % 720;
+            const exOpen = two ? inArc(a, T2.evo, T2.evc) : (m >= T4.evo && m < T4.evc);
+            const inOpen = !two && (m >= T4.ivo && m < T4.ivc);
+            const portsOpen = two && inArc(a, T2.spo, T2.spc);
+            const injOn = two ? inArc(a, T2.inj[0], T2.inj[1]) : (m >= T4.inj[0] || m < T4.inj[1] - 720);
+            const lift = (open) => (open ? 10 : 0);
+            const gas = ph[2];
+            return (
+                <svg className="el-cyl" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={(two ? 'Two-stroke' : 'Four-stroke') + ' engine cylinder, ' + ph[0]}>
+                    <defs><linearGradient id={'elLiner' + type} x1="0" x2="1"><stop offset="0" stopColor="#64748b" /><stop offset=".5" stopColor="#94a3b8" /><stop offset="1" stopColor="#64748b" /></linearGradient>
+                        <linearGradient id={'elPist' + type} x1="0" x2="1"><stop offset="0" stopColor="#9ca3af" /><stop offset=".5" stopColor="#e5e7eb" /><stop offset="1" stopColor="#9ca3af" /></linearGradient></defs>
+                    {/* gas in the cylinder */}
+                    <rect x={cx - 52} y={linerTop + 4} width="104" height={py - linerTop - 4} fill={gas} opacity=".55" className="el-gas" />
+                    {injOn && <path d={`M${cx} ${linerTop + 8} l-16 ${18 + (py - linerTop) * 0.2} M${cx} ${linerTop + 8} l0 ${20 + (py - linerTop) * 0.25} M${cx} ${linerTop + 8} l16 ${18 + (py - linerTop) * 0.2}`} className="el-spray" />}
+                    {/* liner */}
+                    <rect x={cx - 60} y={linerTop} width="8" height={two ? 250 : 210} fill={`url(#elLiner${type})`} />
+                    <rect x={cx + 52} y={linerTop} width="8" height={two ? 250 : 210} fill={`url(#elLiner${type})`} />
+                    {two && <>{[0, 1, 2].map((k) => <rect key={k} x={cx - 60} y={210 + k * 14} width="8" height="9" className={'el-port' + (portsOpen ? ' on' : '')} />)}{[0, 1, 2].map((k) => <rect key={'r' + k} x={cx + 52} y={210 + k * 14} width="8" height="9" className={'el-port' + (portsOpen ? ' on' : '')} />)}
+                        <rect x={cx - 92} y={200} width="32" height="50" rx="4" className="el-scav" /><text x={cx - 62} y={264} textAnchor="end" className="el-t sm">Scavenge air</text>
+                        {portsOpen && [0, 1, 2].map((k) => <path key={'a' + k} d={`M${cx - 86} ${214 + k * 14} l30 0`} className="el-airflow" markerEnd="url(#elArr)" />)}</>}
+                    {/* cylinder cover and valves */}
+                    <rect x={cx - 66} y={linerTop - 26} width="132" height="26" rx="4" className="el-cover" />
+                    {two ? <g><rect x={cx - 14} y={linerTop - 54} width="28" height="30" className="el-exh" /><path d={`M${cx - 18} ${linerTop - 2 + lift(exOpen)} h36`} className={'el-valve' + (exOpen ? ' on' : '')} /><line x1={cx} y1={linerTop - 24} x2={cx} y2={linerTop - 2 + lift(exOpen)} className="el-stem" />{exOpen && <path d={`M${cx} ${linerTop + 20} l0 -60`} className="el-exflow" markerEnd="url(#elArr)" />}<text x={cx + 22} y={linerTop - 40} className="el-t sm">Exhaust valve</text></g>
+                        : <g><path d={`M${cx - 44} ${linerTop - 2 + lift(inOpen)} h26`} className={'el-valve in' + (inOpen ? ' on' : '')} /><line x1={cx - 31} y1={linerTop - 30} x2={cx - 31} y2={linerTop - 2 + lift(inOpen)} className="el-stem" /><path d={`M${cx + 18} ${linerTop - 2 + lift(exOpen)} h26`} className={'el-valve' + (exOpen ? ' on' : '')} /><line x1={cx + 31} y1={linerTop - 30} x2={cx + 31} y2={linerTop - 2 + lift(exOpen)} className="el-stem" />
+                            <text x={cx - 44} y={linerTop - 34} textAnchor="middle" className="el-t sm">Inlet</text><text x={cx + 44} y={linerTop - 34} textAnchor="middle" className="el-t sm">Exhaust</text>
+                            {inOpen && <path d={`M${cx - 31} ${linerTop - 40} l0 50`} className="el-airflow" markerEnd="url(#elArr)" />}{exOpen && <path d={`M${cx + 31} ${linerTop + 12} l0 -52`} className="el-exflow" markerEnd="url(#elArr)" />}</g>}
+                    <rect x={cx - 5} y={linerTop - 40} width="10" height="16" className="el-inj" />
+                    {/* piston, rod, crosshead, conrod, crank */}
+                    <rect x={cx - 51} y={py} width="102" height={pistonH} rx="5" fill={`url(#elPist${type})`} />
+                    {[6, 12, 18].map((k) => <line key={k} x1={cx - 51} x2={cx + 51} y1={py + k} y2={py + k} className="el-ring" />)}
+                    {two && <><rect x={cx - 6} y={py + pistonH} width="12" height="70" className="el-rod" /><rect x={cx - 34} y={xhY - 8} width="68" height="16" rx="4" className="el-xh" /><line x1={cx - 44} y1={300} x2={cx - 44} y2={460} className="el-guide" /><line x1={cx + 44} y1={300} x2={cx + 44} y2={460} className="el-guide" /></>}
+                    <line x1={cx} y1={two ? xhY : py + pistonH / 2} x2={pinX} y2={pinY} className="el-conrod" />
+                    <circle cx={cx} cy={crankY} r={r + 14} className="el-web" />
+                    <line x1={cx} y1={crankY} x2={pinX} y2={pinY} className="el-throw" />
+                    <circle cx={pinX} cy={pinY} r="8" className="el-pin" /><circle cx={cx} cy={crankY} r="6" className="el-main" />
+                    {!two && <rect x={cx - 70} y={crankY + 40} width="140" height="12" rx="4" className="el-sump" />}
+                    <defs><marker id="elArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="currentColor" /></marker></defs>
+                </svg>
+            );
+        }
+        function DsTiming({ type, a, onSet }) {
+            // classic valve timing circle: crank angle mod 360, TDC at the top, clockwise
+            const two = type === '2s', S = 240, c = 120, R = 92;
+            const ref = useRef(null);
+            const md = (d) => ((d % 360) + 360) % 360;
+            const pt = (deg, rr) => [c + rr * Math.sin(md(deg) * AD), c - rr * Math.cos(md(deg) * AD)];
+            const arc = (s, e, rr, cls) => { const span = ((e - s) % 360 + 360) % 360; const [x0, y0] = pt(s, rr), [x1, y1] = pt(s + span, rr); return <path key={cls} d={`M${x0} ${y0} A${rr} ${rr} 0 ${span > 180 ? 1 : 0} 1 ${x1} ${y1}`} className={'el-arc ' + cls} />; };
+            const evs = two ? [[T2.inj[0], T2.inj[1], 'inj', 'Injection', 'before TDC', ''], [T2.evo, T2.evc, 'ex', 'Exhaust valve open'], [T2.spo, T2.spc, 'sc', 'Scavenge ports open']]
+                : [[T4.inj[0], T4.inj[1], 'inj', 'Injection'], [T4.evo, T4.evc, 'ex', 'Exhaust valves open'], [T4.ivo, T4.ivc, 'sc', 'Inlet valves open']];
+            const rr = { inj: R - 4, ex: R - 18, sc: R - 32 };
+            const [hx, hy] = pt(a, R + 6);
+            const click = (e) => { const b = ref.current.getBoundingClientRect(); const x = (e.clientX - b.left) / b.width * S - c, y = (e.clientY - b.top) / b.height * S - c; const d = Math.round(md(Math.atan2(x, -y) / AD)); onSet(two ? d : Math.floor(a / 360) * 360 + d); };
+            const fmt = (d) => { d = md(d); return d === 0 ? 'TDC' : d < 180 ? Math.round(d) + '° ATDC' : d === 180 ? 'BDC' : Math.round(360 - d) + '° BTDC'; };
+            const rel = (d) => { d = md(d); return d <= 90 ? Math.round(d) + '° after TDC' : d < 180 ? Math.round(180 - d) + '° before BDC' : d <= 270 ? Math.round(d - 180) + '° after BDC' : Math.round(360 - d) + '° before TDC'; };
+            return (
+                <div>
+                    <svg ref={ref} className="el-tim" viewBox={`0 0 ${S} ${S}`} onClick={click} role="img" aria-label="Timing diagram, click to set crank angle">
+                        <circle cx={c} cy={c} r={R} className="el-tim-r" />
+                        {evs.map(([s, e, k]) => arc(s, e, rr[k], k))}
+                        {[[0, 'TDC'], [180, 'BDC']].map(([d, l]) => { const [x, y] = pt(d, R + 16); const [x1, y1] = pt(d, R - 44); const [x2, y2] = pt(d, R + 4); return <g key={l}><line x1={x1} y1={y1} x2={x2} y2={y2} className="el-tim-m" /><text x={x} y={y + 4} textAnchor="middle" className="el-t xs">{l}</text></g>; })}
+                        <line x1={c} y1={c} x2={hx} y2={hy} className="el-tim-h" /><circle cx={c} cy={c} r="4" className="el-tim-c" />
+                        <text x={c} y={c + 24} textAnchor="middle" className="el-t b">{Math.round(md(a))}°</text>
+                    </svg>
+                    <div className="el-key">{evs.map(([s, e, k, l]) => <span key={k}><i className={'el-k ' + k} />{l}: {rel(s)} to {rel(e)}</span>)}</div>
+                </div>
+            );
+        }
+        function DsPV({ type, a }) {
+            const two = type === '2s', per = two ? 360 : 720;
+            const pts = useMemo(() => { const o = []; for (let d = 0; d < per; d += 2) { const x = elX(two ? d : d % 360); o.push([x, two ? ds2P(d, x) : ds4P(d, x)]); } return o; }, [type]);
+            const W = 300, H = 210, pl = 40, pr = 10, pt = 12, pb = 30;
+            const pmax = Math.max(...pts.map((p) => p[1]));
+            const X = (x) => pl + x / 2 * (W - pl - pr), Y = (p) => pt + (1 - p / (pmax * 1.08)) * (H - pt - pb);
+            const x = elX(two ? a : a % 360), p = two ? ds2P(a, x) : ds4P(a, x);
+            return (
+                <svg className="el-pv" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Indicator diagram, pressure against volume">
+                    {[0, 50, 100, 150].filter((v) => v < pmax * 1.08).map((v) => <g key={v}><line x1={pl} x2={W - pr} y1={Y(v)} y2={Y(v)} className="el-gl" /><text x={pl - 6} y={Y(v) + 4} textAnchor="end" className="el-t xs">{v}</text></g>)}
+                    <path d={'M' + pts.map((q) => X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join(' L') + ' Z'} className="el-pv-l" />
+                    <circle cx={X(x)} cy={Y(p)} r="5.5" className="el-pv-d" />
+                    <text x={pl} y={H - 8} className="el-t xs">TDC</text><text x={W - pr} y={H - 8} textAnchor="end" className="el-t xs">BDC</text><text x={(pl + W) / 2} y={H - 8} textAnchor="middle" className="el-t xs">Volume</text>
+                    <text x="6" y={pt + 4} className="el-t xs">bar</text>
+                    <text x={W - pr} y={pt + 12} textAnchor="end" className="el-t b">{p.toFixed(0)} bar</text>
+                </svg>
+            );
+        }
+        const DS_QUIZ = [
+            ['In a uniflow scavenged two-stroke engine, the exhaust leaves through', 'An exhaust valve in the cylinder cover', ['Ports at the bottom of the liner', 'The crankcase', 'The scavenge air receiver']],
+            ['Why does the exhaust valve open before the scavenge ports?', 'To blow down the cylinder pressure below scavenge air pressure', ['To cool the valve', 'To start compression', 'To let fuel in']],
+            ['A four-stroke engine completes one working cycle in', 'Two crankshaft revolutions (720°)', ['One revolution (360°)', 'Half a revolution', 'Four revolutions']],
+            ['Valve overlap in a four-stroke engine is when', 'Inlet and exhaust valves are open together around TDC', ['Both valves are closed at TDC', 'The fuel valve and exhaust valve open together', 'The piston is at BDC']],
+            ['The crosshead in a slow speed two-stroke engine', 'Takes the side thrust so the piston and liner wear less', ['Injects fuel', 'Controls the exhaust valve', 'Is the cylinder cover']],
+            ['The area enclosed by the indicator (P-V) diagram represents', 'Work done per cycle', ['Fuel consumption', 'Exhaust temperature', 'Scavenge pressure']],
+            ['Compression ignition happens because', 'Compressed air becomes hot enough to ignite the fuel', ['A spark plug fires', 'The fuel is preheated to ignition', 'The turbocharger heats the air']],
+            ['A stuffing box is fitted around the piston rod to', 'Separate the scavenge space from the crankcase', ['Lubricate the crosshead', 'Seal the exhaust valve', 'Cool the piston']],
+            ['A scavenge fire is usually caused by', 'Oil and carbon deposits in the scavenge space igniting from blow-by', ['Fuel leaking from the injector into the crankcase', 'A cracked cylinder cover', 'Too low a scavenge temperature only']],
+            ['Most large two-stroke engines are started by', 'Compressed air admitted to the cylinders in firing order', ['An electric starter motor', 'Hand cranking', 'Hydraulic oil']]
+        ];
+        function DieselTab() {
+            const [s, , set] = useErStore(DS_KEY, DS_DEF);
+            const two = s.view !== '4s';
+            const per = two ? 360 : 720;
+            const [a, play, setPlay, setA, spd, setSpd] = useCrank(per, 300);
+            useEffect(() => { setA((x) => x % per); }, [per]);
+            const ph = s.view === '4s' ? ds4Phase(a) : ds2Phase(a);
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">Diesel Engines</h2>
+                    <ErTabs tabs={[['2s', 'Two-stroke (main engine)'], ['4s', 'Four-stroke (generator)'], ['cmp', 'Compare'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {(s.view === '2s' || s.view === '4s') && <div className="el-grid">
+                        <div className="card cx-card el-main-c">
+                            <DsCylinder type={s.view} a={a} />
+                            <ElPlayBar play={play} setPlay={setPlay} spd={spd} setSpd={setSpd} ang={a} setAng={setA} period={per} />
+                        </div>
+                        <div className="card cx-card">
+                            <div className="el-phase" style={{ borderColor: ph[2] }}><b>{ph[0]}</b><span>{ph[1]}</span><small>Crank {Math.round(a)}°{s.view === '4s' ? ' of 720' : ''} after TDC</small></div>
+                            <div className="el-two">
+                                <div><div className="cx-sub">Timing diagram (tap to set)</div><DsTiming type={s.view} a={a} onSet={(v) => { setPlay(false); setA(v); }} /></div>
+                                <div><div className="cx-sub">Indicator diagram</div><DsPV type={s.view} a={a} /></div>
+                            </div>
+                            <div className="cx-hint">Timing shown is typical; every engine has its own values in the maker's manual. {two ? 'Slow speed crosshead engine, uniflow scavenged, turbocharged.' : 'Medium speed trunk piston engine, turbocharged.'}</div>
+                        </div>
+                    </div>}
+                    {s.view === 'cmp' && <div className="card cx-card"><table className="bw-steps er-pt"><thead><tr><th /><th>Two-stroke slow speed</th><th>Four-stroke medium speed</th></tr></thead><tbody>
+                        {[['Use on board', 'Main propulsion, direct drive to the propeller', 'Generators; main propulsion through a gearbox on some ships'], ['Cycle', 'One power stroke every revolution', 'One power stroke every two revolutions'], ['Speed', 'About 60 to 130 rpm', 'About 500 to 1000 rpm'], ['Gas exchange', 'Scavenge ports and one exhaust valve (uniflow)', 'Inlet and exhaust valves, camshaft or hydraulic'], ['Construction', 'Crosshead: piston rod and stuffing box keep crankcase oil clean', 'Trunk piston: piston gudgeon pin, crankcase oil also lubricates the liner'], ['Liner lubrication', 'Separate cylinder oil by lubricators (high BN for sulphur fuel)', 'Splash from the crankcase'], ['Reversing', 'Engine reverses direction (camshaft or electronic)', 'Usually not reversed: CPP or gearbox'], ['Efficiency', 'Highest, above 50%', 'Slightly lower']].map((r) => <tr key={r[0]}><td><b>{r[0]}</b></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}
+                    </tbody></table></div>}
+                    {s.view === 'quiz' && <LnQuiz title="Diesel engine quiz" make={() => { const x = DS_QUIZ[crRnd(DS_QUIZ.length)]; return { q: x[0], opts: crShuffle([x[1], ...x[2]]), ans: x[1] }; }} />}
+                </div>
+            );
+        }
+
+        // ===== Propeller and slip =====
+        const PR_KEY = 'tfm_el_prop_v1';
+        const PR_DEF = () => ({ view: 'slip', pitch: '6.2', rpm: '92', obs: '13.4', hand: 'rh', dir: 'astern', cpp: false });
+        const PR_QUIZ = [
+            ['Engine speed in knots equals', 'Pitch (m) × rpm × 60 ÷ 1852', ['Pitch × rpm ÷ 60', 'Observed speed × slip', 'rpm ÷ pitch']],
+            ['Negative apparent slip usually means', 'A following current or wind is helping the ship', ['The propeller is damaged', 'The pitch is too small', 'The ship is overloaded']],
+            ['A right-hand fixed pitch propeller going astern tends to throw the stern to', 'Port, so the bow swings to starboard', ['Starboard, so the bow swings to port', 'Neither side', 'Port, so the bow also swings to port']],
+            ['Seen from astern, a right-hand propeller turns', 'Clockwise when going ahead', ['Anticlockwise when going ahead', 'Clockwise when going astern', 'It depends on the pitch']],
+            ['A controllable pitch propeller goes astern by', 'Reversing the blade pitch while the shaft turns the same way', ['Reversing the engine', 'Stopping the shaft', 'Using a separate astern turbine']],
+            ['Apparent slip compares engine speed with', 'Speed over the ground (observed)', ['Speed through the water', 'Wind speed', 'Shaft power']],
+            ['Pitch of a propeller is', 'The distance it would advance in one revolution in a solid medium', ['The blade length', 'The diameter', 'The angle of the shaft']]
+        ];
+        function PrScrew({ rpm, hand, play }) {
+            const [ang, setAng] = useState(0);
+            useEffect(() => { if (!play) return; let raf = 0, last = performance.now(); const t = (now) => { const dt = (now - last) / 1000; last = now; setAng((a) => (a + dt * Math.min(300, rpm * 1.6) * (hand === 'rh' ? 1 : -1)) % 360); raf = requestAnimationFrame(t); }; raf = requestAnimationFrame(t); return () => cancelAnimationFrame(raf); }, [rpm, hand, play]);
+            return (
+                <svg className="pr-svg" viewBox="0 0 200 200" role="img" aria-label="Propeller seen from astern">
+                    <circle cx="100" cy="100" r="92" className="pr-disc" />
+                    <g transform={`rotate(${ang} 100 100)`}>{[0, 90, 180, 270].map((k) => <path key={k} transform={`rotate(${k} 100 100)`} d="M100 100 C 86 70 88 30 104 14 C 122 26 124 70 108 100 Z" className="pr-blade" />)}</g>
+                    <circle cx="100" cy="100" r="16" className="pr-hub" />
+                    <text x="100" y="196" textAnchor="middle" className="el-t xs">Seen from astern, going ahead: {hand === 'rh' ? 'clockwise' : 'anticlockwise'}</text>
+                </svg>
+            );
+        }
+        function PrSwing({ hand, dir, cpp }) {
+            // effective handedness: CPP keeps shaft rotation; astern pitch on a RH-turning CPP acts like a LH fixed propeller
+            const effRH = (hand === 'rh') !== (cpp && dir === 'astern');
+            const sternTo = dir === 'astern' ? (effRH ? 'port' : 'starboard') : (effRH ? 'starboard' : 'port');
+            const bowTo = sternTo === 'port' ? 'starboard' : 'port';
+            const sx = sternTo === 'port' ? -1 : 1;
+            return (
+                <div>
+                    <svg className="pr-swing" viewBox="0 0 240 300" role="img" aria-label={'Stern swings to ' + sternTo}>
+                        <rect x="0" y="0" width="240" height="300" className="pr-sea" />
+                        <g className="pr-ship" style={{ transform: `rotate(${sx * -8}deg)`, transformOrigin: '120px 150px' }}>
+                            <path d="M120 30 C 150 70 150 220 140 265 L100 265 C 90 220 90 70 120 30 Z" className="pr-hull" />
+                            <text x="120" y="78" textAnchor="middle" className="el-t xs">BOW</text>
+                        </g>
+                        <path d={`M${120 + sx * 34} 250 q${sx * 40} 0 ${sx * 56} -10`} className="pr-arrow" markerEnd="url(#prA)" />
+                        <path d={`M${120 - sx * 30} 52 q${-sx * 36} 0 ${-sx * 50} 10`} className="pr-arrow b" markerEnd="url(#prA2)" />
+                        <path d={`M120 ${dir === 'ahead' ? 280 : 240} l0 ${dir === 'ahead' ? -40 : 40}`} className="pr-mv" markerEnd="url(#prA3)" />
+                        <defs><marker id="prA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f97316" /></marker><marker id="prA2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#38bdf8" /></marker><marker id="prA3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#94a3b8" /></marker></defs>
+                    </svg>
+                    <div className={'cx-status ' + (dir === 'astern' ? 'bad' : 'ok')}>Stern to {sternTo}, bow to {bowTo}{dir === 'astern' ? ': strong effect, especially from stopped' : ': slight effect'}</div>
+                </div>
+            );
+        }
+        function PropTab() {
+            const [s, , set] = useErStore(PR_KEY, PR_DEF);
+            const P = pn(s.pitch), N = pn(s.rpm), V = pn(s.obs);
+            const eng = P * N * 60 / 1852;
+            const slip = isFinite(eng) && eng > 0 && isFinite(V) ? (eng - V) / eng * 100 : NaN;
+            const [play, setPlay] = useState(!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">Propeller and Slip</h2>
+                    <ErTabs tabs={[['slip', 'Pitch and slip'], ['tt', 'Transverse thrust'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'slip' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <div className="cx-row"><CxField label="Pitch (m)" value={s.pitch} onChange={set('pitch')} /><CxField label="Shaft rpm" value={s.rpm} onChange={set('rpm')} /><CxField label="Observed speed over ground (kn)" value={s.obs} onChange={set('obs')} /></div>
+                            <div className="cx-grid"><CxOut l="Engine speed" v={cxF(eng, 2)} u="kn" hi sub="Pitch × rpm × 60 ÷ 1852" /><CxOut l="Apparent slip" v={cxF(slip, 1)} u="%" hi sub={isFinite(slip) ? (slip < 0 ? 'Negative: current or wind helping' : slip > 15 ? 'High: heavy weather, fouling or loaded' : 'Normal range about 3 to 12%') : ''} /><CxOut l="Engine distance per day" v={cxF(eng * 24, 0)} u="NM" /><CxOut l="Observed per day" v={cxF(V * 24, 0)} u="NM" /></div>
+                            <div className="cx-hint">Apparent slip uses speed over the ground, so current changes it. True slip would use speed through the water (log), which is hard to measure well. A slowly rising slip at the same rpm and draft suggests hull or propeller fouling.</div>
+                        </div>
+                        <div className="card cx-card" style={{ textAlign: 'center' }}>
+                            <PrScrew rpm={N || 0} hand={s.hand} play={play} />
+                            <div className="cx-btns" style={{ justifyContent: 'center' }}><ErTabs tabs={[['rh', 'Right hand'], ['lh', 'Left hand']]} value={s.hand} onChange={set('hand')} /><button type="button" className="btn-ghost" onClick={() => setPlay(!play)}>{play ? 'Pause' : 'Play'}</button></div>
+                            <svg className="pr-pitch" viewBox="0 0 320 110" role="img" aria-label="Pitch: advance in one revolution">
+                                <path d={'M10 55 ' + Array.from({ length: 61 }, (_, i) => `L${10 + i * 5} ${55 - 32 * Math.sin(i / 60 * 4 * Math.PI)}`).join(' ')} className="pr-helix" />
+                                <line x1="10" y1="96" x2="160" y2="96" className="pr-dim" markerStart="url(#prD)" markerEnd="url(#prD)" />
+                                <text x="85" y="90" textAnchor="middle" className="el-t xs">Pitch = advance per revolution {isFinite(P) ? '(' + P + ' m)' : ''}</text>
+                                <defs><marker id="prD" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" fill="currentColor" /></marker></defs>
+                            </svg>
+                        </div>
+                    </div>}
+                    {s.view === 'tt' && <div className="cx-two">
+                        <div className="card cx-card" style={{ textAlign: 'center' }}><PrSwing hand={s.hand} dir={s.dir} cpp={s.cpp} /></div>
+                        <div className="card cx-card">
+                            <div className="cx-btns" style={{ marginTop: 0 }}><ErTabs tabs={[['rh', 'Right hand'], ['lh', 'Left hand']]} value={s.hand} onChange={set('hand')} /><ErTabs tabs={[['ahead', 'Ahead'], ['astern', 'Astern']]} value={s.dir} onChange={set('dir')} /><label className="cx-check" style={{ minHeight: 0 }}><input type="checkbox" checked={!!s.cpp} onChange={(e) => set('cpp')(e.target.checked)} /> Controllable pitch</label></div>
+                            <ul className="cr-ul" style={{ marginTop: 10 }}>
+                                <li>The lower blades work in denser, less disturbed water than the upper blades, so the propeller acts a little like a paddle wheel: this is transverse thrust (paddle wheel effect).</li>
+                                <li>Right-hand fixed pitch, going astern: the stern goes to port and the bow to starboard. Most noticeable from stopped and at low speed, and with the ship light.</li>
+                                <li>A CPP always turns the same way; with astern pitch a right-turning CPP behaves like a left-hand fixed propeller: bow to port.</li>
+                                <li>Use it: berthing port side to with a right-hand propeller, a short astern kick swings the stern in and stops the ship.</li>
+                            </ul>
+                        </div>
+                    </div>}
+                    {s.view === 'quiz' && <LnQuiz title="Propeller quiz" make={() => { const x = PR_QUIZ[crRnd(PR_QUIZ.length)]; return { q: x[0], opts: crShuffle([x[1], ...x[2]]), ans: x[1] }; }} />}
+                </div>
+            );
+        }
+
+        // ===== Engine systems: animated schematics =====
+        // node: [id, kind, x, y, w, h, label, description]; link: [from, to, colour key, dashed?, custom points]
+        function elConn(a, b) {
+            const A = { x: a[2], y: a[3], w: a[4], h: a[5] }, B = { x: b[2], y: b[3], w: b[4], h: b[5] };
+            const acx = A.x + A.w / 2, acy = A.y + A.h / 2, bcx = B.x + B.w / 2, bcy = B.y + B.h / 2;
+            if (B.x >= A.x + A.w - 2) { const mx = (A.x + A.w + B.x) / 2; return Math.abs(acy - bcy) < 3 ? [[A.x + A.w, acy], [B.x, bcy]] : [[A.x + A.w, acy], [mx, acy], [mx, bcy], [B.x, bcy]]; }
+            if (B.x + B.w <= A.x + 2) { const mx = (A.x + B.x + B.w) / 2; return Math.abs(acy - bcy) < 3 ? [[A.x, acy], [B.x + B.w, bcy]] : [[A.x, acy], [mx, acy], [mx, bcy], [B.x + B.w, bcy]]; }
+            if (bcy > acy) { const my = (A.y + A.h + B.y) / 2; return Math.abs(acx - bcx) < 3 ? [[acx, A.y + A.h], [bcx, B.y]] : [[acx, A.y + A.h], [acx, my], [bcx, my], [bcx, B.y]]; }
+            const my = (A.y + B.y + B.h) / 2; return Math.abs(acx - bcx) < 3 ? [[acx, A.y], [bcx, B.y + B.h]] : [[acx, A.y], [acx, my], [bcx, my], [bcx, B.y + B.h]];
+        }
+        const EL_COL = { hfo: '#a16207', mgo: '#ca8a04', lo: '#d97706', cyl: '#b45309', sw: '#0ea5e9', lt: '#22c55e', ht: '#ef4444', air: '#94a3b8', ctl: '#a78bfa', bilge: '#78716c', oil: '#92400e', clean: '#38bdf8', ref1: '#ef4444', ref2: '#f59e0b', ref3: '#3b82f6', ref4: '#60a5fa' };
+        function ElShape({ n, on }) {
+            const [id, k, x, y, w, h, label] = n; const cx = x + w / 2, cy = y + h / 2;
+            const lines = String(label).split('\n');
+            const txt = <text x={cx} y={k === 'pump' ? y + h + 13 : cy - (lines.length - 1) * 6 + 4} textAnchor="middle" className="el-st">{lines.map((l, i) => <tspan key={i} x={cx} dy={i ? 12 : 0}>{l}</tspan>)}</text>;
+            let body;
+            if (k === 'pump') body = <><circle cx={cx} cy={cy} r={w / 2} className="el-sh pump" /><path d={`M${cx - w / 4} ${cy + h / 5} L${cx + w / 3.2} ${cy} L${cx - w / 4} ${cy - h / 5} Z`} className="el-sh-in" /></>;
+            else if (k === 'hx') body = <><rect x={x} y={y} width={w} height={h} rx="6" className="el-sh hx" /><path d={`M${x + 8} ${cy} ` + Array.from({ length: 8 }, (_, i) => `L${x + 8 + (i + 0.5) * (w - 16) / 8} ${cy + (i % 2 ? -h / 4 : h / 4)}`).join(' ') + ` L${x + w - 8} ${cy}`} className="el-sh-zz" /></>;
+            else if (k === 'valve') body = <path d={`M${x} ${y} L${x + w} ${y + h} L${x + w} ${y} L${x} ${y + h} Z`} className="el-sh valve" />;
+            else if (k === 'filter') body = <><rect x={x} y={y} width={w} height={h} rx="6" className="el-sh filt" /><path d={`M${x + 6} ${y + h - 6} L${x + w - 6} ${y + 6}`} className="el-sh-zz" /></>;
+            else if (k === 'sep') body = <><rect x={x} y={y} width={w} height={h} rx={h / 2.4} className="el-sh sep" /><path d={`M${cx - 12} ${y + 8} L${cx} ${y + h - 8} L${cx + 12} ${y + 8}`} className="el-sh-zz" /></>;
+            else if (k === 'eng') body = <rect x={x} y={y} width={w} height={h} rx="8" className="el-sh eng" />;
+            else if (k === 'sea') body = <rect x={x} y={y} width={w} height={h} rx="8" className="el-sh sea" />;
+            else body = <rect x={x} y={y} width={w} height={h} rx="8" className="el-sh tank" />;
+            return <g className={'el-node' + (on ? ' on' : '')}>{body}{k !== 'pump' && k !== 'valve' ? txt : <text x={cx} y={y + h + 13} textAnchor="middle" className="el-st">{lines.map((l, i) => <tspan key={i} x={cx} dy={i ? 12 : 0}>{l}</tspan>)}</text>}</g>;
+        }
+        function ElSchem({ sys, sel, onSel, W = 760, H = 400, blocked = {} }) {
+            const byId = Object.fromEntries(sys.nodes.map((n) => [n[0], n]));
+            return (
+                <svg className="el-sch" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={sys.name + ' diagram. Tap a part for details.'}>
+                    <defs>{Object.entries(EL_COL).map(([k, c]) => <marker key={k} id={'elm' + k} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill={c} /></marker>)}</defs>
+                    {sys.links.map((l, i) => { const pts = l[4] || elConn(byId[l[0]], byId[l[1]]); const d = 'M' + pts.map((p) => p.join(' ')).join(' L'); const c = EL_COL[l[2]]; const off = blocked[l[0] + '>' + l[1]]; return <g key={i} opacity={off ? 0.25 : 1}><path d={d} className="el-pipe" style={{ stroke: c }} strokeDasharray={l[3] ? '5 4' : null} /><path d={d} className={'el-flow' + (off ? ' stop' : '')} style={{ stroke: c }} markerEnd={`url(#elm${l[2]})`} /></g>; })}
+                    {sys.nodes.map((n) => <g key={n[0]} onClick={() => onSel(n[0])} style={{ cursor: 'pointer' }} role="button" tabIndex={0} aria-label={n[6].replace('\n', ' ')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSel(n[0]); } }}><ElShape n={n} on={sel === n[0]} /></g>)}
+                </svg>
+            );
+        }
+        const EL_SYS = {
+            fuel: { name: 'Fuel oil system', legend: [['hfo', 'Heavy fuel oil'], ['mgo', 'Marine gas oil']], nodes: [
+                ['stor', 'tank', 20, 34, 116, 56, 'Storage\n(bunker) tanks', 'Double bottom or side tanks holding the bunkers. Heated to keep HFO pumpable, about 10°C above its pour point. Sound and record them daily; keep different bunkers separate until compatibility is known.'],
+                ['trp', 'pump', 160, 40, 44, 44, 'Transfer\npump', 'Transfers fuel from storage to the settling tank. Usually a screw or gear pump with a relief valve; quick-closing valves on tank outlets can be shut from outside the engine room.'],
+                ['sett', 'tank', 228, 34, 110, 56, 'Settling\ntank', 'Heated (about 60 to 70°C) so water and sludge settle; drained from the bottom regularly. Holds at least a day\'s fuel.'],
+                ['h1', 'hx', 362, 44, 80, 36, 'Purifier\nheater', 'Heats HFO to about 98°C before separation, so the oil is thin and the density difference with water is larger.'],
+                ['pur', 'sep', 466, 36, 92, 52, 'Purifiers', 'Centrifuges remove water and solids (catalytic fines). Often run in parallel; a clarifier may follow in series. See the Purifiers topic.'],
+                ['serv', 'tank', 592, 34, 140, 56, 'HFO service\ntank', 'Clean fuel ready for the engine, at about 80 to 90°C. Overflows back to the settling tank; drained of water each watch.'],
+                ['mgo', 'tank', 610, 300, 120, 50, 'MGO service\ntank', 'Low sulphur marine gas oil for ECAs, manoeuvring and flushing before a long stop. Changeover must follow the fuel changeover procedure (see Fuel Changeover tool).'],
+                ['cov', 'valve', 646, 168, 30, 26, 'Changeover\nvalve', 'Three-way valve selects HFO or MGO. Change over gradually: the temperature should change no faster than about 2°C per minute to avoid fuel pump sticking.'],
+                ['sup', 'pump', 520, 159, 44, 44, 'Supply pumps\nabout 4 bar', 'Feed the pressurised system and keep the mixing tank under pressure so heated fuel does not gas off. One running, one on standby with auto start.'],
+                ['mix', 'tank', 380, 154, 96, 54, 'Mixing /\nventing tank', 'Collects return fuel from the engine and mixes it with supply; vents gas and air to the service tank.'],
+                ['circ', 'pump', 270, 159, 44, 44, 'Booster pumps\n8 to 10 bar', 'Circulate fuel through the heaters, filter and engine fuel pumps at about 8 to 10 bar, more than the engine burns, with the surplus returning to the mixing tank.'],
+                ['fh', 'hx', 120, 162, 92, 38, 'Final\nheaters', 'Steam heaters raise HFO to about 120 to 150°C so viscosity at the injection pumps is about 10 to 15 cSt. Controlled by the viscometer.'],
+                ['visc', 'filter', 20, 162, 72, 38, 'Viscometer', 'Measures viscosity and controls the heater steam valve. A viscosity alarm warns before poor atomisation or pump damage.'],
+                ['filt', 'filter', 20, 290, 80, 40, 'Auto filter', 'Automatic backflushing fine filter (about 10 to 25 micron) protecting the fuel pumps; a duplex hand filter as backup.'],
+                ['eng', 'eng', 140, 276, 300, 72, 'Main engine fuel pumps\nand injectors', 'High pressure pumps (or common rail) raise the pressure to about 600 to 1000 bar or more; the injectors atomise fuel into the cylinders.']
+            ], links: [['stor', 'trp', 'hfo'], ['trp', 'sett', 'hfo'], ['sett', 'h1', 'hfo'], ['h1', 'pur', 'hfo'], ['pur', 'serv', 'hfo'], ['serv', 'cov', 'hfo'], ['mgo', 'cov', 'mgo'], ['cov', 'sup', 'hfo'], ['sup', 'mix', 'hfo'], ['mix', 'circ', 'hfo'], ['circ', 'fh', 'hfo'], ['fh', 'visc', 'hfo'], ['visc', 'filt', 'hfo'], ['filt', 'eng', 'hfo'], ['eng', 'mix', 'hfo', true, [[400, 276], [400, 240], [428, 240], [428, 208]]]] },
+            lube: { name: 'Lubricating oil system', legend: [['lo', 'System oil'], ['cyl', 'Cylinder oil']], nodes: [
+                ['sump', 'tank', 20, 34, 120, 56, 'LO sump\n(drain tank)', 'Under the engine. Oil drains back from the bearings here. Check level each watch: a rise may mean water or fuel contamination.'],
+                ['lop', 'pump', 166, 40, 44, 44, 'Main LO\npumps', 'Deliver oil at about 3 to 5 bar. Standby pump starts automatically on low pressure; low-low pressure slows down or stops the engine.'],
+                ['cool', 'hx', 236, 44, 86, 36, 'LO cooler', 'Cooled by low temperature fresh water. LO pressure should be higher than water pressure so a leak puts oil in water, not water in oil.'],
+                ['tv', 'valve', 352, 49, 28, 26, 'Thermostatic\nvalve', 'Bypasses part of the oil around the cooler to hold the inlet temperature at about 45°C.'],
+                ['filt', 'filter', 410, 44, 84, 36, 'Fine filter', 'Automatic backflushing or duplex filter. Rising differential pressure means a dirty filter or contamination.'],
+                ['eng', 'eng', 524, 26, 214, 74, 'Main and crosshead bearings,\ncamshaft, piston cooling', 'Oil lubricates the bearings and cools the pistons, then drains to the sump. Monitor bearing temperatures and the oil mist detector.'],
+                ['h2', 'hx', 160, 186, 80, 36, 'LO heater', 'Heats sump oil to about 80 to 90°C for separation.'],
+                ['lpur', 'sep', 270, 178, 96, 52, 'LO purifier', 'Runs continuously on the sump (bypass cleaning), removing water, soot and wear particles. Low throughput for best cleaning.'],
+                ['cst', 'tank', 20, 300, 120, 52, 'Cylinder oil\nstorage', 'High or low BN cylinder oil chosen to match fuel sulphur (high BN for HFO, low BN for low sulphur fuel).'],
+                ['cday', 'tank', 180, 300, 110, 52, 'Measuring /\nday tank', 'Measures cylinder oil consumption in grams per kWh. Feed rate is set by the maker\'s guide and adjusted from scrape-down analysis.'],
+                ['lub', 'pump', 330, 304, 44, 44, 'Cylinder\nlubricators', 'Electronically timed injection of cylinder oil through quills in the liner wall during the compression stroke.'],
+                ['liner', 'eng', 420, 294, 318, 62, 'Cylinder liners: oil is used up', 'Cylinder oil spreads over the liner, neutralises acids from fuel sulphur and is burned. It does not return to the sump (crosshead engines).']
+            ], links: [['sump', 'lop', 'lo'], ['lop', 'cool', 'lo'], ['cool', 'tv', 'lo'], ['tv', 'filt', 'lo'], ['filt', 'eng', 'lo'], ['eng', 'sump', 'lo', true, [[630, 100], [630, 140], [100, 140], [100, 90]]], ['sump', 'h2', 'lo', false, [[50, 90], [50, 204], [160, 204]]], ['h2', 'lpur', 'lo'], ['lpur', 'sump', 'lo', true, [[318, 178], [318, 160], [120, 160], [120, 90]]], ['cst', 'cday', 'cyl'], ['cday', 'lub', 'cyl'], ['lub', 'liner', 'cyl']] },
+            cool: { name: 'Central cooling system', legend: [['sw', 'Sea water'], ['lt', 'Low temperature fresh water'], ['ht', 'High temperature (jacket) water']], nodes: [
+                ['jack', 'eng', 20, 36, 150, 56, 'Main engine\njackets', 'Jacket water at about 80 to 90°C cools liners, covers and exhaust valves. Kept hot and steady to avoid thermal stress; preheated before starting.'],
+                ['fwg', 'hx', 200, 46, 100, 36, 'Fresh water\ngenerator', 'Uses jacket water heat to evaporate sea water under vacuum and make fresh water (not within 20 NM of land under most company rules).'],
+                ['htc', 'hx', 330, 46, 110, 36, 'HT cooler\n(on LT water)', 'Removes surplus jacket heat into the LT circuit. A three-way valve holds the jacket outlet temperature.'],
+                ['htp', 'pump', 470, 42, 44, 44, 'HT pumps', 'Jacket water circulating pumps, one standby with auto start.'],
+                ['exp', 'tank', 560, 30, 120, 50, 'Expansion\ntank', 'Allows for expansion, vents air and shows leaks or gas (a cracked cover or liner). Treat the water with corrosion inhibitor and test it weekly.'],
+                ['ltp', 'pump', 300, 170, 44, 44, 'LT pumps', 'Circulate low temperature fresh water (about 36°C) through all the coolers.'],
+                ['sac', 'hx', 390, 174, 100, 36, 'Scavenge air\ncooler', 'Cools the turbocharger air to about 35 to 45°C to increase density. Drain the water mist catcher and watch for condensate.'],
+                ['loc', 'hx', 520, 174, 90, 36, 'LO cooler', 'Lubricating oil cooler on LT water.'],
+                ['aux', 'hx', 640, 174, 100, 36, 'Generator and\nother coolers', 'Auxiliary engines, compressors, AC plant, stern tube and others.'],
+                ['cc', 'hx', 280, 290, 130, 50, 'Central coolers\n(plate)', 'Plate coolers where LT fresh water gives its heat to sea water. Only these coolers see sea water, so corrosion and fouling are kept to one place.'],
+                ['chest', 'sea', 20, 296, 110, 46, 'Sea chests', 'High and low sea suctions with strainers: use the low suction in ice or shallow water, the high one in muddy water.'],
+                ['swp', 'pump', 170, 297, 44, 44, 'SW pumps', 'Main sea water pumps, about 2 bar. Check strainers when the pressure drops.'],
+                ['ob', 'sea', 450, 296, 110, 46, 'Overboard', 'Sea water overboard. Its temperature shows how hard the coolers are working.']
+            ], links: [['jack', 'fwg', 'ht'], ['fwg', 'htc', 'ht'], ['htc', 'htp', 'ht'], ['htp', 'jack', 'ht', true, [[492, 42], [492, 18], [95, 18], [95, 36]]], ['htp', 'exp', 'ht', true], ['cc', 'ltp', 'lt', false, [[322, 290], [322, 214]]], ['ltp', 'sac', 'lt'], ['sac', 'loc', 'lt'], ['loc', 'aux', 'lt'], ['aux', 'cc', 'lt', true, [[690, 210], [690, 250], [380, 250], [380, 290]]], ['ltp', 'htc', 'lt', true, [[322, 170], [322, 120], [385, 120], [385, 82]]], ['chest', 'swp', 'sw'], ['swp', 'cc', 'sw'], ['cc', 'ob', 'sw']] },
+            air: { name: 'Starting air system', legend: [['air', 'Starting air, about 30 bar'], ['ctl', 'Control air, about 7 bar']], nodes: [
+                ['c1', 'pump', 30, 46, 44, 44, 'Compressor 1', 'Two-stage compressor with intercooler and aftercooler, about 30 bar. Drain the separators; check the relief valves and fusible plugs.'],
+                ['c2', 'pump', 30, 166, 44, 44, 'Compressor 2', 'Second main compressor. An emergency compressor or hand pump can charge the emergency receiver for a dead ship start.'],
+                ['r1', 'tank', 130, 40, 120, 56, 'Air receiver 1', 'Together the receivers must give at least 12 consecutive starts for a reversible engine (6 for non-reversible), without recharging. Drain water daily.'],
+                ['r2', 'tank', 130, 160, 120, 56, 'Air receiver 2', 'Fitted with relief valve, fusible plug, drain and pressure gauge. Surveyed and internally inspected at intervals.'],
+                ['msv', 'valve', 320, 116, 34, 28, 'Main starting\nvalve', 'Opens on a start command to admit air to the engine. Automatic valve with a non-return valve to stop a flame reaching the receivers.'],
+                ['dist', 'tank', 420, 30, 130, 52, 'Air distributor', 'Sends pilot air to each cylinder starting valve in turn, in firing order, so the cylinder whose piston is just past TDC gets air.'],
+                ['csv', 'tank', 420, 160, 130, 56, 'Cylinder\nstarting valves', 'Open on pilot air and admit main air to the cylinder. A leaking valve shows as a hot starting air pipe: dangerous (starting air line explosion). Flame arresters and bursting discs protect the line.'],
+                ['eng', 'eng', 600, 150, 140, 76, 'Cylinders', 'Air pushes the piston down until the engine reaches firing speed (about 20 to 30% of MCR rpm), then fuel is admitted.'],
+                ['red', 'valve', 300, 300, 34, 28, 'Reducing\nvalve', 'Reduces receiver air to about 7 bar for control and safety air.'],
+                ['ctl', 'tank', 420, 290, 160, 52, 'Control and\nsafety air', 'Operates engine controls, the exhaust valve air springs and safety shutdowns. Keep it clean and dry with filters and a dryer.']
+            ], links: [['c1', 'r1', 'air'], ['c2', 'r2', 'air'], ['r1', 'msv', 'air'], ['r2', 'msv', 'air'], ['msv', 'dist', 'air'], ['msv', 'csv', 'air'], ['dist', 'csv', 'ctl', true], ['csv', 'eng', 'air'], ['r2', 'red', 'air', false, [[190, 216], [190, 314], [300, 314]]], ['red', 'ctl', 'ctl']] }
+        };
+        const SY_KEY = 'tfm_el_sys_v1';
+        const SY_DEF = () => ({ view: 'fuel', sel: '' });
+        const SY_QUIZ = [
+            ['HFO viscosity at the fuel injection pumps should be about', '10 to 15 cSt', ['380 cSt', '1 to 2 cSt', '100 cSt']],
+            ['What controls the final heater on an HFO system?', 'The viscometer', ['The settling tank thermostat', 'The bridge', 'The booster pump speed']],
+            ['In a central cooling system, sea water only passes through', 'The central coolers', ['Every cooler on board', 'The jacket water system', 'The LO cooler']],
+            ['Why is LO pressure kept above cooling water pressure in the LO cooler?', 'So a leak puts oil into the water, not water into the oil', ['To save pump power', 'To heat the oil', 'To stop the thermostat working']],
+            ['Starting air receivers for a reversible main engine must give at least', '12 consecutive starts', ['6 starts', '3 starts', '24 starts']],
+            ['A hot starting air pipe on one cylinder suggests', 'A leaking cylinder starting valve', ['A blocked fuel filter', 'Low jacket water temperature', 'A dirty scavenge air cooler']],
+            ['In a crosshead engine, cylinder oil', 'Is burned in the cylinder and does not return to the sump', ['Returns to the sump', 'Is purified and reused', 'Cools the pistons']],
+            ['The fresh water generator usually uses heat from', 'Jacket cooling water', ['Sea water', 'Lubricating oil', 'Scavenge air']],
+            ['Fuel temperature during changeover between HFO and MGO should change no faster than about', '2°C per minute', ['20°C per minute', '0.1°C per minute', 'There is no limit']],
+            ['The mixing tank in a pressurised fuel system', 'Takes the engine return fuel and vents gas', ['Mixes HFO with water', 'Stores bunkers', 'Separates sludge']]
+        ];
+        function SystemsTab() {
+            const [s, , set] = useErStore(SY_KEY, SY_DEF);
+            const sys = EL_SYS[s.view];
+            const node = sys && sys.nodes.find((n) => n[0] === s.sel);
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">Engine Systems</h2>
+                    <ErTabs tabs={[['fuel', 'Fuel oil'], ['lube', 'Lubricating oil'], ['cool', 'Cooling water'], ['air', 'Starting air'], ['quiz', 'Quiz']]} value={s.view} onChange={(v) => { set('view')(v); set('sel')(''); }} />
+                    {sys && <div className="el-grid wide">
+                        <div className="card cx-card"><ElSchem sys={sys} sel={s.sel} onSel={set('sel')} /><div className="el-key">{sys.legend.map(([k, l]) => <span key={k}><i style={{ background: EL_COL[k] }} />{l}</span>)}<span><i className="dash" />Return line</span></div></div>
+                        <div className="card cx-card">
+                            {node ? <><div className="card-title">{node[6].replace('\n', ' ')}</div><p className="cr-p">{node[7]}</p></> : <><div className="card-title">{sys.name}</div><p className="cr-p">Tap any part of the diagram to see what it does and what to watch. Moving dashes show the direction of flow.</p></>}
+                            <div className="el-parts">{sys.nodes.map((n) => <button key={n[0]} type="button" className={'el-chip' + (s.sel === n[0] ? ' on' : '')} onClick={() => set('sel')(n[0])}>{n[6].replace('\n', ' ')}</button>)}</div>
+                            <div className="cx-hint">Typical values shown; follow the maker's manual and the ship's own figures.</div>
+                        </div>
+                    </div>}
+                    {s.view === 'quiz' && <LnQuiz title="Engine systems quiz" make={() => { const x = SY_QUIZ[crRnd(SY_QUIZ.length)]; return { q: x[0], opts: crShuffle([x[1], ...x[2]]), ans: x[1] }; }} />}
+                </div>
+            );
+        }
+
+        // ===== Purifiers =====
+        const PU_KEY = 'tfm_el_pur_v1';
+        const PU_DEF = () => ({ view: 'pur', rho: '0.985', temp: '98', disc: 3 });
+        const PU_DISCS = [56, 60, 64, 68, 72, 76, 80]; // gravity disc inner diameters, mm (illustrative set)
+        function puOpt(rho15, t) { const rt = rho15 - 0.00064 * (t - 15); const f = (rt - 0.86) / (0.96 - 0.86); return Math.max(0, Math.min(PU_DISCS.length - 1, Math.round(f * (PU_DISCS.length - 1)))); }
+        function PuBowl({ off, clar, spin }) {
+            // off: chosen disc minus correct disc; positive moves the interface outward
+            const W = 340, H = 300, c = 170;
+            const iface = clar ? 0 : Math.max(-3.5, Math.min(3.5, off)); // -3.5 .. 3.5
+            const rIf = 78 + iface * 14; // interface radius in px from the axis
+            const broken = !clar && off >= 2, wet = !clar && off <= -2;
+            return (
+                <svg className="pu-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={clar ? 'Clarifier bowl' : 'Purifier bowl, interface position'}>
+                    <path d={`M${c - 130} 70 L${c + 130} 70 L${c + 110} 240 Q${c} 262 ${c - 110} 240 Z`} className="pu-bowl" />
+                    {/* sludge at the periphery */}
+                    <path d={`M${c - 128} 74 L${c - 112} 236 L${c - 100} 236 L${c - 116} 74 Z M${c + 128} 74 L${c + 112} 236 L${c + 100} 236 L${c + 116} 74 Z`} className="pu-sludge" />
+                    {/* water zone outside the interface */}
+                    {!clar && <path d={`M${c - 116} 74 L${c - 100} 236 L${c - Math.min(100, rIf)} 236 L${c - Math.min(116, rIf)} 74 Z M${c + 116} 74 L${c + 100} 236 L${c + Math.min(100, rIf)} 236 L${c + Math.min(116, rIf)} 74 Z`} className="pu-water" />}
+                    {/* oil zone */}
+                    <path d={`M${c - (clar ? 116 : Math.min(116, rIf))} 74 L${c - (clar ? 100 : Math.min(100, rIf))} 236 L${c + (clar ? 100 : Math.min(100, rIf))} 236 L${c + (clar ? 116 : Math.min(116, rIf))} 74 Z`} className="pu-oil" />
+                    {/* disc stack */}
+                    <g className={spin ? 'pu-discs spin' : 'pu-discs'}>{Array.from({ length: 11 }, (_, i) => <path key={i} d={`M${c - 70} ${96 + i * 12} L${c} ${80 + i * 12} L${c + 70} ${96 + i * 12}`} className="pu-disc" />)}</g>
+                    <line x1={c} y1="20" x2={c} y2="250" className="pu-axis" />
+                    {!clar && <><line x1={c - rIf} y1="70" x2={c - rIf} y2="240" className={'pu-if' + (broken || wet ? ' bad' : '')} /><line x1={c + rIf} y1="70" x2={c + rIf} y2="240" className={'pu-if' + (broken || wet ? ' bad' : '')} /><text x={c + rIf + 4} y="262" className="el-t xs">interface</text></>}
+                    <path d={`M${c - 6} 18 L${c - 6} 60`} className="pu-in" markerEnd="url(#puA)" /><text x={c - 10} y="13" textAnchor="end" className="el-t xs">Dirty oil in</text>
+                    <path d={`M${c + 30} 70 L${c + 30} 30 L${c + 70} 30`} className="pu-oilout" markerEnd="url(#puA)" /><text x={c + 74} y="34" className="el-t xs">Clean oil out</text>
+                    {!clar && <><path d={`M${c - 96} 70 L${c - 96} 42 L${c - 150} 42`} className="pu-wout" markerEnd="url(#puA)" /><text x="6" y="31" className="el-t xs">Water out (gravity disc)</text></>}
+                    <text x={c} y="290" textAnchor="middle" className="el-t xs">Sludge collects at the bowl wall and is discharged by opening the bowl</text>
+                    <defs><marker id="puA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="currentColor" /></marker></defs>
+                </svg>
+            );
+        }
+        const PU_QUIZ = [
+            ['For a denser fuel you need a gravity disc with', 'A larger hole (inner diameter)', ['A smaller hole', 'No gravity disc', 'The same disc, higher speed']],
+            ['If the gravity disc is too large for the oil density', 'The water seal can break and oil leaves through the water outlet', ['Water stays in the cleaned oil', 'Separation improves', 'The bowl stops']],
+            ['If the gravity disc is too small', 'The interface moves into the disc stack and water may leave with the oil', ['The seal breaks', 'Nothing changes', 'Sludge discharge stops']],
+            ['A clarifier differs from a purifier because it', 'Has no water outlet and removes mainly solids', ['Removes water only', 'Runs without a disc stack', 'Needs no sealing']],
+            ['HFO is usually heated before purification to about', '98°C', ['50°C', '130°C', '25°C']],
+            ['Lower throughput through a purifier gives', 'Better separation', ['Worse separation', 'No change', 'Loss of seal']],
+            ['Before oil is fed to a purifier, the bowl is', 'Sealed with water', ['Filled with oil', 'Left empty', 'Filled with air']],
+            ['Catalytic fines in fuel are dangerous because they', 'Cause severe abrasive wear of pumps, rings and liners', ['Lower viscosity', 'Increase cetane number', 'Cause water in fuel']]
+        ];
+        function PurifierTab() {
+            const [s, , set] = useErStore(PU_KEY, PU_DEF);
+            const rho = pn(s.rho), t = pn(s.temp);
+            const opt = isFinite(rho) && isFinite(t) ? puOpt(rho, t) : 3;
+            const off = (+s.disc) - opt;
+            const spin = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            const st = off >= 2 ? ['bad', 'Disc too large: interface far out, the water seal can break and oil goes out with the water. Fit a smaller disc.'] : off <= -2 ? ['bad', 'Disc too small: interface moves into the disc stack, poor separation, water can leave with the clean oil. Fit a larger disc.'] : off === 0 ? ['ok', 'Correct disc: interface just outside the disc stack, best separation.'] : ['ok', 'Close: works, but the ' + (off > 0 ? 'next smaller' : 'next larger') + ' disc would be better.'];
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">Purifiers</h2>
+                    <ErTabs tabs={[['pur', 'Purifier and gravity disc'], ['clar', 'Clarifier'], ['op', 'Operation and faults'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {(s.view === 'pur' || s.view === 'clar') && <div className="cx-two">
+                        <div className="card cx-card"><PuBowl off={off} clar={s.view === 'clar'} spin={spin} /></div>
+                        <div className="card cx-card">
+                            {s.view === 'pur' ? <>
+                                <div className="cx-row"><CxField label="Density at 15°C (kg/l)" value={s.rho} onChange={set('rho')} hint="From the bunker delivery note" /><CxField label="Separating temperature (°C)" value={s.temp} onChange={set('temp')} /></div>
+                                <div className="cx-sub">Gravity disc (hole diameter, mm)</div>
+                                <div className="el-discs">{PU_DISCS.map((d, i) => <button key={d} type="button" className={'el-disc' + (+s.disc === i ? ' on' : '') + (i === opt ? ' best' : '')} onClick={() => set('disc')(i)}><span style={{ width: 14 + i * 4, height: 14 + i * 4 }} />{d}</button>)}</div>
+                                <div className={'cx-status ' + st[0]}>{st[1]}</div>
+                                <p className="cr-p">The gravity disc sets where oil and water meet inside the bowl (the interface). Denser oil needs a larger disc to move the interface outward. Choose it from the maker's nomogram using density and temperature; the set of sizes here is illustrative.</p>
+                                <div className="cx-hint">Modern separators (for example Alcap or similar) have no gravity disc: a water transducer in the clean oil outlet controls water discharge, and they handle fuel up to about 1.010 kg/l at 15°C.</div>
+                            </> : <>
+                                <div className="card-title">Clarifier</div>
+                                <p className="cr-p">A clarifier has no water outlet: the gravity disc is replaced by a clarifier disc (blank). It removes solids and small amounts of water, which collect with the sludge. Used in series after a purifier as a second stage, or for oil with very little water. It gives better removal of fine particles because there is no interface to disturb.</p>
+                                <ul className="cr-ul"><li>Purifier: separates two liquids (oil and water) plus solids; needs a water seal.</li><li>Clarifier: separates solids from one liquid; no seal water.</li><li>Series: purifier then clarifier for difficult fuel. Parallel: two purifiers sharing the flow at low throughput each.</li></ul>
+                            </>}
+                        </div>
+                    </div>}
+                    {s.view === 'op' && <div className="cx-two">
+                        <div className="card cx-card"><div className="card-title">Starting and running</div><ol className="cr-ol"><li>Check oil level in the gear case, brake off, bowl clean and assembled correctly.</li><li>Start and wait for full speed (current drops back), close the bowl.</li><li>Heat the oil to the set temperature (about 98°C for HFO).</li><li>Purifier: add seal water until it overflows the water outlet.</li><li>Open the oil feed slowly; check the back pressure and that no oil leaves through the water outlet.</li><li>Set the sludge discharge interval to suit the fuel (often 1 to 2 hours for HFO).</li><li>Keep the throughput low: half the rated capacity gives much better cleaning.</li></ol></div>
+                        <div className="card cx-card"><table className="bw-steps er-pt"><thead><tr><th>Fault</th><th>Likely causes</th></tr></thead><tbody>
+                            {[['Oil in the water outlet (seal broken)', 'Gravity disc too large, too much throughput, low temperature, no seal water, bowl not closed fully'], ['Water in the clean oil', 'Gravity disc too small, temperature too high or too low, bowl overfilled with sludge'], ['Vibration', 'Uneven sludge, bowl wrongly assembled, worn bearings or spindle'], ['Bowl does not close or open', 'Low operating water pressure, worn seals, blocked operating water line'], ['Low speed or long run-up', 'Slipping friction clutch, brake on, gearbox fault']].map((r) => <tr key={r[0]}><td><b>{r[0]}</b></td><td>{r[1]}</td></tr>)}
+                        </tbody></table></div>
+                    </div>}
+                    {s.view === 'quiz' && <LnQuiz title="Purifier quiz" make={() => { const x = PU_QUIZ[crRnd(PU_QUIZ.length)]; return { q: x[0], opts: crShuffle([x[1], ...x[2]]), ans: x[1] }; }} />}
+                </div>
+            );
+        }
+
+        // ===== Refrigeration =====
+        const RF_KEY = 'tfm_el_ref_v1';
+        const RF_DEF = () => ({ view: 'cycle', room: '-18', sw: '28', sel: '' });
+        const R134A = [[-40, 0.512], [-30, 0.844], [-20, 1.327], [-10, 2.006], [0, 2.928], [10, 4.146], [20, 5.717], [30, 7.702], [40, 10.166], [50, 13.179], [60, 16.818]]; // saturation, bar abs
+        function rfP(t) { for (let i = 0; i < R134A.length - 1; i++) { const [t0, p0] = R134A[i], [t1, p1] = R134A[i + 1]; if (t <= t1) { const f = (t - t0) / (t1 - t0); return Math.exp(Math.log(p0) + f * (Math.log(p1) - Math.log(p0))); } } return NaN; }
+        const RF_PARTS = {
+            comp: ['Compressor', 'Draws low pressure vapour from the evaporator and compresses it to a high pressure, hot gas. Never let liquid return to the compressor (liquid slugging).'],
+            cond: ['Condenser', 'Sea water (or air) cools the hot gas until it condenses to liquid at high pressure. Dirty tubes or warm sea water raise the head pressure.'],
+            rec: ['Receiver', 'Stores liquid refrigerant. The level shows the charge; the plant can be pumped down into it for maintenance.'],
+            drier: ['Filter drier and sight glass', 'Removes moisture and dirt. Bubbles in the sight glass mean a low charge or a blocked drier; the moisture indicator changes colour when wet.'],
+            sol: ['Solenoid valve', 'Opens when the room thermostat calls for cooling and closes when the room is cold; the compressor then stops on low suction pressure.'],
+            tev: ['Thermostatic expansion valve', 'Drops the pressure and meters liquid into the evaporator to keep a set superheat (about 5 K) at the evaporator outlet, sensed by the bulb.'],
+            evap: ['Evaporator (cold room)', 'Liquid boils at low pressure and temperature, taking heat from the room air. Ice on the coil reduces cooling: defrost regularly.']
+        };
+        function RfCycle({ sel, onSel, play }) {
+            const W = 520, H = 330;
+            const [f, setF] = useState(0);
+            useEffect(() => { if (!play) return; let raf = 0, last = performance.now(); const t = (now) => { setF((x) => (x + (now - last) / 9000) % 1); last = now; raf = requestAnimationFrame(t); }; raf = requestAnimationFrame(t); return () => cancelAnimationFrame(raf); }, [play]);
+            // loop path: compressor (bottom right) -> condenser (top right) -> receiver -> drier -> solenoid -> TEV (top left) -> evaporator (left) -> back
+            const P = [[430, 260], [430, 70], [330, 50], [250, 50], [170, 50], [90, 50], [60, 120], [60, 230], [170, 290], [300, 290], [430, 260]];
+            const seg = []; let tot = 0; for (let i = 0; i < P.length - 1; i++) { const d = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); seg.push(d); tot += d; }
+            const at = (fr) => { let d = fr * tot; for (let i = 0; i < seg.length; i++) { if (d <= seg[i]) { const t = d / seg[i]; return [P[i][0] + (P[i + 1][0] - P[i][0]) * t, P[i][1] + (P[i + 1][1] - P[i][1]) * t, i]; } d -= seg[i]; } return [P[0][0], P[0][1], 0]; };
+            const colOf = (i) => (i === 0 ? EL_COL.ref1 : i <= 4 ? EL_COL.ref2 : i <= 7 ? EL_COL.ref3 : EL_COL.ref4);
+            const dots = Array.from({ length: 22 }, (_, k) => at((f + k / 22) % 1));
+            const box = (id, x, y, w, h, lbl) => <g key={id} className={'el-node' + (sel === id ? ' on' : '')} onClick={() => onSel(id)} style={{ cursor: 'pointer' }} role="button" tabIndex={0} aria-label={RF_PARTS[id][0]} onKeyDown={(e) => { if (e.key === 'Enter') onSel(id); }}><rect x={x} y={y} width={w} height={h} rx="10" className="el-sh tank" /><text x={x + w / 2} y={y + h / 2 + 4} textAnchor="middle" className="el-st">{lbl}</text></g>;
+            return (
+                <svg className="rf-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Vapour compression refrigeration cycle">
+                    <path d={'M' + P.map((p) => p.join(' ')).join(' L')} className="rf-loop" />
+                    {P.slice(0, -1).map((p, i) => <line key={i} x1={p[0]} y1={p[1]} x2={P[i + 1][0]} y2={P[i + 1][1]} stroke={colOf(i)} strokeWidth="5" strokeLinecap="round" opacity=".35" />)}
+                    {dots.map(([x, y, i], k) => <circle key={k} cx={x} cy={y} r="4.5" fill={colOf(i)} />)}
+                    {box('comp', 380, 240, 100, 46, 'Compressor')}{box('cond', 390, 90, 90, 120, 'Condenser')}{box('rec', 300, 30, 64, 40, 'Receiver')}{box('drier', 218, 30, 66, 40, 'Drier')}{box('sol', 140, 30, 62, 40, 'Solenoid')}{box('tev', 60, 30, 64, 40, 'TEV')}{box('evap', 20, 110, 90, 130, 'Evaporator')}
+                    <text x="250" y="160" textAnchor="middle" className="el-t xs">High pressure side: top and right</text>
+                    <text x="250" y="176" textAnchor="middle" className="el-t xs">Low pressure side: left and bottom</text>
+                    <g transform="translate(160 205)"><circle r="5" fill={EL_COL.ref1} /><text x="10" y="4" className="el-t xs">Hot gas</text><circle cx="80" r="5" fill={EL_COL.ref2} /><text x="90" y="4" className="el-t xs">Liquid</text><circle cx="148" r="5" fill={EL_COL.ref3} /><text x="158" y="4" className="el-t xs">Cold mix</text><circle cy="20" r="5" fill={EL_COL.ref4} /><text x="10" y="24" className="el-t xs">Low pressure vapour</text></g>
+                </svg>
+            );
+        }
+        function RfPH({ te, tc }) {
+            // schematic P-h diagram (log P) with the cycle drawn from the evaporating and condensing temperatures
+            const W = 300, H = 220, pl = 36, pb = 24;
+            const lp = (p) => Math.log(p), pmin = lp(0.4), pmax = lp(25);
+            const Y = (p) => 10 + (1 - (lp(p) - pmin) / (pmax - pmin)) * (H - 10 - pb);
+            const dome = Array.from({ length: 41 }, (_, i) => { const t = -40 + i * 2.5; const p = rfP(t); const w = Math.sqrt(Math.max(0, 1 - ((t + 40) / 101.1) ** 1.6)); return [p, w]; });
+            const X = (h) => pl + h * (W - pl - 10);
+            const left = dome.map(([p, w]) => [X(0.45 - 0.33 * w), Y(p)]), right = dome.map(([p, w]) => [X(0.45 + 0.3 * w), Y(p)]).reverse();
+            const pe = rfP(te), pc = rfP(tc);
+            if (!isFinite(pe) || !isFinite(pc)) return null;
+            const we = Math.sqrt(Math.max(0, 1 - ((te + 40) / 101.1) ** 1.6)), wc = Math.sqrt(Math.max(0, 1 - ((tc + 40) / 101.1) ** 1.6));
+            const h1 = 0.45 + 0.3 * we + 0.03, h2 = h1 + 0.13, h3 = 0.45 - 0.33 * wc - 0.02;
+            const c = [[X(h1), Y(pe)], [X(h2), Y(pc)], [X(h3), Y(pc)], [X(h3), Y(pe)]];
+            return (
+                <svg className="rf-ph" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Pressure enthalpy diagram">
+                    <path d={'M' + [...left, ...right].map((p) => p.join(' ')).join(' L')} className="rf-dome" />
+                    <path d={'M' + c.map((p) => p.join(' ')).join(' L') + ' Z'} className="rf-cyc" />
+                    {[['1', c[0]], ['2', c[1]], ['3', c[2]], ['4', c[3]]].map(([l, [x, y]]) => <g key={l}><circle cx={x} cy={y} r="4" className="rf-pt" /><text x={x + 6} y={y - 6} className="el-t xs">{l}</text></g>)}
+                    <text x={pl} y={H - 6} className="el-t xs">Enthalpy</text><text x="4" y="16" className="el-t xs">log p</text>
+                    <text x={c[2][0] - 6} y={Y(pc) + 4} textAnchor="end" className="el-t xs">{pc.toFixed(1)} bar</text><text x={c[3][0] - 6} y={Y(pe) + 4} textAnchor="end" className="el-t xs">{pe.toFixed(2)} bar</text>
+                </svg>
+            );
+        }
+        const RF_QUIZ = [
+            ['In the vapour compression cycle, heat is taken from the cold room in the', 'Evaporator', ['Condenser', 'Receiver', 'Compressor']],
+            ['Bubbles in the liquid line sight glass usually mean', 'Low refrigerant charge or a blocked drier', ['Too much oil', 'High superheat is normal', 'The compressor is off']],
+            ['The thermostatic expansion valve controls', 'Superheat at the evaporator outlet', ['Condenser pressure', 'Room humidity', 'Compressor speed']],
+            ['High condensing (head) pressure can be caused by', 'Fouled condenser tubes or warm sea water', ['A dry evaporator', 'Low charge', 'An open solenoid']],
+            ['Liquid returning to the compressor is called', 'Liquid slugging (flood back)', ['Superheating', 'Short cycling', 'Pump down']],
+            ['Ice building up on the evaporator coil', 'Reduces cooling and needs defrosting', ['Improves cooling', 'Raises head pressure only', 'Has no effect']],
+            ['R-134a evaporating at about -26°C has a pressure of about', '1 bar absolute', ['10 bar absolute', '0.1 bar absolute', '5 bar absolute']]
+        ];
+        function RefrigTab() {
+            const [s, , set] = useErStore(RF_KEY, RF_DEF);
+            const room = pn(s.room), sw = pn(s.sw);
+            const te = isFinite(room) ? room - (room < 0 ? 10 : 8) : NaN, tc = isFinite(sw) ? sw + 12 : NaN;
+            const pe = rfP(te), pc = rfP(tc);
+            const [play, setPlay] = useState(!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
+            const part = RF_PARTS[s.sel];
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">Refrigeration</h2>
+                    <ErTabs tabs={[['cycle', 'Refrigeration cycle'], ['faults', 'Faults'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'cycle' && <div className="el-grid wide">
+                        <div className="card cx-card"><RfCycle sel={s.sel} onSel={set('sel')} play={play} /><div className="cx-btns"><button type="button" className="btn-ghost" onClick={() => setPlay(!play)}>{play ? '❚❚ Pause' : '▶ Play'}</button></div>
+                            {part ? <><div className="card-title">{part[0]}</div><p className="cr-p">{part[1]}</p></> : <p className="cr-p">Tap a part to see what it does.</p>}</div>
+                        <div className="card cx-card">
+                            <div className="cx-row"><ErSel label="Room" value={s.room} onChange={set('room')} opts={[['-18', 'Meat / fish room, -18°C'], ['-25', 'Deep freeze, -25°C'], ['4', 'Vegetable room, +4°C'], ['10', 'Air conditioning, +10°C coil']]} /><CxField label="Sea water temperature (°C)" value={s.sw} onChange={set('sw')} /></div>
+                            <div className="cx-grid"><CxOut l="Evaporating" v={cxF(te, 0)} u="°C" sub={isFinite(pe) ? pe.toFixed(2) + ' bar abs · ' + (pe - 1.013).toFixed(2) + ' bar g' : ''} /><CxOut l="Condensing" v={cxF(tc, 0)} u="°C" sub={isFinite(pc) ? pc.toFixed(1) + ' bar abs · ' + (pc - 1.013).toFixed(1) + ' bar g' : ''} hi /><CxOut l="Pressure ratio" v={isFinite(pe) && isFinite(pc) ? (pc / pe).toFixed(1) : '-'} sub="Higher ratio: less capacity, hotter discharge" /></div>
+                            <RfPH te={te} tc={tc} />
+                            <ol className="cr-ol"><li>1 to 2: compression (vapour to hot high pressure gas)</li><li>2 to 3: condensing (heat to sea water)</li><li>3 to 4: expansion through the TEV</li><li>4 to 1: evaporation (heat taken from the room)</li></ol>
+                            <div className="cx-hint">R-134a saturation pressures; evaporating about 10 K below the room and condensing about 12 K above sea water are typical rules of thumb. Many ships now use R-404A, R-407C or newer low-GWP gases with different pressures: check the plant's own tables.</div>
+                        </div>
+                    </div>}
+                    {s.view === 'faults' && <div className="card cx-card"><table className="bw-steps er-pt"><thead><tr><th>Symptom</th><th>Likely causes</th><th>Action</th></tr></thead><tbody>
+                        {[['Room not cold, low suction pressure', 'Low charge (bubbles in sight glass), blocked drier, TEV bulb lost charge, iced coil', 'Leak test, recharge, change drier, defrost'], ['High head pressure', 'Fouled condenser, warm or low sea water flow, air (non-condensables) in the system, overcharge', 'Clean condenser, check SW pump and valves, purge air'], ['Compressor short cycling', 'Low charge, LP switch set too close, solenoid leaking, dirty evaporator', 'Check settings and charge'], ['Liquid flood back (frosted suction, noisy compressor)', 'TEV stuck open or superheat too low, fan stopped on the evaporator', 'Adjust or replace TEV, check fan'], ['High discharge temperature', 'High superheat, high pressure ratio, low charge', 'Check charge and condenser'], ['Oil level falling in compressor', 'Oil trapped in the evaporator, short cycling, leaks', 'Check oil return, defrost, find the leak']].map((r) => <tr key={r[0]}><td><b>{r[0]}</b></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}
+                    </tbody></table><div className="cx-hint">Refrigerant handling: record charges and leaks in the ODS / refrigerant record book (MARPOL Annex VI). Never vent refrigerant; use certified recovery equipment and PPE.</div></div>}
+                    {s.view === 'quiz' && <LnQuiz title="Refrigeration quiz" make={() => { const x = RF_QUIZ[crRnd(RF_QUIZ.length)]; return { q: x[0], opts: crShuffle([x[1], ...x[2]]), ans: x[1] }; }} />}
+                </div>
+            );
+        }
+
+        // ===== Steering gear =====
+        const SG2_KEY = 'tfm_el_steer_v1';
+        const SG2_DEF = () => ({ view: 'gear', pumps: 2, done: {}, t1: '', t2: '' });
+        function StGear({ ang, pumps, moving }) {
+            const W = 360, H = 300, c = 180, cy = 150;
+            const a = ang * AD, L = 90;
+            const tx = c + L * Math.sin(a), ty = cy - L * Math.cos(a); // tiller end (forward is up)
+            const shift = L * Math.sin(a); // rams move athwartships with the tiller end
+            return (
+                <svg className="st-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={'Four-ram steering gear, rudder ' + Math.abs(ang).toFixed(0) + '° ' + (ang >= 0 ? 'starboard' : 'port')}>
+                    {/* rams: two pairs, forward and aft of the stock */}
+                    {[cy - 70, cy + 70].map((ry, k) => <g key={k}>
+                        <rect x="20" y={ry - 16} width="90" height="32" rx="6" className={'st-cyl' + (moving && ang < 0 ? ' press' : '')} />
+                        <rect x={W - 110} y={ry - 16} width="90" height="32" rx="6" className={'st-cyl' + (moving && ang > 0 ? ' press' : '')} />
+                        <rect x={60 + shift} y={ry - 7} width={W - 120} height="14" rx="4" className="st-ram" />
+                    </g>)}
+                    {/* rudder stock, tiller and Rapson slide */}
+                    <line x1={c - L * 1.05 * Math.sin(a)} y1={cy + L * 1.05 * Math.cos(a)} x2={c + L * 1.05 * Math.sin(a)} y2={cy - L * 1.05 * Math.cos(a)} className="st-tiller" />
+                    <circle cx={c} cy={cy} r="18" className="st-stock" />
+                    <rect x={tx - 9} y={cy - 79} width="18" height="18" className="st-slide" /><rect x={c - L * Math.sin(a) - 9} y={cy + 61} width="18" height="18" className="st-slide" />
+                    {/* rudder seen below */}
+                    <g transform={`translate(${c} ${H - 26}) rotate(${-ang})`}><path d="M0 -6 L-5 0 L-3 30 L3 30 L5 0 Z" className="st-rud" transform="rotate(180)" /></g>
+                    <text x={c} y="18" textAnchor="middle" className="el-t xs">Forward</text>
+                    <text x="20" y={H - 8} className="el-t xs">{pumps} pump{pumps > 1 ? 's' : ''} running</text>
+                    <text x={W - 20} y={H - 8} textAnchor="end" className="el-t b">{Math.abs(ang).toFixed(1)}° {ang > 0.4 ? 'STBD' : ang < -0.4 ? 'PORT' : 'MID'}</text>
+                </svg>
+            );
+        }
+        const ST_CHECKS = ['Full movement of the rudder, both ways, with each power unit', 'Each power unit and its changeover (local and remote)', 'Steering from the bridge on each control system (follow-up and non-follow-up, autopilot)', 'Emergency power supply to the steering gear', 'Rudder angle indicators on the bridge and in the steering gear room agree with the actual rudder', 'Remote control system power failure alarms', 'Steering gear power unit failure alarms', 'Automatic isolating arrangements and other automatic equipment', 'Communication between bridge and steering gear room', 'Visual check of the gear and its connecting linkage'];
+        const ST_QUIZ = [
+            ['SOLAS: the main steering gear must turn the rudder from 35° on one side to 30° on the other in not more than', '28 seconds', ['60 seconds', '15 seconds', '45 seconds']],
+            ['The auxiliary steering gear must move the rudder from 15° one side to 15° the other in not more than', '60 seconds at half speed or 7 knots, whichever is greater', ['28 seconds at full speed', '30 seconds at any speed', '120 seconds stopped']],
+            ['Steering gear must be checked and tested', 'Within 12 hours before departure', ['Once a month only', 'After arrival', 'Every 24 hours at sea']],
+            ['Emergency steering drills must be held at least every', '3 months', ['Week', 'Year', '6 months']],
+            ['In a four-ram gear the Rapson slide', 'Converts the straight movement of the rams into turning of the tiller', ['Locks the rudder', 'Is the hydraulic pump', 'Shows the rudder angle']],
+            ['Non-follow-up steering means', 'The rudder moves while the tiller is held and stops when released', ['The rudder follows the wheel angle', 'The autopilot steers', 'Emergency steering only']]
+        ];
+        function SteerTab() {
+            const [s, setS, set] = useErStore(SG2_KEY, SG2_DEF);
+            const [ang, setAng] = useState(0); const [target, setTarget] = useState(0);
+            const [test, setTest] = useState(null); // { t0, phase }
+            const [res, setRes] = useState(null);
+            const rate = s.pumps === 2 ? 4.6 : 2.3; // deg/s typical
+            const angRef = useRef(0); angRef.current = ang;
+            useEffect(() => { let raf = 0, last = performance.now(); const tick = (now) => { const dt = (now - last) / 1000; last = now; setAng((a) => { const d = target - a; if (Math.abs(d) < 0.05) return target; return a + Math.sign(d) * Math.min(Math.abs(d), rate * dt); }); raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf); }, [target, rate]);
+            useEffect(() => { if (!test) return; if (test.phase === 'go' && ang >= 30) { const t = (performance.now() - test.t0) / 1000; setRes(t); setTest(null); } }, [ang, test]);
+            const runTest = () => { setRes(null); setTarget(-35); setTimeout(() => { setTest({ t0: performance.now(), phase: 'go' }); setTarget(35); }, Math.max(600, (angRef.current + 35) / rate * 1000 + 300)); };
+            const moving = Math.abs(target - ang) > 0.1;
+            const t1 = pn(s.t1), t2 = pn(s.t2);
+            const tog = (i) => setS((o) => ({ ...o, done: { ...(o.done || {}), [i]: !(o.done || {})[i] } }));
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">Steering Gear</h2>
+                    <ErTabs tabs={[['gear', 'How it works'], ['test', 'SOLAS tests'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'gear' && <div className="cx-two">
+                        <div className="card cx-card"><StGear ang={ang} pumps={s.pumps} moving={moving} />
+                            <div className="cx-btns" style={{ justifyContent: 'center' }}>{[[-35, 'Hard port'], [-20, 'Port 20'], [0, 'Midships'], [20, 'Stbd 20'], [35, 'Hard stbd']].map(([v, l]) => <button key=  {v} type="button" className={'btn-ghost' + (target === v ? ' on' : '')} onClick={() => setTarget(v)}>{l}</button>)}</div>
+                            <input type="range" min="-35" max="35" step="1" value={target} onChange={(e) => setTarget(+e.target.value)} className="cr-range" aria-label="Helm order" />
+                        </div>
+                        <div className="card cx-card">
+                            <ErTabs tabs={[['1', 'One pump'], ['2', 'Two pumps']]} value={String(s.pumps)} onChange={(v) => set('pumps')(+v)} />
+                            <ul className="cr-ul" style={{ marginTop: 10 }}>
+                                <li>An electro-hydraulic four-ram gear: two pumps (power units) push oil into opposite rams; the rams slide the Rapson slide and turn the tiller on the rudder stock.</li>
+                                <li>Two power units give double the rudder speed in many designs; with one failed the gear still works at half speed.</li>
+                                <li>Follow-up: the rudder goes to the angle set on the wheel. Non-follow-up: the rudder moves while the tiller is held over.</li>
+                                <li>Rotary vane gears do the same job with vanes inside a housing on the stock: compact, but needing good seals.</li>
+                                <li>Emergency steering: from the steering gear room by local control, with the bridge giving orders by sound powered phone and a gyro repeater in view.</li>
+                            </ul>
+                        </div>
+                    </div>}
+                    {s.view === 'test' && <div className="cx-two">
+                        <div className="card cx-card">
+                            <div className="card-title">Timing test: 35° one side to 30° the other</div>
+                            <StGear ang={ang} pumps={s.pumps} moving={moving} />
+                            <div className="cx-btns" style={{ justifyContent: 'center' }}><ErTabs tabs={[['1', 'One pump'], ['2', 'Two pumps']]} value={String(s.pumps)} onChange={(v) => set('pumps')(+v)} /><button type="button" className="btn btn-primary" style={{ marginTop: 0 }} onClick={runTest} disabled={!!test}>{test ? 'Timing…' : 'Run test'}</button></div>
+                            {res != null && <div className={'cx-status ' + (res <= 28 ? 'ok' : 'bad')}>{res.toFixed(1)} s from 35° port to 30° starboard: {res <= 28 ? 'within' : 'over'} the 28 s limit (simulated rate {rate}°/s).</div>}
+                            <div className="cx-row"><CxField label="Your measured time, 35° P to 30° S (s)" value={s.t1} onChange={set('t1')} /><CxField label="35° S to 30° P (s)" value={s.t2} onChange={set('t2')} /></div>
+                            {(isFinite(t1) || isFinite(t2)) && <div className={'cx-status ' + ([t1, t2].filter(isFinite).every((v) => v <= 28) ? 'ok' : 'bad')}>{[t1, t2].filter(isFinite).every((v) => v <= 28) ? 'Meets SOLAS II-1/29: 28 s or less.' : 'Over 28 s: report to the Chief Engineer and Master.'}</div>}
+                            <div className="cx-hint">SOLAS II-1/29: main gear at deepest seagoing draught and full ahead speed (trials may be done at other conditions as allowed). Auxiliary gear: 15° to 15° in 60 s at half speed or 7 knots, whichever is greater.</div>
+                        </div>
+                        <div className="card cx-card">
+                            <div className="card-title">Before departure (SOLAS V/26, within 12 hours)</div>
+                            {ST_CHECKS.map((c, i) => <label key={i} className="pp-item"><input type="checkbox" checked={!!(s.done || {})[i]} onChange={() => tog(i)} /><span>{c}</span></label>)}
+                            <div className="cx-btns"><button type="button" className="btn-ghost" onClick={() => set('done')({})}>Clear ticks</button></div>
+                            <div className="cx-hint">Also: emergency steering drills at least every 3 months, with direct control from the steering gear room and the communication procedure; record the tests and drills in the log book. Changeover procedures and block diagrams must be displayed on the bridge and in the steering gear room.</div>
+                        </div>
+                    </div>}
+                    {s.view === 'quiz' && <LnQuiz title="Steering gear quiz" make={() => { const x = ST_QUIZ[crRnd(ST_QUIZ.length)]; return { q: x[0], opts: crShuffle([x[1], ...x[2]]), ans: x[1] }; }} />}
+                </div>
+            );
+        }
+
+        // ===== Oily water separator and MARPOL Annex I =====
+        const OW_KEY = 'tfm_el_ows_v1';
+        const OW_DEF = () => ({ view: 'ows', ppm: '8', sel: '' });
+        const OW_SYS = { name: 'Oily water separator', legend: [['bilge', 'Bilge water'], ['oil', 'Separated oil'], ['clean', 'Clean water, 15 ppm or less']], nodes: [
+            ['wells', 'tank', 20, 40, 110, 52, 'Engine room\nbilge wells', 'Collect leaks and drains. Keep them low and clean; never pump them directly overboard.'],
+            ['bp', 'pump', 160, 44, 44, 44, 'Bilge pump', 'Transfers bilge water to the bilge holding tank.'],
+            ['bht', 'tank', 232, 36, 130, 60, 'Bilge water\nholding tank', 'Lets oil and water separate before the OWS. Drain the oil from the top to the sludge tank. Detergents and emulsions upset the separator: keep them out.'],
+            ['op', 'pump', 392, 44, 44, 44, 'OWS feed pump', 'Low shear (screw or piston) pump so it does not emulsify the oil.'],
+            ['ows', 'sep', 470, 36, 130, 60, 'Separator\n(gravity + coalescer)', 'First stage: gravity and plates. Second stage: coalescer filters join small droplets. Separated oil collects at the top and is drained automatically.'],
+            ['mon', 'filter', 630, 46, 110, 40, '15 ppm\nmonitor', 'Oil content meter with alarm. Above 15 ppm it triggers the automatic stopping device (3-way valve). Must be type approved and tamper proof; calibrated as required.'],
+            ['v3', 'valve', 670, 170, 30, 26, '3-way valve', 'Automatic stopping device: sends water overboard only when the monitor reads 15 ppm or less; otherwise back to the bilge tank.'],
+            ['ob', 'sea', 600, 290, 140, 48, 'Overboard', 'Only when all the Regulation 15 conditions are met and recorded in the Oil Record Book Part I (code D).'],
+            ['sl', 'tank', 380, 280, 150, 60, 'Oily residue\n(sludge) tank', 'Receives oil from the OWS, purifiers and leak trays. Disposal: shore reception, incinerator, or boiler where approved; record in ORB (code C).'],
+            ['inc', 'eng', 140, 282, 150, 56, 'Incinerator or\nshore reception', 'Sludge burned in an approved incinerator (not in port or special areas where prohibited) or landed ashore with a receipt.']
+        ], links: [['wells', 'bp', 'bilge'], ['bp', 'bht', 'bilge'], ['bht', 'op', 'bilge'], ['op', 'ows', 'bilge'], ['ows', 'mon', 'clean'], ['mon', 'v3', 'clean'], ['v3', 'ob', 'clean'], ['v3', 'bht', 'bilge', true, [[670, 183], [300, 183], [300, 96]]], ['ows', 'sl', 'oil', false, [[520, 96], [520, 240], [455, 240], [455, 280]]], ['sl', 'inc', 'oil']] };
+        const OW_QUIZ = [
+            ['The maximum oil content for machinery space bilge discharge outside special areas is', '15 ppm', ['100 ppm', '5 ppm', '50 ppm']],
+            ['A machinery space discharge (not from cargo areas) is allowed only when the ship is', 'Proceeding en route', ['At anchor', 'Alongside', 'Within 3 NM of land always']],
+            ['If the oil content meter reads above 15 ppm, the automatic stopping device', 'Stops overboard discharge and returns water to the bilge tank', ['Sounds an alarm only', 'Dilutes the water', 'Stops the main engine']],
+            ['Sludge burned in the incinerator is recorded in ORB Part I under code', 'C', ['D', 'A', 'H']],
+            ['Pumping bilge water overboard through the OWS is recorded under code', 'D', ['C', 'E', 'I']],
+            ['Detergents in the bilges are a problem because they', 'Make emulsions the OWS cannot separate', ['Raise the flash point', 'Damage the bilge pump', 'Clean the coalescer']],
+            ['A "magic pipe" bypassing the OWS is', 'Illegal; it leads to heavy fines and prosecution of crew and company', ['Allowed in emergencies without record', 'Allowed beyond 50 NM', 'Allowed in special areas']]
+        ];
+        function OwsTab() {
+            const [s, , set] = useErStore(OW_KEY, OW_DEF);
+            const ppm = pn(s.ppm); const over = isFinite(ppm) && ppm > 15;
+            const node = OW_SYS.nodes.find((n) => n[0] === s.sel);
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">OWS and MARPOL Annex I</h2>
+                    <ErTabs tabs={[['ows', 'Oily water separator'], ['rules', 'Discharge rules'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'ows' && <div className="el-grid wide">
+                        <div className="card cx-card"><ElSchem sys={OW_SYS} sel={s.sel} onSel={set('sel')} blocked={over ? { 'v3>ob': 1 } : { 'v3>bht': 1 }} />
+                            <label className="input-label">Oil content at the monitor: <b>{isFinite(ppm) ? ppm : '-'} ppm</b></label>
+                            <input type="range" min="0" max="40" step="1" value={isFinite(ppm) ? ppm : 0} onChange={(e) => set('ppm')(e.target.value)} className="cr-range" aria-label="Oil content in ppm" />
+                            <div className={'cx-status ' + (over ? 'bad' : 'ok')}>{over ? 'Above 15 ppm: alarm, 3-way valve returns the water to the bilge holding tank.' : '15 ppm or less: water may go overboard if all other conditions are met.'}</div>
+                        </div>
+                        <div className="card cx-card">{node ? <><div className="card-title">{node[6].replace('\n', ' ')}</div><p className="cr-p">{node[7]}</p></> : <><div className="card-title">{OW_SYS.name}</div><p className="cr-p">Tap a part for details. Move the slider to see the automatic stopping device work.</p></>}
+                            <div className="el-key">{OW_SYS.legend.map(([k, l]) => <span key={k}><i style={{ background: EL_COL[k] }} />{l}</span>)}</div></div>
+                    </div>}
+                    {s.view === 'rules' && <div className="cx-two">
+                        <div className="card cx-card"><div className="card-title">Regulation 15: machinery spaces, all ships</div><ol className="cr-ol">
+                            <li>The ship is proceeding en route.</li><li>The oily mixture is processed through oil filtering equipment meeting Regulation 14.</li><li>The oil content of the effluent without dilution does not exceed 15 ppm.</li><li>For oil tankers, the mixture does not come from cargo pump room bilges and is not mixed with oil cargo residues.</li><li>In special areas (Mediterranean, Baltic, Black Sea, Red Sea, Gulfs area, Gulf of Aden, Antarctic, North West European waters, Oman area of the Arabian Sea, Southern South African waters): the same conditions apply, and the equipment must have the 15 ppm alarm and automatic stopping device (required for ships of 400 GT and over everywhere).</li>
+                            <li>Antarctic area: any discharge of oil or oily mixture is prohibited.</li></ol></div>
+                        <div className="card cx-card"><div className="card-title">Record and evidence</div><ul className="cr-ul"><li>ORB Part I: code D for bilge water discharged through the OWS (or to shore); code C for collection and disposal of oil residues (sludge); code E for automatic discharge of bilge water; code I for additional operational procedures and general remarks. Use the ORB Entry Maker tool for the wording.</li><li>Keep the IOPP certificate and supplement, the OWS type approval and the 15 ppm meter calibration certificate on board.</li><li>Never connect hoses or pipes that bypass the OWS. Port State Control checks sludge and bilge capacities against ORB entries, flanges and paint marks.</li><li>Ships of 400 GT and over must have holding tanks for bilge water and sludge; garbage and oil reception receipts kept with the ORB.</li></ul></div>
+                    </div>}
+                    {s.view === 'quiz' && <LnQuiz title="OWS and MARPOL quiz" make={() => { const x = OW_QUIZ[crRnd(OW_QUIZ.length)]; return { q: x[0], opts: crShuffle([x[1], ...x[2]]), ans: x[1] }; }} />}
+                </div>
+            );
+        }
+
         // =====================================================================
         // ===== Bridge tools =====
         // =====================================================================
@@ -12519,8 +13371,9 @@ const Proof = (function () {
             );
         }
 
-        const APP_VERSION = '3.12.0';
+        const APP_VERSION = '3.13.0';
         const WHATS_NEW = [
+            ['3.13.0', ['Engine Room split into Tools and Learn', 'New Learn topics with animations: Diesel Engines (2-stroke and 4-stroke cylinder, timing circle and indicator diagram moving together), Engine Systems (fuel oil, lube oil, central cooling and starting air flow diagrams, tap any part), Purifiers (bowl and gravity disc choice), Refrigeration (cycle and P-h diagram), Steering Gear (four-ram gear, 28 s timing test, pre-departure checks), OWS and MARPOL Annex I, Propeller and Slip (slip calculator and transverse thrust)', 'Every topic has a quiz']],
             ['3.12.0', ['BWE Planner: several stage plans side by side. New plan as a copy, BWMP sequence, Plan 1 or blank; rename, delete, switch; Compare plans page (pump time, lightest point, lowest drafts, highest SF and BM, CHECK stages, tanks at final) with the best in green; Excel carries a Compare plans sheet; backup keeps all plans']],
             ['3.11.1', ['BWE Planner: Backup file and Restore file buttons; Excel export in colour with formulas: Stage Plan with checks, Before-After for every stage, Tanks with initial in blue and final in green, Levels, Settings']],
             ['3.11.0', ['Ship\'s Office: BWE Planner. Ballast exchange stage plan on the BWMP sequence (steps 1 to 10) with the 29-Nov condition and planned final preloaded, up to 6 tanks per stage, run-stage card for the watch, tank levels after every stage, drafts, SF, BM, GM, propeller immersion and bridge visibility checks, Excel export']],
@@ -12589,7 +13442,14 @@ const Proof = (function () {
             { key: 'signals', label: 'Signals', c: '#ca8a04', cd: '#fde047' },
             { key: 'passage', label: 'Passage Planning', c: '#7c3aed', cd: '#c4b5fd' },
             { key: 'radar', label: 'Radar & ARPA', c: '#15803d', cd: '#86efac' },
-            { key: 'bwp', label: 'BWE Planner', c: '#0f766e', cd: '#5eead4' }
+            { key: 'bwp', label: 'BWE Planner', c: '#0f766e', cd: '#5eead4' },
+            { key: 'edsl', label: 'Diesel Engines', c: '#c2410c', cd: '#fdba74' },
+            { key: 'esys', label: 'Engine Systems', c: '#a16207', cd: '#fde047' },
+            { key: 'epur', label: 'Purifiers', c: '#7c3aed', cd: '#c4b5fd' },
+            { key: 'eref', label: 'Refrigeration', c: '#0284c7', cd: '#7dd3fc' },
+            { key: 'estg', label: 'Steering Gear', c: '#0f766e', cd: '#5eead4' },
+            { key: 'eows', label: 'OWS & MARPOL I', c: '#15803d', cd: '#86efac' },
+            { key: 'eprop', label: 'Propeller & Slip', c: '#b45309', cd: '#fcd34d' }
         ];
         const TAB_GROUPS = [
             { name: 'Voyage', icon: 'g0', keys: ['rob', 'eta', 'speed', 'time', 'load'] },
@@ -12600,7 +13460,9 @@ const Proof = (function () {
                 { id: 'wx', name: 'Weather', icon: 'met', c: '#65a30d', keys: ['met', 'storm'] },
                 { id: 'learn', name: 'Learn', icon: 'colreg', c: '#b91c1c', keys: ['colreg', 'buoy', 'signals', 'gmdss', 'ecdis', 'radar', 'passage', 'sar'] }] },
             { name: 'Cargo & Stability', short: 'Cargo', icon: 'g1', keys: ['vent', 'dwt', 'hydro', 'bwe', 'calc'] },
-            { name: 'Engine Room', short: 'Engine', icon: 'gE', keys: ['orb', 'fco', 'bunk', 'perf', 'ecalc'] },
+            { name: 'Engine Room', short: 'Engine', icon: 'gE', keys: ['orb', 'fco', 'bunk', 'perf', 'ecalc', 'edsl', 'esys', 'epur', 'eref', 'estg', 'eows', 'eprop'], clusters: [
+                { id: 'etools', name: 'Tools', icon: 'perf', c: '#c2410c', keys: ['orb', 'fco', 'bunk', 'perf', 'ecalc'] },
+                { id: 'elearn', name: 'Learn', icon: 'edsl', c: '#7c3aed', keys: ['edsl', 'esys', 'epur', 'eref', 'estg', 'eows', 'eprop'] }] },
             { name: "Ship's Office", short: 'Office', icon: 'g2', keys: ['bwp', 'ot', 'garbage', 'conv'] },
             { name: 'Personal', icon: 'g3', keys: ['budget', 'nre', 'media', 'proof'] }
         ];
@@ -12623,6 +13485,13 @@ const Proof = (function () {
             colreg: 'Lights, shapes, sound signals, situations, quiz',
             buoy: 'IALA lateral, cardinal and other marks, quiz',
             sar: 'Man overboard turns, search patterns, actions',
+            edsl: '2-stroke and 4-stroke animated, timing, P-V diagram',
+            esys: 'Fuel, lube oil, cooling and starting air flow diagrams',
+            epur: 'Purifier bowl, gravity disc choice, clarifier, faults',
+            eref: 'Refrigeration cycle animation, P-h diagram, faults',
+            estg: 'Four-ram gear, 28 s timing test, SOLAS checks',
+            eows: 'OWS flow, 15 ppm monitor, Regulation 15, ORB codes',
+            eprop: 'Pitch and slip, transverse thrust, CPP',
             gmdss: 'Sea areas, equipment, frequencies, distress, NAVTEX',
             ecdis: 'Safety contour, CATZOC, ENC cells, display, alarms',
             signals: 'Code flags, Morse, phonetic alphabet, quiz',
@@ -12669,6 +13538,13 @@ const Proof = (function () {
             radar: 'radar arpa relative true vectors sea stabilised ground stabilised trails cpa tcpa x band s band false echoes side lobe multiple echoes second trace trial manoeuvre target swap',
             colreg: 'colregs collision regulations rules of the road lights shapes day shapes navigation lights masthead sidelight stern light sound signals fog signals whistle restricted visibility head on crossing overtaking give way stand on quiz nuc ram cbd fishing trawler towing pilot anchor aground',
             buoy: 'iala buoyage buoys marks lateral cardinal isolated danger safe water special mark emergency wreck region a region b topmark light characteristics quiz',
+            edsl: 'diesel engine two stroke four stroke 2-stroke 4-stroke crosshead trunk piston uniflow scavenge timing diagram valve timing indicator diagram pv cycle compression injection learn',
+            esys: 'engine systems fuel oil system lube oil lubricating cooling central cooling jacket ht lt sea water starting air compressor receiver booster viscometer mixing tank cylinder oil learn',
+            epur: 'purifier separator clarifier gravity disc dam ring interface seal water sludge discharge centrifuge alcap learn',
+            eref: 'refrigeration reefer provision plant compressor condenser evaporator tev expansion valve r134a ph diagram superheat ac learn',
+            estg: 'steering gear rapson slide ram rotary vane solas 28 seconds 35 30 emergency steering drill test before departure learn',
+            eows: 'ows oily water separator 15 ppm bilge marpol annex i regulation 15 special area oil record book sludge magic pipe learn',
+            eprop: 'propeller pitch slip apparent slip engine speed transverse thrust paddle wheel cpp controllable pitch right hand learn',
             sar: 'sar search and rescue iamsar man overboard mob williamson turn anderson scharnow expanding square sector search parallel track creeping line distress',
             met: 'meteorology weather true wind apparent wind beaufort sea state douglas barometer pressure tendency msl dew point humidity fog icing depression front warm cold occlusion anticyclone isobars waves fetch swell sea difference swell code douglas classification currents ocean gulf stream kuroshio agulhas somali monsoon ekman upwelling set drift course to steer encounter period synchronous parametric rolling cloud cirrus cumulonimbus visibility',
             cerr: 'compass error gyro error deviation variation azimuth amplitude sun moon star polaris planet venus jupiter almanac gha dec sha aries sunrise sunset twilight meridian passage night sky chart celestial',
@@ -12728,6 +13604,13 @@ const Proof = (function () {
             signals: <><path d="M5 21V3" /><path d="M5 4h13l-3 4 3 4H5" /></>,
             passage: <><circle cx="6" cy="18" r="2" /><circle cx="18" cy="6" r="2" /><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5" /></>,
             radar: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><path d="M12 12l6-6" /><circle cx="15.5" cy="15" r="1" /></>,
+            edsl: <><rect x="8" y="3" width="8" height="5" rx="1" /><path d="M7 8h10v7H7z" /><path d="M12 15v3" /><circle cx="12" cy="19.5" r="2" /></>,
+            esys: <><circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="18" r="2.5" /><rect x="15" y="3.5" width="6" height="5" rx="1" /><path d="M8.5 6H15M18 8.5v7M6 8.5V18h9.5" /></>,
+            epur: <><path d="M5 6h14l-3 12H8z" /><path d="M12 2v4M9 10l3 3 3-3" /></>,
+            eref: <><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11" /><path d="M9 3.5l3 2 3-2M9 20.5l3-2 3 2" /></>,
+            estg: <><circle cx="12" cy="12" r="3" /><path d="M12 9V3M3 6h7M14 6h7M3 18h7M14 18h7M12 15v6" /></>,
+            eows: <><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" /><path d="M9 15h6" /></>,
+            eprop: <><circle cx="12" cy="12" r="2" /><path d="M12 10c-1-4 0-7 2-8 1 2 0 5-2 8zM14 12.5c4 .5 6 2.5 6 4.5-2 0-4.5-1.5-6-4.5zM10 13c-2.5 3-5 4-7 3.5 .5-2 3-3.5 7-3.5z" /></>,
             sar: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.5" /><path d="M6.3 6.3l3.2 3.2M17.7 6.3l-3.2 3.2M6.3 17.7l3.2-3.2M17.7 17.7l-3.2-3.2" /></>,
             cerr: <><circle cx="12" cy="12" r="9" /><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21" /><path d="m12 7.5 1.6 4.5-1.6 4.5-1.6-4.5z" /></>,
             gE: <><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></>,
@@ -13799,6 +14682,13 @@ const Proof = (function () {
                             {activeTab === 39 && <PassageTab />}
                             {activeTab === 40 && <RadarTab />}
                             {activeTab === 41 && <BwpTab />}
+                            {activeTab === 42 && <DieselTab />}
+                            {activeTab === 43 && <SystemsTab />}
+                            {activeTab === 44 && <PurifierTab />}
+                            {activeTab === 45 && <RefrigTab />}
+                            {activeTab === 46 && <SteerTab />}
+                            {activeTab === 47 && <OwsTab />}
+                            {activeTab === 48 && <PropTab />}
                         </div>
                     </div>
                     </main>
