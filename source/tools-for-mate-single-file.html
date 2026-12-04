@@ -1837,6 +1837,73 @@
         .pr-pitch { width: 100%; max-width: 320px; display: block; margin: 8px auto 0; color: var(--text-2); }
         .pr-helix { fill: none; stroke: #b45309; stroke-width: 2.5; } .pr-dim { stroke: var(--text-2); stroke-width: 1.5; }
         @media (prefers-reduced-motion: reduce) { .el-flow, .el-spray, .el-airflow, .el-exflow, .pu-in, .pu-oilout, .pu-wout, .pu-discs.spin { animation: none; } }
+        /* ===== Bridge Learn 2 ===== */
+        .bl-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, 1fr); gap: 14px; align-items: start; }
+        @media (max-width: 900px) { .bl-grid { grid-template-columns: minmax(0, 1fr); } }
+        .bl-stage { padding: 10px; background: linear-gradient(160deg, var(--surface), var(--surface-2)); }
+        .bl-stage.dark { background: linear-gradient(160deg, #0f2540, #0a1628); }
+        .bl-stage.dark .bl-legrow, .bl-stage.dark .bl-cap { color: #cbd5e1; }
+        .bl-svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+        .bl-rose { width: 100%; max-width: 320px; display: block; margin: 0 auto; }
+        .bl-polar { width: 100%; max-width: 360px; display: block; margin: 0 auto; }
+        .bl-dev { width: 100%; display: block; margin: 8px 0; cursor: crosshair; }
+        .bl-t { fill: var(--text-2); font-size: 11px; font-family: var(--font); } .bl-t.xs { font-size: 10px; } .bl-t.sm { font-size: 12px; } .bl-t.b { font-weight: 700; } .bl-t.w { fill: #f1f5f9; }
+        .bl-t.tn { fill: #f8fafc; } .bl-t.mn { fill: #38bdf8; } .bl-t.cn { fill: #fbbf24; }
+        .bl-rip { fill: none; stroke: rgba(255, 255, 255, .07); stroke-width: 1.5; }
+        .bl-ripl { animation: blRip 6s linear infinite; } @keyframes blRip { to { transform: translateX(-60px); } }
+        .bl-hull { fill: #e2e8f0; stroke: #0f172a; stroke-width: 1.2; }
+        .bl-ship.b .bl-hull { fill: #fde68a; }
+        .bl-hatch { fill: #b91c1c; opacity: .85; } .bl-ship.b .bl-hatch { fill: #1d4ed8; }
+        .bl-house { fill: #f8fafc; stroke: #334155; stroke-width: .8; }
+        .bl-trail { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        .bl-trail.bw { stroke: #fbbf24; } .bl-trail.st { stroke: #60a5fa; stroke-dasharray: 5 4; } .bl-trail.pv { stroke: rgba(244, 114, 182, .7); stroke-width: 1.5; }
+        .bl-pp { fill: #f472b6; stroke: #fff; stroke-width: 1.5; }
+        .bl-pp-ring { fill: none; stroke: #f472b6; stroke-width: 2; animation: blPulse 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        .bl-pp-ring.dk { stroke: var(--accent); }
+        @keyframes blPulse { from { opacity: 1; transform: scale(.6); } to { opacity: 0; transform: scale(1.6); } }
+        .bl-vec { stroke: #fbbf24; stroke-width: 3; stroke-linecap: round; } .bl-vec.w { stroke: #fff; } .bl-vec.r { stroke: #f87171; } .bl-vec.b { stroke: #60a5fa; } .bl-vec.g { stroke: #4ade80; } .bl-vec.big { stroke-width: 4; }
+        .bl-legbox { fill: rgba(2, 6, 23, .55); }
+        .bl-dash { stroke: rgba(255, 255, 255, .35); stroke-width: 1.5; stroke-dasharray: 6 6; }
+        .bl-tc { fill: none; stroke: #fbbf24; stroke-width: 2.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+        .bl-dim { stroke: #fbbf24; stroke-width: 1.5; } .bl-dim.g { stroke: #4ade80; } .bl-dim.r { stroke: #f87171; }
+        .bl-flowln { stroke: rgba(255, 255, 255, .55); stroke-width: 1.5; stroke-dasharray: 14 18; animation: blFlow 1s linear infinite; fill: none; }
+        @keyframes blFlow { to { stroke-dashoffset: 32; } }
+        .bl-prof { fill: #334155; stroke: #0f172a; stroke-width: 1.5; } .bl-wl { stroke: #e0f2fe; stroke-width: 2; }
+        .bl-bank { fill: #a3a37a; stroke: #6b6b4b; stroke-width: 2; }
+        .bl-zone.hi { fill: rgba(239, 68, 68, .55); } .bl-zone.lo { fill: rgba(59, 130, 246, .6); }
+        .bl-cap { font-size: 13px; line-height: 1.5; color: var(--text-2); margin-top: 8px; min-height: 40px; }
+        .bl-keys { display: grid; gap: 8px; }
+        .bl-kp { display: grid; gap: 2px; padding: 9px 12px; border-radius: var(--r-sm); background: var(--surface-2); border-left: 3px solid var(--accent); }
+        .bl-kp b { font-size: 13.5px; } .bl-kp span { font-size: 13px; line-height: 1.45; color: var(--text-2); }
+        .bl-legrow { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--text-2); margin-top: 8px; }
+        .bl-legrow span { display: inline-flex; align-items: center; gap: 6px; } .bl-legrow i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+        .bl-legrow i.syn { background: rgba(239, 68, 68, .75); } .bl-legrow i.par { background: rgba(245, 158, 11, .75); } .bl-legrow i.surf { background: rgba(124, 58, 237, .75); } .bl-legrow i.me { background: var(--accent); border-radius: 50%; }
+        .bl-quay { fill: #94a3b8; } .bl-quayed { fill: #facc15; }
+        .bl-fender { fill: #1f2937; }
+        .bl-line { fill: none; stroke-width: 3; stroke-linecap: round; transition: stroke .3s; } .bl-line.on { stroke-width: 5; filter: drop-shadow(0 0 4px #fff); }
+        .bl-hit { fill: none; stroke: transparent; stroke-width: 14; }
+        .bl-bollard { fill: #334155; stroke: #0f172a; }
+        .bl-snap { stroke: #ef4444; stroke-width: 3; stroke-linecap: round; }
+        .bl-snapz { fill: rgba(239, 68, 68, .18); stroke: #ef4444; stroke-dasharray: 4 4; }
+        .bl-dial { fill: rgba(2, 6, 23, .45); stroke: rgba(255, 255, 255, .5); }
+        .bl-tick { stroke: #94a3b8; stroke-width: 1.2; }
+        .bl-rot { transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
+        .bl-rose .bl-hull { fill: #cbd5e1; }
+        .bl-hd { stroke: #f1f5f9; stroke-width: 1.5; stroke-dasharray: 3 3; }
+        .bl-n { stroke-width: 3; stroke-linecap: round; } .bl-n.tn, .bl-nd.tn { stroke: #f8fafc; fill: #f8fafc; } .bl-n.mn, .bl-nd.mn { stroke: #38bdf8; fill: #38bdf8; } .bl-n.cn, .bl-nd.cn { stroke: #fbbf24; fill: #fbbf24; }
+        .bl-ax { stroke: var(--text-2); } .bl-gl { stroke: var(--border); }
+        .bl-devl { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+        .bl-cdmvt { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0; }
+        .bl-cdmvt div { display: grid; justify-items: center; padding: 8px 4px; border-radius: var(--r-sm); background: var(--surface-2); text-align: center; }
+        .bl-cdmvt div.h { background: var(--accent-soft); }
+        .bl-cdmvt b { font-size: 20px; color: var(--accent); } .bl-cdmvt span { font-size: 11px; color: var(--muted); } .bl-cdmvt em { font-style: normal; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+        .bl-sect { fill: #e2e8f0; stroke: #0f172a; stroke-width: 2; } .bl-hatch2 { fill: #b91c1c; } .bl-cl { stroke: #64748b; stroke-dasharray: 4 4; }
+        .bl-wave { fill: rgba(14, 116, 144, .85); }
+        .bl-pbg { fill: var(--surface-2); stroke: var(--border); }
+        .bl-pgr { fill: none; stroke: var(--border); stroke-width: 1; }
+        .bl-pz.syn { fill: rgba(239, 68, 68, .55); } .bl-pz.par { fill: rgba(245, 158, 11, .55); } .bl-pz.surf { fill: rgba(124, 58, 237, .5); }
+        .bl-me { fill: var(--accent); stroke: #fff; stroke-width: 2; }
+        @media (prefers-reduced-motion: reduce) { .bl-ripl, .bl-flowln, .bl-pp-ring { animation: none; } .bl-rot { transition: none; } }
         .ce-sky { width: 100%; max-width: 460px; display: block; margin: 0 auto 8px; }
         .ce-sky .ce-card { fill: rgba(255,255,255,.75); font: 700 12px var(--font); }
         .ce-sky .ce-lbl { fill: rgba(255,255,255,.85); font: 500 9.5px var(--font); pointer-events: none; }
@@ -11709,6 +11776,580 @@ const Proof = (function () {
             );
         }
 
+        // ===== Bridge Learn 2: shared bits =====
+        const blReduce = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function useBlClock(on) {
+            const [t, setT] = useState(0);
+            useEffect(() => { if (!on) return; let raf = 0, last = performance.now(); const k = (n) => { const dt = Math.min(0.06, (n - last) / 1000); last = n; setT((x) => x + dt); raf = requestAnimationFrame(k); }; raf = requestAnimationFrame(k); return () => cancelAnimationFrame(raf); }, [on]);
+            return t;
+        }
+        function blShipD(L, B) {
+            const h = L / 2, b = B / 2;
+            return `M0 ${-h} C ${b * 0.9} ${-h + L * 0.08} ${b} ${-h + L * 0.2} ${b} ${-h + L * 0.3} L ${b} ${h - 5} Q ${b} ${h} ${b - 5} ${h} L ${-b + 5} ${h} Q ${-b} ${h} ${-b} ${h - 5} L ${-b} ${-h + L * 0.3} C ${-b} ${-h + L * 0.2} ${-b * 0.9} ${-h + L * 0.08} 0 ${-h} Z`;
+        }
+        function BlShip({ L = 120, B = 22, x = 0, y = 0, h = 0, tone = 'a', label }) {
+            return (
+                <g transform={`translate(${x} ${y}) rotate(${h})`} className={'bl-ship ' + tone}>
+                    <path d={blShipD(L, B)} className="bl-hull" />
+                    {Array.from({ length: 5 }, (_, i) => <rect key={i} x={-B / 2 + 4} y={-L / 2 + L * 0.2 + i * L * 0.12} width={B - 8} height={L * 0.09} rx="1.5" className="bl-hatch" />)}
+                    <rect x={-B / 2 + 2} y={L / 2 - L * 0.16} width={B - 4} height={L * 0.1} rx="2" className="bl-house" />
+                    {label && <text y={L / 2 + 14} textAnchor="middle" className="bl-t xs" transform={`rotate(${-h} 0 ${L / 2 + 10})`}>{label}</text>}
+                </g>
+            );
+        }
+        function BlSea({ W, H, id }) {
+            return <><defs><linearGradient id={'blSea' + id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0c4a6e" /><stop offset="1" stopColor="#075985" /></linearGradient><pattern id={'blRip' + id} width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 15 q15 -6 30 0 t30 0" className="bl-rip" /></pattern></defs>
+                <rect width={W} height={H} fill={`url(#blSea${id})`} rx="12" /><rect width={W} height={H} fill={`url(#blRip${id})`} rx="12" className="bl-ripl" /></>;
+        }
+        const BlArrDefs = () => <defs>{[['blA', '#fbbf24'], ['blAw', '#ffffff'], ['blAr', '#f87171'], ['blAg', '#4ade80'], ['blAb', '#60a5fa']].map(([id, c]) => <marker key={id} id={id} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill={c} /></marker>)}</defs>;
+        const blQuiz = (Q) => () => { const x = Q[crRnd(Q.length)]; return { q: x[0], opts: crShuffle([x[1], ...x[2]]), ans: x[1], exp: x[3] }; };
+        function BlKey({ items }) { return <div className="bl-keys">{items.map(([t, d], i) => <div key={i} className="bl-kp"><b>{t}</b><span>{d}</span></div>)}</div>; }
+
+        // ===== Ship Handling =====
+        const BLSH_KEY = 'tfm_bl_shand_v1';
+        const BLSH_DEF = () => ({ view: 'pivot', mode: 'ahead', rr: '2.2', L: '200', cb: '0.82', v: '10', T: '11', h: '13', conf: false, ukc: '1.3', imode: 'bank' });
+        function BlPivot({ mode, play }) {
+            const W = 520, H = 380, L = 120;
+            const t = useBlClock(play);
+            const cfg = { ahead: { p0: [170, 250], off: L / 4, v: 40, r: 18, max: 360 }, astern: { p0: [300, 150], off: -L / 4, v: -22, r: 10, max: 300 }, thruster: { p0: [260, 190], off: -L / 4, v: 0, r: 9, max: 360 } }[mode];
+            const per = cfg.max / cfg.r + 1.2, tt = t % per, ang = Math.min(cfg.max, tt * cfg.r);
+            // pivot follows a circle: position after turning ang degrees
+            const pos = (a) => { if (!cfg.v) return cfg.p0; const R = Math.abs(cfg.v) / (cfg.r * AD); const ar = a * AD; const sgn = cfg.v > 0 ? 1 : -1; return [cfg.p0[0] + sgn * R * (1 - Math.cos(ar)), cfg.p0[1] - sgn * R * Math.sin(ar)]; };
+            const [px, py] = pos(ang);
+            const hr = ang * AD, ux = Math.sin(hr), uy = -Math.cos(hr);
+            const cx = px - cfg.off * ux, cy = py - cfg.off * uy;
+            const ends = (a) => { const [qx, qy] = pos(a), h2 = a * AD, sx = Math.sin(h2), sy = -Math.cos(h2), ox = qx - cfg.off * sx, oy = qy - cfg.off * sy; return [[ox + sx * L / 2, oy + sy * L / 2], [ox - sx * L / 2, oy - sy * L / 2]]; };
+            const n = Math.floor(ang / 4), bowT = [], stT = [], pvT = [];
+            for (let i = 0; i <= n; i++) { const a = i * 4; const [b, s] = ends(a); bowT.push(b); stT.push(s); pvT.push(pos(a)); }
+            const pl = (pts) => pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+            const lbl = { ahead: 'About 1/4 L from the bow', astern: 'About 1/4 L from the stern', thruster: 'Aft, near the stern quarter' }[mode];
+            return (
+                <svg className="bl-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={'Pivot point when ' + mode}>
+                    <BlSea W={W} H={H} id="pv" /><BlArrDefs />
+                    <polyline points={pl(stT)} className="bl-trail st" /><polyline points={pl(bowT)} className="bl-trail bw" /><polyline points={pl(pvT)} className="bl-trail pv" />
+                    <BlShip L={L} B={22} x={cx} y={cy} h={ang} />
+                    <circle cx={px} cy={py} r="11" className="bl-pp-ring" /><circle cx={px} cy={py} r="5" className="bl-pp" />
+                    {cfg.v !== 0 && <line x1={px} y1={py} x2={px + ux * 34 * Math.sign(cfg.v)} y2={py + uy * 34 * Math.sign(cfg.v)} className="bl-vec w" markerEnd="url(#blAw)" />}
+                    <g transform="translate(14 18)"><rect width="190" height="62" rx="8" className="bl-legbox" /><line x1="12" y1="16" x2="30" y2="16" className="bl-trail bw" /><text x="36" y="20" className="bl-t xs w">Bow track</text><line x1="12" y1="32" x2="30" y2="32" className="bl-trail st" /><text x="36" y="36" className="bl-t xs w">Stern track (swings out)</text><circle cx="21" cy="48" r="4" className="bl-pp" /><text x="36" y="52" className="bl-t xs w">Pivot point: {lbl}</text></g>
+                </svg>
+            );
+        }
+        function blTurnPath(rr) {
+            // distances in ship lengths; rudder put over at s = 0, rate builds over the first 0.9 L
+            const pts = [[0, 0, 0]]; let x = 0, y = 0, h = 0, s = 0; const ds = 0.02; let adv = null, tr = null, td = null;
+            while (h < 360 * AD && s < 40) { const ramp = Math.min(1, s / 0.9); const r = ramp / rr; h += r * ds; x += Math.sin(h) * ds; y += Math.cos(h) * ds; s += ds; pts.push([x, y, h]); if (adv == null && h >= Math.PI / 2) { adv = y; tr = x; } if (td == null && h >= Math.PI) td = x; }
+            return { pts, adv, tr, td };
+        }
+        function BlTurn({ rr, L, play }) {
+            const P = useMemo(() => blTurnPath(rr), [rr]);
+            const t = useBlClock(play);
+            const W = 380, H = 360;
+            const xs = P.pts.map((p) => p[0]), ys = P.pts.map((p) => p[1]);
+            const minX = Math.min(-1, ...xs), maxX = Math.max(...xs) + 1, minY = Math.min(-1.5, ...ys), maxY = Math.max(...ys) + 1;
+            const sc = Math.min((W - 60) / (maxX - minX), (H - 40) / (maxY - minY));
+            const X = (x) => 40 + (x - minX) * sc, Y = (y) => H - 20 - (y - minY) * sc;
+            const k = Math.floor((t * 60) % P.pts.length); const sp = P.pts[k];
+            const d = 'M' + P.pts.filter((_, i) => i % 3 === 0).map((p) => X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' L');
+            return (
+                <svg className="bl-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Turning circle">
+                    <BlSea W={W} H={H} id="tc" /><BlArrDefs />
+                    <line x1={X(0)} y1={Y(minY)} x2={X(0)} y2={Y(maxY - 0.5)} className="bl-dash" />
+                    <path d={d} className="bl-tc" />
+                    <line x1={X(-0.6)} y1={Y(0)} x2={X(-0.6)} y2={Y(P.adv)} className="bl-dim" markerEnd="url(#blA)" markerStart="url(#blA)" /><text x={X(-0.6) - 4} y={Y(P.adv / 2)} textAnchor="end" className="bl-t xs w">Advance</text>
+                    <line x1={X(0)} y1={Y(P.adv) - 8} x2={X(P.tr)} y2={Y(P.adv) - 8} className="bl-dim" markerEnd="url(#blA)" /><text x={X(P.tr / 2)} y={Y(P.adv) - 13} textAnchor="middle" className="bl-t xs w">Transfer</text>
+                    {P.td != null && <><line x1={X(0)} y1={Y(minY) - 6} x2={X(P.td)} y2={Y(minY) - 6} className="bl-dim g" markerEnd="url(#blAg)" markerStart="url(#blAg)" /><text x={X(P.td / 2)} y={Y(minY) - 10} textAnchor="middle" className="bl-t xs w">Tactical diameter</text></>}
+                    <circle cx={X(0)} cy={Y(0)} r="4" className="bl-pp" /><text x={X(0) + 8} y={Y(0) + 4} className="bl-t xs w">Rudder over</text>
+                    <BlShip L={sc * 1} B={sc * 0.17} x={X(sp[0])} y={Y(sp[1])} h={sp[2] / AD} />
+                </svg>
+            );
+        }
+        function BlSquat({ cb, v, T, h, conf, ukcMin }) {
+            const S = cb * v * v / (conf ? 50 : 100);
+            const W = 520, H = 270, sea = 92, bed = 240, sc = (bed - sea) / Math.max(h, T + S + 0.5);
+            const bowFirst = cb >= 0.7;
+            const sinkF = bowFirst ? S : S * 0.6, sinkA = bowFirst ? S * 0.6 : S;
+            const kf = sea + (T + sinkF) * sc, ka = sea + (T + sinkA) * sc;
+            const ukc = h - T - S;
+            const dur = Math.max(0.35, 3 / Math.max(1, v));
+            return (
+                <svg className="bl-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={'Squat ' + S.toFixed(2) + ' m'}>
+                    <defs><linearGradient id="blSq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#38bdf8" /><stop offset="1" stopColor="#0c4a6e" /></linearGradient><pattern id="blSand" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#a8a29e" /><circle cx="9" cy="8" r="1" fill="#78716c" /></pattern></defs><BlArrDefs />
+                    <rect x="0" y={sea} width={W} height={bed - sea} fill="url(#blSq)" opacity=".8" />
+                    <rect x="0" y={bed} width={W} height={H - bed} fill="#d6c7a1" /><rect x="0" y={bed} width={W} height={H - bed} fill="url(#blSand)" />
+                    {[0, 1, 2, 3].map((i) => <path key={i} d={`M${60 + i * 6} ${(Math.max(kf, ka) + bed) / 2 + (i - 1.5) * 5} h400`} className="bl-flowln" style={{ animationDuration: dur + 's' }} />)}
+                    <path d={`M80 ${sea - 34} L430 ${sea - 34} L470 ${sea - 26} L470 ${kf} L120 ${ka} Q80 ${ka} 80 ${ka - 14} Z`} className="bl-prof" />
+                    <rect x="92" y={sea - 62} width="44" height="28" rx="3" className="bl-house" />
+                    <line x1="0" y1={sea} x2={W} y2={sea} className="bl-wl" />
+                    <line x1="490" y1={sea} x2="490" y2={bed} className="bl-dim" markerStart="url(#blA)" markerEnd="url(#blA)" /><text x="494" y={(sea + bed) / 2} className="bl-t xs w" transform={`rotate(90 494 ${(sea + bed) / 2})`}>Depth {h} m</text>
+                    <line x1="300" y1={(kf + ka) / 2} x2="300" y2={bed} className={'bl-dim ' + (ukc < ukcMin ? 'r' : 'g')} markerStart={ukc < ukcMin ? 'url(#blAr)' : 'url(#blAg)'} markerEnd={ukc < ukcMin ? 'url(#blAr)' : 'url(#blAg)'} /><text x="306" y={((kf + ka) / 2 + bed) / 2 + 4} className="bl-t sm w b">UKC {ukc.toFixed(2)} m</text>
+                    <text x="460" y="22" textAnchor="end" className="bl-t sm">Squat {S.toFixed(2)} m, greatest at the {bowFirst ? 'bow (Cb 0.7 or more)' : 'stern (Cb under 0.7)'}</text>
+                    <path d="M470 40 l40 0" className="bl-vec" markerEnd="url(#blA)" /><text x="490" y="34" textAnchor="middle" className="bl-t xs">{v} kn</text>
+                </svg>
+            );
+        }
+        function BlInter({ mode, play }) {
+            const W = 520, H = 360, L = 130;
+            const t = useBlClock(play);
+            const p = (t * 0.18) % 1;
+            let ships = [], arrows = [], zones = [], text = '';
+            if (mode === 'bank') {
+                const y = H + 80 - p * (H + 160), yaw = -4 * Math.sin(p * Math.PI * 2);
+                ships = [{ x: 380, y, h: yaw }];
+                zones = [['+', 404, y - L / 2 + 14, 'hi'], ['−', 404, y + L / 2 - 18, 'lo']];
+                arrows = [[372, y - L / 2 + 10, -28, 0, 'r'], [392, y + L / 2 - 14, 26, 0, 'b']];
+                text = 'Bank cushion: pressure builds between the bow and the bank and pushes the bow away. Suction aft draws the stern towards the bank. The ship sheers away from the bank; counter with helm towards the bank and reduce speed.';
+            } else if (mode === 'over') {
+                const yB = 190, d = 1.7 - p * 3.4, yA = yB + d * L;
+                ships = [{ x: 210, y: yA, h: 0, tone: 'b', label: 'Overtaking' }, { x: 310, y: yB, h: d > 0.3 && d < 1.1 ? -2 : d < -0.3 && d > -1.1 ? -4 : 0, label: 'Overtaken' }];
+                if (d > 0.3 && d < 1.1) { text = '1. Overtaking bow nears the other stern: bow pressure pushes the overtaken stern away, so her bow swings towards the overtaking ship.'; arrows = [[300, yB + L / 2 - 12, 24, 0, 'r']]; zones = [['+', 260, yA - L / 2 + 10, 'hi']]; }
+                else if (d >= -0.3 && d <= 0.3) { text = '2. Abreast: low pressure between the hulls draws the ships together. Keep the distance, do not increase speed suddenly.'; arrows = [[226, yA, 22, 0, 'b'], [294, yB, -22, 0, 'b']]; zones = [['−', 260, (yA + yB) / 2, 'lo']]; }
+                else if (d < -0.3 && d > -1.1) { text = '3. Most dangerous: the overtaking stern passes the other bow. The overtaken bow is drawn in and can sheer across the overtaking ship\'s stern.'; arrows = [[296, yB - L / 2 + 14, -24, 0, 'r']]; zones = [['−', 260, yA + L / 2 - 14, 'lo']]; }
+                else text = 'Interaction is strongest in shallow, narrow water and at high speed. Agree the overtaking by VHF and keep speeds low and steady.';
+            } else {
+                const yA = -L + p * (H + 2 * L), yB = H + L - p * (H + 2 * L), d = (yB - yA) / L;
+                ships = [{ x: 220, y: yA, h: 180, tone: 'b' }, { x: 300, y: yB, h: 0 }];
+                if (d > 0.6 && d < 1.6) { text = '1. Bows approaching: bow pressure pushes the bows apart. Do not over-correct.'; arrows = [[228, yA + L / 2 - 10, -22, 0, 'r'], [292, yB - L / 2 + 10, 22, 0, 'r']]; }
+                else if (d >= -0.6 && d <= 0.6) { text = '2. Abreast: the ships are drawn bodily towards each other.'; arrows = [[236, (yA + yB) / 2, 20, 0, 'b'], [284, (yA + yB) / 2, -20, 0, 'b']]; zones = [['−', 260, (yA + yB) / 2, 'lo']]; }
+                else if (d < -0.6 && d > -1.6) { text = '3. Sterns abreast: sterns are drawn together, bows swing away, possibly towards the bank.'; arrows = [[228, yA - L / 2 + 14, 22, 0, 'b'], [292, yB + L / 2 - 14, -22, 0, 'b']]; }
+                else text = 'Head-on passing in a channel: reduce speed early so you have rudder in hand but low interaction.';
+            }
+            return (
+                <div>
+                    <svg className="bl-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Interaction">
+                        <BlSea W={W} H={H} id="ia" /><BlArrDefs />
+                        {mode === 'bank' && <path d={`M440 0 Q430 ${H / 2} 440 ${H} L${W} ${H} L${W} 0 Z`} className="bl-bank" />}
+                        {mode !== 'bank' && <line x1="260" y1="0" x2="260" y2={H} className="bl-dash" />}
+                        {ships.map((s, i) => <BlShip key={i} L={L} B={24} x={s.x} y={s.y} h={s.h} tone={s.tone} />)}
+                        {zones.map(([z, x, y, c], i) => <g key={'z' + i}><circle cx={x} cy={y} r="14" className={'bl-zone ' + c} /><text x={x} y={y + 5} textAnchor="middle" className="bl-t b w">{z}</text></g>)}
+                        {arrows.map(([x, y, dx, dy, c], i) => <line key={'a' + i} x1={x} y1={y} x2={x + dx} y2={y + dy} className={'bl-vec ' + c} markerEnd={c === 'r' ? 'url(#blAr)' : 'url(#blAb)'} />)}
+                    </svg>
+                    <div className="bl-cap">{text}</div>
+                </div>
+            );
+        }
+        const BLSH_Q = [
+            ['When a ship is making headway, the pivot point is about', 'One quarter to one third of the length from the bow', ['At the stern', 'Amidships always', 'At the bridge']],
+            ['When going astern, the pivot point moves', 'Aft, about a quarter of the length from the stern', ['Forward to the bow', 'It does not move', 'To the bridge front']],
+            ['Advance is measured', 'Along the original course, from the point the rudder was put over to where the heading has changed 90°', ['Across the original course at 180°', 'Along the final course', 'As the diameter of the steady turn']],
+            ['IMO manoeuvring standards limit the tactical diameter to', '5 ship lengths', ['2 ship lengths', '10 ship lengths', '4.5 ship lengths']],
+            ['Barrass: maximum squat in a confined channel is about', 'Cb × V² ÷ 50 (metres, V in knots)', ['Cb × V² ÷ 100', 'V ÷ 10', 'Cb × V ÷ 30']],
+            ['Halving the speed reduces squat to about', 'A quarter', ['A half', 'Nothing changes', 'Three quarters']],
+            ['A full-form ship (Cb 0.82) at speed in shallow water will usually', 'Squat more at the bow and trim by the head', ['Trim by the stern', 'Rise bodily', 'Not squat at all']],
+            ['Steaming close to a bank, the bow tends to', 'Be pushed away from the bank (bank cushion)', ['Be drawn into the bank', 'Not be affected', 'Dip deeper']],
+            ['The most dangerous moment when overtaking in a channel is usually when', 'The overtaking stern passes the overtaken ship\'s bow', ['The ships first see each other', 'The overtaking bow is level with the other stern only', 'After passing clear']],
+            ['Stern swings out in a turn because', 'The ship turns about the pivot point well forward of the stern', ['The rudder pushes the bow', 'Of the wind only', 'The propeller stops']]
+        ];
+        function BlShandTab() {
+            const [s, , set] = useErStore(BLSH_KEY, BLSH_DEF);
+            const [play, setPlay] = useState(!blReduce());
+            const rr = Math.max(1.4, Math.min(4, pn(s.rr) || 2.2)), L = pn(s.L);
+            const P = useMemo(() => blTurnPath(rr), [rr]);
+            const cb = pn(s.cb), v = pn(s.v), T = pn(s.T), h = pn(s.h), um = pn(s.ukc);
+            const S = cb * v * v / (s.conf ? 50 : 100), ukc = h - T - S;
+            const pb = <button type="button" className="btn-ghost" onClick={() => setPlay(!play)}>{play ? '❚❚ Pause' : '▶ Play'}</button>;
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">Ship Handling</h2>
+                    <ErTabs tabs={[['pivot', 'Pivot point'], ['turn', 'Turning circle'], ['squat', 'Squat and UKC'], ['inter', 'Bank and interaction'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'pivot' && <div className="bl-grid">
+                        <div className="card cx-card bl-stage"><BlPivot mode={s.mode} play={play} /><div className="cx-btns"><ErTabs tabs={[['ahead', 'Ahead, helm stbd'], ['astern', 'Going astern'], ['thruster', 'Bow thruster only']]} value={s.mode} onChange={set('mode')} />{pb}</div></div>
+                        <div className="card cx-card"><div className="card-title">Where the ship turns</div>
+                            <BlKey items={[['Headway', 'Pivot point about 1/4 to 1/3 L from the bow. The stern swings out wide: watch the quarter when turning near buoys or a berth.'], ['Sternway', 'Pivot point moves aft, about 1/4 L from the stern. The bow swings freely, so a small rudder or thruster force turns the ship a lot.'], ['Stopped, thruster only', 'With no way the ship turns about a point near the stern quarter, so a bow thruster gives a strong turning lever.'], ['Why it matters', 'Lateral force (thruster, tug, wind) has more turning effect the further it acts from the pivot point. A tug at the bow is weak when making way ahead.']]} /></div>
+                    </div>}
+                    {s.view === 'turn' && <div className="bl-grid">
+                        <div className="card cx-card bl-stage"><BlTurn rr={rr} L={L} play={play} /><div className="cx-btns">{pb}</div></div>
+                        <div className="card cx-card">
+                            <div className="cx-row"><CxField label="Ship length (m)" value={s.L} onChange={set('L')} /><CxField label="Steady turning radius (× L)" value={s.rr} onChange={set('rr')} hint="About 1.5 to 3.5; larger when loaded or in shallow water" /></div>
+                            <input type="range" className="cr-range" min="1.4" max="4" step="0.1" value={rr} onChange={(e) => set('rr')(e.target.value)} aria-label="Turning radius" />
+                            <div className="cx-grid"><CxOut l="Advance" v={cxF(P.adv * L, 0)} u="m" sub={P.adv.toFixed(1) + ' L · limit 4.5 L'} hi /><CxOut l="Transfer" v={cxF(P.tr * L, 0)} u="m" sub={P.tr.toFixed(1) + ' L'} /><CxOut l="Tactical diameter" v={cxF(P.td * L, 0)} u="m" sub={P.td.toFixed(1) + ' L · limit 5 L'} hi /></div>
+                            <div className={'cx-status ' + (P.adv <= 4.5 && P.td <= 5 ? 'ok' : 'bad')}>{P.adv <= 4.5 && P.td <= 5 ? 'Within the IMO manoeuvring standards (MSC.137(76)).' : 'Outside the IMO standards: advance 4.5 L, tactical diameter 5 L.'}</div>
+                            <div className="cx-hint">Simplified model: the rate of turn builds up over the first ship length, then the ship turns on a steady radius. Use your own sea trial data from the wheelhouse poster for real figures. Shallow water can double the tactical diameter.</div>
+                        </div>
+                    </div>}
+                    {s.view === 'squat' && <div className="bl-grid">
+                        <div className="card cx-card bl-stage"><BlSquat cb={cb || 0.8} v={v || 0} T={T || 10} h={h || 12} conf={!!s.conf} ukcMin={um || 0} /></div>
+                        <div className="card cx-card">
+                            <div className="cx-row"><CxField label="Block coefficient Cb" value={s.cb} onChange={set('cb')} /><CxField label="Speed through water (kn)" value={s.v} onChange={set('v')} /><CxField label="Static draft (m)" value={s.T} onChange={set('T')} /><CxField label="Charted depth + tide (m)" value={s.h} onChange={set('h')} /><CxField label="Minimum UKC required (m)" value={s.ukc} onChange={set('ukc')} /></div>
+                            <input type="range" className="cr-range" min="0" max="16" step="0.5" value={v || 0} onChange={(e) => set('v')(e.target.value)} aria-label="Speed" />
+                            <div className="cx-btns"><ErTabs tabs={[['open', 'Open water'], ['conf', 'Confined channel']]} value={s.conf ? 'conf' : 'open'} onChange={(x) => set('conf')(x === 'conf')} /></div>
+                            <div className="cx-grid"><CxOut l="Max squat" v={cxF(S, 2)} u="m" hi sub={s.conf ? 'Cb × V² ÷ 50' : 'Cb × V² ÷ 100'} /><CxOut l="Dynamic UKC" v={cxF(ukc, 2)} u="m" hi /><CxOut l="Max speed for UKC" v={cxF(Math.sqrt(Math.max(0, h - T - um) * (s.conf ? 50 : 100) / cb), 1)} u="kn" /></div>
+                            <div className={'cx-status ' + (ukc >= um ? 'ok' : 'bad')}>{ukc >= um ? 'UKC meets the requirement at this speed.' : 'UKC below the requirement: reduce speed.'}</div>
+                            <div className="cx-hint">Barrass formula, valid for depth/draft about 1.1 to 1.4. Squat goes with the square of speed: half the speed, a quarter of the squat. Use the UKC tool for the full calculation with tide and heel.</div>
+                        </div>
+                    </div>}
+                    {s.view === 'inter' && <div className="bl-grid">
+                        <div className="card cx-card bl-stage"><BlInter mode={s.imode} play={play} /><div className="cx-btns"><ErTabs tabs={[['bank', 'Bank effect'], ['over', 'Overtaking'], ['meet', 'Meeting']]} value={s.imode} onChange={set('imode')} />{pb}</div></div>
+                        <div className="card cx-card"><div className="card-title">Hydrodynamic interaction</div><BlKey items={[['Cause', 'Water speeds up in the narrow gap between hull and bank or another hull, so pressure falls (suction). Ahead of the bow pressure rises (cushion).'], ['Stronger when', 'Speed is high (goes with speed squared), water is shallow, the gap is small, and ships are large or very different in size.'], ['Good practice', 'Reduce speed before the encounter, not during it. Keep enough rpm for rudder effect. Agree overtaking by VHF. Small craft and tugs are at most risk.'], ['COLREGs', 'Rule 9 narrow channels and Rule 13 overtaking still apply; interaction is a reason for extra passing distance.']]} /></div>
+                    </div>}
+                    {s.view === 'quiz' && <LnQuiz title="Ship handling quiz" make={blQuiz(BLSH_Q)} />}
+                </div>
+            );
+        }
+
+        // ===== Mooring =====
+        const BLMO_KEY = 'tfm_bl_moor_v1';
+        const BLMO_DEF = () => ({ view: 'lines', sel: '', wdir: '90', wkn: '30', cdir: '0', ckn: '1', L: '200', wh: '14', T: '11', mbl: '64', n: '2', snap: 'fsp' });
+        const BLMO_LINES = [
+            ['head', 'Head lines', 'Lead forward from the bow. Hold the ship against moving astern and, with the breasts, off the berth.', 'astern', 0.15],
+            ['fbr', 'Forward breast lines', 'Lead at right angles to the ship. Best for holding the ship alongside against off-berth wind and current.', 'off', 0.5],
+            ['fsp', 'Forward springs', 'Lead aft from forward. Stop the ship moving ahead; also used to spring the bow or stern off the berth.', 'ahead', 0],
+            ['asp', 'Aft springs', 'Lead forward from aft. Stop the ship moving astern.', 'astern', 0],
+            ['abr', 'Aft breast lines', 'Hold the stern alongside.', 'off', 0.5],
+            ['stern', 'Stern lines', 'Lead aft from the stern. Hold against moving ahead and off the berth.', 'ahead', 0.15]
+        ];
+        function blMoorLoads(s) {
+            const L = pn(s.L) || 200, wh = pn(s.wh) || 14, T = pn(s.T) || 10, n = Math.max(1, pn(s.n) || 2);
+            const wv = (pn(s.wkn) || 0) * 0.5144, cv = (pn(s.ckn) || 0) * 0.5144, wd = (pn(s.wdir) || 0) * AD, cd = (pn(s.cdir) || 0) * AD;
+            const wq = 0.5 * 1.28 * wv * wv, cq = 0.5 * 1025 * cv * cv;
+            // wind and current direction: where they come FROM, relative to the bow, clockwise. Starboard side alongside.
+            const off = (Math.sin(wd) * wq * 0.9 * L * wh + Math.sin(cd) * cq * 0.8 * L * T) / 9810; // tonnes, positive pushes off the berth
+            const ast = (Math.cos(wd) * wq * 0.8 * 0.16 * L * wh + Math.cos(cd) * cq * 0.04 * L * T) / 9810; // positive pushes astern
+            const g = { off: Math.max(0, off), astern: Math.max(0, ast), ahead: Math.max(0, -ast) };
+            const per = {};
+            BLMO_LINES.forEach(([k, , , dir, sh]) => {
+                let f = 0;
+                if (dir === 'off') f += g.off * 0.35; else if (k === 'head' || k === 'stern') f += g.off * 0.15;
+                if (k === 'head' || k === 'asp') f += g.astern / 2; if (k === 'stern' || k === 'fsp') f += g.ahead / 2;
+                per[k] = f / n;
+            });
+            return { off, ast, per, n };
+        }
+        function BlMoor({ s, sel, onSel, loads, snapK, snapT }) {
+            const W = 560, H = 330, qy = 250, sx = 280, sy = 190, L = 340, B = 54;
+            const mbl = pn(s.mbl) || 64;
+            const shift = Math.max(-3, Math.min(10, loads.off * 0.06));
+            const fl = { head: [sx + L / 2 - 26, sy + 10], fbr: [sx + L / 2 - 60, sy + B / 2 - 2], fsp: [sx + L / 2 - 90, sy + B / 2 - 2], asp: [sx - L / 2 + 90, sy + B / 2 - 2], abr: [sx - L / 2 + 50, sy + B / 2 - 2], stern: [sx - L / 2 + 12, sy + 10] };
+            const bo = { head: [sx + L / 2 + 70, qy + 14], fbr: [sx + L / 2 - 40, qy + 14], fsp: [sx + 20, qy + 14], asp: [sx - 20, qy + 14], abr: [sx - L / 2 + 30, qy + 14], stern: [sx - L / 2 - 70, qy + 14] };
+            const col = (k) => { const r = loads.per[k] / mbl; return r >= 0.5 ? '#ef4444' : r >= 0.3 ? '#f59e0b' : '#22c55e'; };
+            const wd = (pn(s.wdir) || 0), cdd = (pn(s.cdir) || 0);
+            return (
+                <svg className="bl-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Ship moored starboard side to">
+                    <BlSea W={W} H={H} id="mo" /><BlArrDefs />
+                    <rect x="0" y={qy} width={W} height={H - qy} className="bl-quay" /><rect x="0" y={qy} width={W} height="6" className="bl-quayed" />
+                    {[-1, 0, 1, 2].map((i) => <rect key={i} x={sx - 150 + i * 100} y={qy - 10} width="30" height="10" rx="4" className="bl-fender" />)}
+                    <g transform={`translate(0 ${-shift})`}>
+                        <BlShip L={L} B={B} x={sx} y={sy} h={90} />
+                        {BLMO_LINES.map(([k]) => { const [x1, y1] = fl[k], [x2, y2] = bo[k]; const sag = 10 + 12 * (1 - Math.min(1, loads.per[k] / mbl * 3)); const mx = (x1 + x2) / 2, my = (y1 + y2 + shift) / 2 + sag; const parted = snapK === k && snapT > 0; return <g key={k} onClick={() => onSel(k)} style={{ cursor: 'pointer' }} role="button" tabIndex={0} aria-label={k}>{!parted && <path d={`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2 + shift}`} className={'bl-line' + (sel === k ? ' on' : '')} style={{ stroke: col(k) }} />}<path d={`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2 + shift}`} className="bl-hit" /></g>; })}
+                    </g>
+                    {BLMO_LINES.map(([k]) => <circle key={k} cx={bo[k][0]} cy={bo[k][1]} r="6" className="bl-bollard" />)}
+                    {snapK && snapT > 0 && (() => { const [x1, y1] = fl[snapK], [x2, y2] = bo[snapK]; const mx = (x1 + x2) / 2, my = (y1 + y2) / 2; const a = Math.min(1, snapT * 2.2); const end = (ax, ay, bx, by) => { const dx = ax - bx, dy = ay - by; const r = Math.hypot(dx, dy) / 2; const th = Math.atan2(dy, dx) + a * 0.9 * (ax < bx ? 1 : -1); return [ax - Math.cos(th) * r * (1.1 + a * 0.2), ay - Math.sin(th) * r * (1.1 + a * 0.2)]; }; const e1 = end(x1, y1, mx, my), e2 = end(x2, y2, mx, my);
+                        return <g><path d={`M${x1} ${y1} L${e1[0]} ${e1[1]}`} className="bl-snap" /><path d={`M${x2} ${y2} L${e2[0]} ${e2[1]}`} className="bl-snap" /><circle cx={x2} cy={y2} r={60 * a} className="bl-snapz" /><circle cx={x1} cy={y1} r={60 * a} className="bl-snapz" /></g>; })()}
+                    <g transform="translate(46 46)"><circle r="30" className="bl-dial" /><text y="-34" textAnchor="middle" className="bl-t xs w">Bow →</text><line x1={Math.sin(wd * AD) * 26} y1={-Math.cos(wd * AD) * 26} x2={Math.sin(wd * AD) * 6} y2={-Math.cos(wd * AD) * 6} className="bl-vec w" markerEnd="url(#blAw)" transform="rotate(90)" /><line x1={Math.sin(cdd * AD) * 26} y1={-Math.cos(cdd * AD) * 26} x2={Math.sin(cdd * AD) * 6} y2={-Math.cos(cdd * AD) * 6} className="bl-vec g" markerEnd="url(#blAg)" transform="rotate(90)" /><text y="46" textAnchor="middle" className="bl-t xs w">Wind · Current</text></g>
+                    <text x={W - 10} y={H - 12} textAnchor="end" className="bl-t xs">Quay (starboard side to)</text>
+                </svg>
+            );
+        }
+        const BLMO_Q = [
+            ['Breast lines are mainly used to', 'Hold the ship alongside against off-berth forces', ['Stop the ship moving ahead', 'Tow the ship', 'Hold the anchor']],
+            ['A forward spring (leading aft from the bow) stops the ship from moving', 'Ahead', ['Astern', 'Off the berth', 'Up and down']],
+            ['Mooring lines of the same service should be', 'The same material, size and length, so they share the load', ['Mixed for flexibility', 'As short as possible only', 'Different sizes to spread risk']],
+            ['OCIMF MEG4 advises that painted snap-back zones', 'Can give a false sense of safety; the whole mooring area may be a snap-back zone', ['Are always accurate', 'Are required by SOLAS', 'Only apply to wires']],
+            ['Wind force on the ship increases with', 'The square of the wind speed', ['Wind speed only', 'The cube of the draft', 'Nothing; it is constant']],
+            ['A line fitted with a tail and stretching more will', 'Take less of the load than a stiffer line in the same direction', ['Take more of the load', 'Share equally', 'Not stretch']],
+            ['When the ship rises with the tide or during loading, mooring lines', 'Must be tended so they do not become over-tight or slack', ['Can be left', 'Should all be slackened fully', 'Need no attention on winches']]
+        ];
+        function BlMoorTab() {
+            const [s, , set] = useErStore(BLMO_KEY, BLMO_DEF);
+            const loads = blMoorLoads(s); const mbl = pn(s.mbl) || 64;
+            const ln = BLMO_LINES.find((l) => l[0] === s.sel);
+            const [snapT, setSnapT] = useState(0); const [snapK, setSnapK] = useState('');
+            useEffect(() => { if (!snapK) return; let raf = 0, t0 = performance.now(); const k = (n) => { const t = (n - t0) / 1000; setSnapT(t); if (t < 1.6) raf = requestAnimationFrame(k); }; raf = requestAnimationFrame(k); return () => cancelAnimationFrame(raf); }, [snapK]);
+            const fire = () => { setSnapK(''); setSnapT(0); setTimeout(() => setSnapK(s.snap), 30); };
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">Mooring</h2>
+                    <ErTabs tabs={[['lines', 'Lines and loads'], ['snap', 'Snap-back'], ['good', 'Good practice'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'lines' && <div className="bl-grid">
+                        <div className="card cx-card bl-stage"><BlMoor s={s} sel={s.sel} onSel={set('sel')} loads={loads} />
+                            <div className="bl-legrow"><span><i style={{ background: '#22c55e' }} />Under 30% MBL</span><span><i style={{ background: '#f59e0b' }} />30 to 50%</span><span><i style={{ background: '#ef4444' }} />Over 50%</span></div>
+                            {ln ? <div className="bl-cap"><b>{ln[1]}:</b> {ln[2]} About {cxF(loads.per[ln[0]], 1)} t per line.</div> : <div className="bl-cap">Tap a line to see what it does. Line colour shows the load.</div>}
+                        </div>
+                        <div className="card cx-card">
+                            <div className="cx-row"><CxField label="Wind from, relative to bow (°)" value={s.wdir} onChange={set('wdir')} hint="90 = from the quay side, blowing off the berth" /><CxField label="Wind (kn)" value={s.wkn} onChange={set('wkn')} /><CxField label="Current from, relative (°)" value={s.cdir} onChange={set('cdir')} /><CxField label="Current (kn)" value={s.ckn} onChange={set('ckn')} /></div>
+                            <input type="range" className="cr-range" min="0" max="60" step="1" value={pn(s.wkn) || 0} onChange={(e) => set('wkn')(e.target.value)} aria-label="Wind speed" />
+                            <div className="cx-row"><CxField label="Length (m)" value={s.L} onChange={set('L')} /><CxField label="Windage height above water (m)" value={s.wh} onChange={set('wh')} /><CxField label="Draft (m)" value={s.T} onChange={set('T')} /><CxField label="Line MBL (t)" value={s.mbl} onChange={set('mbl')} /><ErSel label="Lines per group" value={s.n} onChange={set('n')} opts={['1', '2', '3', '4']} /></div>
+                            <div className="cx-grid"><CxOut l="Off-berth force" v={cxF(loads.off, 0)} u="t" hi sub={loads.off < 0 ? 'Onto the berth: fenders take it' : 'Taken by breasts, head and stern lines'} /><CxOut l={loads.ast >= 0 ? 'Surge astern' : 'Surge ahead'} v={cxF(Math.abs(loads.ast), 0)} u="t" sub={loads.ast >= 0 ? 'Head lines and aft springs' : 'Stern lines and forward springs'} /><CxOut l="Highest line load" v={cxF(Math.max(...Object.values(loads.per)), 1)} u="t" hi sub={cxF(Math.max(...Object.values(loads.per)) / mbl * 100, 0) + '% of MBL'} /></div>
+                            <div className="cx-hint">Rough teaching model: force = ½ ρ C A V² with typical coefficients, shared equally within each group. Real loads depend on line leads, stretch and pretension; use the OCIMF MEG4 method or the ship's mooring analysis for limits.</div>
+                        </div>
+                    </div>}
+                    {s.view === 'snap' && <div className="bl-grid">
+                        <div className="card cx-card bl-stage"><BlMoor s={s} sel={s.snap} onSel={(k) => set('snap')(k)} loads={loads} snapK={snapK} snapT={snapT} />
+                            <div className="cx-btns"><ErSel value={s.snap} onChange={(k) => { set('snap')(k); setSnapK(''); }} opts={BLMO_LINES.map((l) => [l[0], l[1]])} /><button type="button" className="btn btn-primary" style={{ marginTop: 0 }} onClick={fire}>Part the line</button></div></div>
+                        <div className="card cx-card"><div className="card-title">Snap-back</div><BlKey items={[['What happens', 'A parting line releases its stored energy; both ends recoil at very high speed, often beyond and around the line\'s lead, and can whip round fairleads and rollers.'], ['Synthetic lines', 'Store more energy than wires and recoil further. HMSF lines recoil less but faster and straighter.'], ['MEG4 view', 'Painted snap-back zones can give a false sense of safety. Treat the whole mooring deck as a potential snap-back area and stand in a protected position.'], ['Control', 'Fewest people on deck, clear communication, never stand in the bight, monitor tension and do not let lines go over-tight on winch brakes.']]} /></div>
+                    </div>}
+                    {s.view === 'good' && <div className="cx-two">
+                        <div className="card cx-card"><div className="card-title">Mooring plan</div><ol className="cr-ol"><li>Breast lines as near perpendicular to the ship as possible.</li><li>Springs as near parallel to the ship as possible.</li><li>Lines in the same service: same material, size and length.</li><li>Keep vertical angles low (under about 25°).</li><li>Agree the plan with the pilot and berth before arrival; check the terminal's mooring requirements.</li><li>Brakes set and tested (brake holding about 60% of MBL); never leave lines on the winch drum in gear when the brake can render.</li></ol></div>
+                        <div className="card cx-card"><div className="card-title">Alongside watch</div><ul className="cr-ul"><li>Tend lines with the tide and the change in draft during cargo work.</li><li>Watch for passing ship surge and long-period swell: add lines early.</li><li>Check chafe at fairleads and rollers; inspect lines and tails regularly and record in the line management plan (MEG4 LMP).</li><li>Have an extra line and the engine on short notice in strong wind warnings.</li><li>Keep gangway and accommodation ladder watched when the ship ranges.</li></ul></div>
+                    </div>}
+                    {s.view === 'quiz' && <LnQuiz title="Mooring quiz" make={blQuiz(BLMO_Q)} />}
+                </div>
+            );
+        }
+
+        // ===== Compass errors =====
+        const BLCP_KEY = 'tfm_bl_comp_v1';
+        const BLCP_DEF = () => ({ view: 'conv', dir: 'c2t', crs: '045', dev: '2', devE: 'W', vr: '5', vrE: 'E', gb: '120.5', tb: '121.0', A: '0.5', B: '3', C: '-2' });
+        const md360 = (d) => ((d % 360) + 360) % 360;
+        const blDeg = (d) => String(Math.round(md360(d) * 10) / 10).padStart(3, '0');
+        function BlRose({ hdg, var: vv, dev }) {
+            const S = 300, c = 150, R = 118;
+            const arrow = (deg, len, cls, lbl) => { const a = deg * AD; const x = c + Math.sin(a) * len, y = c - Math.cos(a) * len; return <g className="bl-rot"><line x1={c} y1={c} x2={x} y2={y} className={'bl-n ' + cls} /><circle cx={x} cy={y} r="4" className={'bl-nd ' + cls} /><text x={c + Math.sin(a) * (len + 14)} y={c - Math.cos(a) * (len + 14) + 4} textAnchor="middle" className={'bl-t xs b ' + cls}>{lbl}</text></g>; };
+            return (
+                <svg className="bl-rose" viewBox={`0 0 ${S} ${S}`} role="img" aria-label="Compass rose with true, magnetic and compass north">
+                    <defs><radialGradient id="blRg"><stop offset="0" stopColor="#1e3a5f" /><stop offset="1" stopColor="#0b1d33" /></radialGradient></defs>
+                    <circle cx={c} cy={c} r={R + 22} fill="url(#blRg)" />
+                    {Array.from({ length: 72 }, (_, i) => { const a = i * 5 * AD, l = i % 6 === 0 ? 12 : 6; return <line key={i} x1={c + Math.sin(a) * R} y1={c - Math.cos(a) * R} x2={c + Math.sin(a) * (R - l)} y2={c - Math.cos(a) * (R - l)} className="bl-tick" />; })}
+                    {['N', 'E', 'S', 'W'].map((l, i) => <text key={l} x={c + Math.sin(i * Math.PI / 2) * (R - 24)} y={c - Math.cos(i * Math.PI / 2) * (R - 24) + 5} textAnchor="middle" className="bl-t b w">{l}</text>)}
+                    <g style={{ transform: `rotate(${hdg}deg)`, transformOrigin: `${c}px ${c}px` }} className="bl-rot"><path d={blShipD(70, 18)} transform={`translate(${c} ${c})`} className="bl-hull" /><line x1={c} y1={c - 36} x2={c} y2={c - R + 4} className="bl-hd" /></g>
+                    {arrow(0, R + 6, 'tn', 'T')}{arrow(vv, R - 10, 'mn', '')}{arrow(vv + dev, R - 26, 'cn', '')}
+                </svg>
+            );
+        }
+        function BlDevCard({ A, B, C, onPick, hdg }) {
+            const W = 360, H = 180, pl = 30, pb = 22;
+            const dev = (h) => A + B * Math.sin(h * AD) + C * Math.cos(h * AD);
+            const mx = Math.max(3, Math.abs(A) + Math.abs(B) + Math.abs(C) + 0.5);
+            const X = (h) => pl + h / 360 * (W - pl - 8), Y = (d) => 10 + (1 - (d + mx) / (2 * mx)) * (H - 10 - pb);
+            const pts = Array.from({ length: 73 }, (_, i) => X(i * 5).toFixed(1) + ' ' + Y(dev(i * 5)).toFixed(1));
+            return (
+                <svg className="bl-dev" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Deviation curve" onClick={(e) => { const b = e.currentTarget.getBoundingClientRect(); const h = Math.round(((e.clientX - b.left) / b.width * W - pl) / (W - pl - 8) * 360); if (h >= 0 && h <= 360) onPick(h); }}>
+                    <line x1={pl} x2={W - 8} y1={Y(0)} y2={Y(0)} className="bl-ax" />
+                    {[0, 90, 180, 270, 360].map((h) => <g key={h}><line x1={X(h)} x2={X(h)} y1="10" y2={H - pb} className="bl-gl" /><text x={X(h)} y={H - 6} textAnchor="middle" className="bl-t xs">{h}</text></g>)}
+                    <text x="4" y={Y(mx) + 8} className="bl-t xs">{Math.round(mx)}°E</text><text x="4" y={Y(-mx)} className="bl-t xs">{Math.round(mx)}°W</text>
+                    <path d={'M' + pts.join(' L')} className="bl-devl" />
+                    <circle cx={X(md360(hdg))} cy={Y(dev(md360(hdg)))} r="5" className="bl-pp" />
+                </svg>
+            );
+        }
+        const BLCP_Q = [
+            ['Compass to true: deviation 3°W, variation 7°E, compass course 100°. True course is', '104°', ['096°', '110°', '090°']],
+            ['"Error East, compass least" means', 'With an easterly error the compass reads less than true', ['The compass reads more than true', 'Easterly error is subtracted from compass to get true', 'Only applies to gyro']],
+            ['Variation is caused by', 'The difference between true north and magnetic north at that place', ['The ship\'s own magnetism', 'Gyro latitude error', 'The heading of the ship']],
+            ['Deviation changes with', 'The ship\'s heading', ['Only the date', 'Only latitude', 'Nothing; it is fixed']],
+            ['If the true bearing of a transit is 121.0° and the gyro reads 120.5°, the gyro error is', '0.5° Low', ['0.5° High', '1.0° Low', 'No error']],
+            ['Compass error equals', 'Variation plus deviation (with signs)', ['Variation minus heading', 'Deviation only', 'True minus magnetic only']],
+            ['Deviation should be checked', 'Each watch where possible, and after loading steel or electrical changes', ['Once a year only', 'Never at sea', 'Only in port']]
+        ];
+        function BlCompTab() {
+            const [s, , set] = useErStore(BLCP_KEY, BLCP_DEF);
+            const sg = (v, e) => (pn(v) || 0) * (e === 'E' ? 1 : -1);
+            const dev = sg(s.dev, s.devE), vv = sg(s.vr, s.vrE), crs = pn(s.crs) || 0;
+            const C = s.dir === 'c2t' ? crs : crs - vv - dev, M = C + dev, T = M + vv;
+            const ge = (pn(s.tb) || 0) - (pn(s.gb) || 0);
+            const a = pn(s.A) || 0, b = pn(s.B) || 0, cc = pn(s.C) || 0;
+            const [hd, setHd] = useState(45);
+            const dvh = a + b * Math.sin(hd * AD) + cc * Math.cos(hd * AD);
+            const ew = (x) => Math.abs(x).toFixed(1) + '°' + (x > 0.05 ? 'E' : x < -0.05 ? 'W' : '');
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">Compass Errors</h2>
+                    <ErTabs tabs={[['conv', 'Variation and deviation'], ['gyro', 'Gyro error'], ['dev', 'Deviation curve'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'conv' && <div className="bl-grid">
+                        <div className="card cx-card bl-stage dark"><BlRose hdg={T} var={vv} dev={dev} /><div className="bl-legrow"><span><i style={{ background: '#f8fafc' }} />True north</span><span><i style={{ background: '#38bdf8' }} />Magnetic north</span><span><i style={{ background: '#fbbf24' }} />Compass north</span></div></div>
+                        <div className="card cx-card">
+                            <ErTabs tabs={[['c2t', 'Compass to true'], ['t2c', 'True to compass']]} value={s.dir} onChange={set('dir')} />
+                            <div className="cx-row" style={{ marginTop: 10 }}><CxField label={s.dir === 'c2t' ? 'Compass course (°)' : 'True course (°)'} value={s.crs} onChange={set('crs')} />
+                                <div><CxField label="Deviation (°)" value={s.dev} onChange={set('dev')} /><ErTabs tabs={[['E', 'East'], ['W', 'West']]} value={s.devE} onChange={set('devE')} /></div>
+                                <div><CxField label="Variation (°)" value={s.vr} onChange={set('vr')} /><ErTabs tabs={[['E', 'East'], ['W', 'West']]} value={s.vrE} onChange={set('vrE')} /></div></div>
+                            <input type="range" className="cr-range" min="0" max="359" value={Math.round(md360(crs))} onChange={(e) => set('crs')(e.target.value)} aria-label="Course" />
+                            <div className="bl-cdmvt">{[['C', 'Compass', C], ['D', 'Deviation', null, ew(dev)], ['M', 'Magnetic', M], ['V', 'Variation', null, ew(vv)], ['T', 'True', T]].map(([k, l, v, x]) => <div key={k} className={v == null ? 'e' : 'h'}><b>{k}</b><span>{l}</span><em>{v == null ? x : blDeg(v) + '°'}</em></div>)}</div>
+                            <div className="cx-status ok">Compass error {ew(vv + dev)}. {s.dir === 'c2t' ? 'Compass to true: add easterly, subtract westerly.' : 'True to compass: subtract easterly, add westerly.'}</div>
+                            <div className="cx-hint">Memory aids: "Can Dead Men Vote Twice" (C D M V T) and "Error East, compass least; error West, compass best".</div>
+                        </div>
+                    </div>}
+                    {s.view === 'gyro' && <div className="bl-grid">
+                        <div className="card cx-card bl-stage dark"><BlRose hdg={pn(s.tb) || 0} var={0} dev={ge} /><div className="bl-legrow"><span><i style={{ background: '#f8fafc' }} />True</span><span><i style={{ background: '#fbbf24' }} />Gyro reading</span></div></div>
+                        <div className="card cx-card">
+                            <div className="cx-row"><CxField label="Gyro bearing observed (°)" value={s.gb} onChange={set('gb')} /><CxField label="True bearing (transit, azimuth, amplitude) (°)" value={s.tb} onChange={set('tb')} /></div>
+                            <div className="cx-grid"><CxOut l="Gyro error" v={Math.abs(ge).toFixed(1)} u={'° ' + (ge > 0 ? 'Low' : ge < 0 ? 'High' : '')} hi sub={ge > 0 ? 'Gyro reads less than true: add' : ge < 0 ? 'Gyro reads more than true: subtract' : 'No error'} /></div>
+                            <BlKey items={[['Low', 'Gyro reads lower than true; add the error to gyro readings.'], ['High', 'Gyro reads higher than true; subtract it.'], ['Check', 'Every watch by azimuth or amplitude, or a transit in coastal waters; record in the compass error book (SOLAS V/19 and company SMS). The Compass Error tool works out the true azimuth for you.']]} />
+                        </div>
+                    </div>}
+                    {s.view === 'dev' && <div className="bl-grid">
+                        <div className="card cx-card bl-stage dark"><BlRose hdg={hd} var={0} dev={dvh} /><input type="range" className="cr-range" min="0" max="359" value={hd} onChange={(e) => setHd(+e.target.value)} aria-label="Ship heading" /><div className="bl-cap">Heading {blDeg(hd)}°: deviation {ew(dvh)}</div></div>
+                        <div className="card cx-card">
+                            <div className="cx-row"><CxField label="Coefficient A (constant)" value={s.A} onChange={set('A')} /><CxField label="B (× sin heading)" value={s.B} onChange={set('B')} /><CxField label="C (× cos heading)" value={s.C} onChange={set('C')} /></div>
+                            <BlDevCard A={a} B={b} C={cc} hdg={hd} onPick={setHd} />
+                            <table className="bw-steps er-pt"><thead><tr>{[0, 45, 90, 135, 180, 225, 270, 315].map((h) => <th key={h}>{String(h).padStart(3, '0')}</th>)}</tr></thead><tbody><tr>{[0, 45, 90, 135, 180, 225, 270, 315].map((h) => <td key={h}>{ew(a + b * Math.sin(h * AD) + cc * Math.cos(h * AD))}</td>)}</tr></tbody></table>
+                            <div className="cx-hint">Deviation = A + B sin(heading) + C cos(heading), the main part of the ship's magnetism. B and C come from the permanent and induced magnetism fore-and-aft and athwartships; the compass adjuster corrects them with magnets. Tap the curve to pick a heading.</div>
+                        </div>
+                    </div>}
+                    {s.view === 'quiz' && <LnQuiz title="Compass quiz" make={blQuiz(BLCP_Q)} />}
+                </div>
+            );
+        }
+
+        // ===== Heavy weather =====
+        const BLHW_KEY = 'tfm_bl_hw_v1';
+        const BLHW_DEF = () => ({ view: 'roll', L: '190', B: '32', d: '11', gm: '2.2', v: '13', tw: '10', beta: '160' });
+        function blRollT(L, B, d, gm) { const C = 0.373 + 0.023 * (B / d) - 0.043 * (L / 100); return 2 * C * B / Math.sqrt(gm); }
+        function blTe(tw, v, beta) { const lam = 1.56 * tw * tw, c = 1.56 * tw; const den = c + v * 0.5144 * Math.cos(beta * AD); return Math.abs(den) < 0.05 ? Infinity : lam / Math.abs(den); }
+        function BlRoll({ TR, play }) {
+            const t = useBlClock(play);
+            const ang = 18 * Math.sin(2 * Math.PI * t / TR);
+            const W = 320, H = 240, c = 160;
+            return (
+                <svg className="bl-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={'Rolling period ' + TR.toFixed(1) + ' s'}>
+                    <defs><linearGradient id="blSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#334155" /><stop offset="1" stopColor="#64748b" /></linearGradient></defs>
+                    <rect width={W} height={H} fill="url(#blSky)" rx="12" />
+                    <g style={{ transform: `rotate(${ang}deg)`, transformOrigin: `${c}px 150px` }}>
+                        <path d={`M${c - 80} 100 L${c + 80} 100 L${c + 80} 170 Q${c + 80} 196 ${c + 50} 196 L${c - 50} 196 Q${c - 80} 196 ${c - 80} 170 Z`} className="bl-sect" />
+                        <rect x={c - 60} y="84" width="120" height="16" rx="3" className="bl-hatch2" />
+                        <line x1={c} y1="60" x2={c} y2="196" className="bl-cl" /><circle cx={c} cy="150" r="4" className="bl-pp" /><text x={c + 8} y="146" className="bl-t xs w">G</text>
+                    </g>
+                    <path d={`M0 ${150 + 6 * Math.sin(t * 1.3)} Q80 ${140 + 8 * Math.sin(t * 1.1)} 160 ${150} T320 ${150 + 6 * Math.cos(t)} L320 240 L0 240 Z`} className="bl-wave" />
+                    <text x="12" y="22" className="bl-t sm w b">Roll {ang >= 0 ? 'to starboard' : 'to port'} {Math.abs(ang).toFixed(0)}°</text>
+                    <text x={W - 12} y="22" textAnchor="end" className="bl-t xs w">Real-time, period {TR.toFixed(1)} s</text>
+                </svg>
+            );
+        }
+        function BlPolar({ L, TR, v, tw, beta }) {
+            const S = 330, c = 165, R = 130, vmax = Math.max(20, Math.ceil(v * 1.4 / 5) * 5);
+            const cells = [];
+            for (let a = 0; a < 360; a += 6) for (let k = 0; k < 20; k++) {
+                const sp = (k + 0.5) / 20 * vmax, te = blTe(tw, sp, a + 3);
+                let cls = '';
+                const surf = (a + 3 > 135 && a + 3 < 225) && sp * Math.cos((180 - (a + 3)) * AD) > 1.8 * Math.sqrt(L);
+                if (surf) cls = 'surf'; else if (Math.abs(te / TR - 1) < 0.15) cls = 'syn'; else if (Math.abs(te / (TR / 2) - 1) < 0.15) cls = 'par';
+                if (!cls) continue;
+                const r0 = k / 20 * R, r1 = (k + 1) / 20 * R, a0 = a * AD, a1 = (a + 6) * AD;
+                const p = (r, an) => (c + Math.sin(an) * r).toFixed(1) + ' ' + (c - Math.cos(an) * r).toFixed(1);
+                cells.push(<path key={a + '-' + k} d={`M${p(r0, a0)} L${p(r1, a0)} A${r1} ${r1} 0 0 1 ${p(r1, a1)} L${p(r0, a1)} A${r0} ${r0} 0 0 0 ${p(r0, a0)} Z`} className={'bl-pz ' + cls} />);
+            }
+            const pr = v / vmax * R, pa = beta * AD;
+            return (
+                <svg className="bl-polar" viewBox={`0 0 ${S} ${S}`} role="img" aria-label="Wave encounter polar diagram (IMO MSC.1/Circ.1228)">
+                    <circle cx={c} cy={c} r={R} className="bl-pbg" />
+                    {cells}
+                    {[0.25, 0.5, 0.75, 1].map((f) => <g key={f}><circle cx={c} cy={c} r={R * f} className="bl-pgr" /><text x={c + 3} y={c - R * f + 11} className="bl-t xs">{Math.round(vmax * f)} kn</text></g>)}
+                    {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <line key={a} x1={c} y1={c} x2={c + Math.sin(a * AD) * R} y2={c - Math.cos(a * AD) * R} className="bl-pgr" />)}
+                    <text x={c} y={c - R - 8} textAnchor="middle" className="bl-t xs b">Head seas 0°</text><text x={c} y={c + R + 16} textAnchor="middle" className="bl-t xs b">Following 180°</text>
+                    <text x={c + R + 4} y={c + 4} className="bl-t xs">90°</text><text x={c - R - 4} y={c + 4} textAnchor="end" className="bl-t xs">270°</text>
+                    <circle cx={c + Math.sin(pa) * pr} cy={c - Math.cos(pa) * pr} r="7" className="bl-me" /><circle cx={c + Math.sin(pa) * pr} cy={c - Math.cos(pa) * pr} r="13" className="bl-pp-ring dk" />
+                </svg>
+            );
+        }
+        const BLHW_Q = [
+            ['A ship with a large GM will have', 'A short, quick (stiff) roll', ['A long, slow roll', 'No roll', 'A list']],
+            ['Synchronous rolling happens when', 'The wave encounter period is close to the ship\'s natural rolling period', ['The ship is stopped only', 'GM is zero', 'Waves are from ahead only']],
+            ['Parametric rolling is most likely when the encounter period is about', 'Half the natural rolling period, in head or following seas', ['Twice the rolling period', 'Equal to the pitch period only', 'Any period with beam seas']],
+            ['IMO MSC.1/Circ.1228 warns of surf-riding in following seas when speed exceeds about', '1.8 √L ÷ cos(180° − α) knots', ['10 knots always', '0.5 √L knots', 'The wave speed']],
+            ['To get out of synchronous rolling the master should', 'Change course and/or speed to change the encounter period', ['Increase GM by pumping ballast at sea immediately', 'Stop the engine', 'Do nothing']],
+            ['Deep water wave length for a 10 s period is about', '156 m', ['100 m', '15.6 m', '1000 m']],
+            ['Rolling period by the IS Code formula is', 'T = 2 C B ÷ √GM', ['T = GM ÷ B', 'T = B × GM', 'T = 2π √(L/g) only']]
+        ];
+        function BlHwTab() {
+            const [s, , set] = useErStore(BLHW_KEY, BLHW_DEF);
+            const [play, setPlay] = useState(!blReduce());
+            const L = pn(s.L), B = pn(s.B), d = pn(s.d), gm = pn(s.gm), v = pn(s.v) || 0, tw = pn(s.tw), beta = md360(pn(s.beta) || 0);
+            const TR = gm > 0 ? blRollT(L, B, d, gm) : NaN, te = blTe(tw, v, beta), lam = 1.56 * tw * tw;
+            const surfV = beta > 135 && beta < 225 ? 1.8 * Math.sqrt(L) / Math.cos((180 - beta) * AD) : NaN;
+            const syn = Math.abs(te / TR - 1) < 0.15, par = Math.abs(te / (TR / 2) - 1) < 0.15, surf = isFinite(surfV) && v > surfV;
+            const succ = lam > 0.8 * L && lam < 2 * L && beta > 135 && beta < 225;
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">Heavy Weather</h2>
+                    <ErTabs tabs={[['roll', 'Rolling period'], ['enc', 'Wave encounter (IMO 1228)'], ['act', 'Heavy weather actions'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view === 'roll' && <div className="bl-grid">
+                        <div className="card cx-card bl-stage">{isFinite(TR) && <BlRoll TR={TR} play={play} />}<div className="cx-btns"><button type="button" className="btn-ghost" onClick={() => setPlay(!play)}>{play ? '❚❚ Pause' : '▶ Play'}</button></div></div>
+                        <div className="card cx-card">
+                            <div className="cx-row"><CxField label="Length (m)" value={s.L} onChange={set('L')} /><CxField label="Breadth (m)" value={s.B} onChange={set('B')} /><CxField label="Mean draft (m)" value={s.d} onChange={set('d')} /><CxField label="GM corrected (m)" value={s.gm} onChange={set('gm')} /></div>
+                            <input type="range" className="cr-range" min="0.2" max="8" step="0.1" value={gm || 1} onChange={(e) => set('gm')(e.target.value)} aria-label="GM" />
+                            <div className="cx-grid"><CxOut l="Rolling period" v={cxF(TR, 1)} u="s" hi sub="IS Code: T = 2CB/√GM" /><CxOut l="Feel" v={TR < 9 ? 'Stiff' : TR > 22 ? 'Tender' : 'Comfortable'} sub={TR < 9 ? 'Violent roll, cargo and lashing loads high' : TR > 22 ? 'Slow roll: check GM and free surface' : 'Moderate'} /></div>
+                            <div className="cx-hint">C = 0.373 + 0.023 (B/d) − 0.043 (L/100). You can also find GM at sea by timing several rolls: GM = (2CB/T)².</div>
+                        </div>
+                    </div>}
+                    {s.view === 'enc' && <div className="bl-grid">
+                        <div className="card cx-card bl-stage"><BlPolar L={L} TR={TR} v={v} tw={tw} beta={beta} /><div className="bl-legrow"><span><i className="syn" />Synchronous rolling</span><span><i className="par" />Parametric rolling</span><span><i className="surf" />Surf-riding / broaching</span><span><i className="me" />Your ship</span></div></div>
+                        <div className="card cx-card">
+                            <div className="cx-row"><CxField label="Ship speed (kn)" value={s.v} onChange={set('v')} /><CxField label="Wave period (s)" value={s.tw} onChange={set('tw')} /><CxField label="Waves from, relative to bow (°)" value={s.beta} onChange={set('beta')} hint="0 head seas, 180 following" /></div>
+                            <input type="range" className="cr-range" min="0" max="359" value={Math.round(beta)} onChange={(e) => set('beta')(e.target.value)} aria-label="Relative wave direction" />
+                            <div className="cx-grid"><CxOut l="Wave length" v={cxF(lam, 0)} u="m" sub={'Wave speed ' + cxF(1.56 * tw / 0.5144, 0) + ' kn'} /><CxOut l="Encounter period" v={isFinite(te) ? te.toFixed(1) : '∞'} u="s" hi /><CxOut l="Rolling period" v={cxF(TR, 1)} u="s" sub="From the Rolling tab" /></div>
+                            {[[syn, 'Synchronous rolling: encounter period close to the rolling period. Change course or speed.'], [par, 'Parametric rolling: encounter period about half the rolling period. Change course and speed.'], [surf, 'Surf-riding / broaching risk: reduce speed below ' + cxF(surfV, 1) + ' kn or alter course.'], [succ, 'Successive high-wave attack: wave length 0.8 to 2 L in following seas. Avoid this heading if wave height is large.']].filter((x) => x[0]).map((x, i) => <div key={i} className="cx-status bad">{x[1]}</div>)}
+                            {!syn && !par && !surf && !succ && <div className="cx-status ok">No resonance zone at this course and speed.</div>}
+                            <div className="cx-hint">Based on IMO MSC.1/Circ.1228 (revised guidance to the master for avoiding dangerous situations in adverse weather). Deep water waves: λ = 1.56 T², c = 1.56 T m/s. Guidance only; the master's judgement and the ship's own experience come first.</div>
+                        </div>
+                    </div>}
+                    {s.view === 'act' && <div className="cx-two">
+                        <div className="card cx-card"><div className="card-title">Before the weather</div><ol className="cr-ol"><li>Check forecasts and routing; plan an alternative route or shelter.</li><li>Secure for sea: hatches, vents, deck stores, lashings re-tightened, cargo securing manual followed.</li><li>Check stability: GM, free surface, ballast; avoid slack tanks.</li><li>Rig lifelines, close weathertight doors, restrict deck access.</li><li>Brief the crew; galley and engine room prepared; steering in hand.</li></ol></div>
+                        <div className="card cx-card"><div className="card-title">In heavy weather</div><ul className="cr-ul"><li>Head or bow seas: reduce speed to stop slamming and green water; watch propeller racing.</li><li>Following seas: watch for surf-riding, broaching and parametric roll; reduce speed or alter course.</li><li>Heave to with the sea 2 to 3 points on the bow if needed.</li><li>Record the action and reasons in the log; inform the company.</li><li>After the weather: inspect cargo, lashings, hatch covers and report damage.</li></ul></div>
+                    </div>}
+                    {s.view === 'quiz' && <LnQuiz title="Heavy weather quiz" make={blQuiz(BLHW_Q)} />}
+                </div>
+            );
+        }
+
+        // ===== Tidal stream vectors =====
+        const BLTV_KEY = 'tfm_bl_tvec_v1';
+        const BLTV_DEF = () => ({ view: 'cts', crs: '060', spd: '12', set: '150', drift: '2.5', lw: '3', lwS: 'P', dist: '30' });
+        function blVec(deg, len) { return [Math.sin(deg * AD) * len, -Math.cos(deg * AD) * len]; }
+        function BlTri({ hdg, wtrk, spd, set: st, drift, play }) {
+            const W = 420, H = 360;
+            const w = blVec(wtrk, spd), tdv = blVec(st, drift), g = [w[0] + tdv[0], w[1] + tdv[1]];
+            const mx = Math.max(1, Math.hypot(...g), Math.hypot(...w), drift) * 1.15;
+            const sc = 250 / mx;
+            const o = [W / 2 - g[0] * sc / 2, H / 2 - g[1] * sc / 2];
+            const P = (v) => [o[0] + v[0] * sc, o[1] + v[1] * sc];
+            const A = P(w), G = P(g);
+            const t = useBlClock(play); const f = (t * 0.12) % 1;
+            const bx = o[0] + g[0] * sc * f, by = o[1] + g[1] * sc * f;
+            const gt = Math.atan2(g[0], -g[1]) / AD;
+            return (
+                <svg className="bl-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Tidal vector triangle">
+                    <BlSea W={W} H={H} id="tv" /><BlArrDefs />
+                    <line x1={o[0] - Math.sin(gt * AD) * 400} y1={o[1] + Math.cos(gt * AD) * 400} x2={o[0] + Math.sin(gt * AD) * 600} y2={o[1] - Math.cos(gt * AD) * 600} className="bl-dash" />
+                    <line x1={o[0]} y1={o[1]} x2={A[0]} y2={A[1]} className="bl-vec b big" markerEnd="url(#blAb)" />
+                    <line x1={A[0]} y1={A[1]} x2={G[0]} y2={G[1]} className="bl-vec g big" markerEnd="url(#blAg)" />
+                    <line x1={o[0]} y1={o[1]} x2={G[0]} y2={G[1]} className="bl-vec r big" markerEnd="url(#blAr)" />
+                    <text x={(o[0] + A[0]) / 2 - 8} y={(o[1] + A[1]) / 2} textAnchor="end" className="bl-t xs w b">Water track</text>
+                    <text x={(A[0] + G[0]) / 2 + 8} y={(A[1] + G[1]) / 2} className="bl-t xs w b">Tide</text>
+                    <text x={(o[0] + G[0]) / 2 + 8} y={(o[1] + G[1]) / 2 + 14} className="bl-t xs w b">Ground track</text>
+                    <BlShip L={46} B={10} x={bx} y={by} h={hdg} />
+                    <g transform={`translate(${W - 34} 34)`}><circle r="20" className="bl-dial" /><path d="M0 -16 L5 0 L0 -4 L-5 0 Z" fill="#fff" /><text y="-24" textAnchor="middle" className="bl-t xs w">N</text></g>
+                </svg>
+            );
+        }
+        const BLTV_Q = [
+            ['Set is', 'The direction towards which the tidal stream flows', ['The direction the stream comes from', 'The speed of the stream', 'The heading of the ship']],
+            ['Drift is', 'The speed (rate) of the tidal stream', ['The direction of the stream', 'Leeway', 'Distance run through the water']],
+            ['To find the course to steer you draw', 'The tide vector first, then swing the ship\'s speed from its end to the required track', ['Water track first, then tide', 'Ground track only', 'Only the leeway angle']],
+            ['Wind on the port side causes leeway to', 'Starboard: the water track is to starboard of the heading', ['Port', 'No leeway', 'Astern']],
+            ['If the tide is against you, speed made good is', 'Less than speed through the water', ['More than speed through the water', 'Equal to it', 'Zero always']],
+            ['The ground track (CMG) is the', 'Resultant of the water track and the tide', ['Same as the heading', 'Same as the tide', 'Reverse of the tide']]
+        ];
+        function BlTvTab() {
+            const [s, , set] = useErStore(BLTV_KEY, BLTV_DEF);
+            const [play, setPlay] = useState(!blReduce());
+            const crs = md360(pn(s.crs) || 0), V = pn(s.spd) || 0, st = md360(pn(s.set) || 0), dr = pn(s.drift) || 0, lw = (pn(s.lw) || 0) * (s.lwS === 'P' ? 1 : -1), dist = pn(s.dist);
+            let wtrk, hdg, cmg, smg, ok = true;
+            if (s.view === 'cts') {
+                const cross = dr * Math.sin((st - crs) * AD);
+                if (Math.abs(cross) >= V) { ok = false; wtrk = crs; } else wtrk = crs - Math.asin(cross / V) / AD;
+                smg = V * Math.cos((wtrk - crs) * AD) + dr * Math.cos((st - crs) * AD); cmg = crs; hdg = wtrk - lw;
+            } else {
+                hdg = crs; wtrk = crs + lw; const w = blVec(wtrk, V), t = blVec(st, dr); const g = [w[0] + t[0], w[1] + t[1]]; smg = Math.hypot(...g); cmg = md360(Math.atan2(g[0], -g[1]) / AD);
+            }
+            const eta = smg > 0 && isFinite(dist) ? dist / smg : NaN;
+            return (
+                <div className="tab-pane">
+                    <h2 className="section-title">Tidal Stream Vectors</h2>
+                    <ErTabs tabs={[['cts', 'Course to steer'], ['cmg', 'Course made good'], ['quiz', 'Quiz']]} value={s.view} onChange={set('view')} />
+                    {s.view !== 'quiz' && <div className="bl-grid">
+                        <div className="card cx-card bl-stage"><BlTri hdg={md360(hdg)} wtrk={md360(wtrk)} spd={V} set={st} drift={dr} play={play} /><div className="bl-legrow"><span><i style={{ background: '#60a5fa' }} />Water track (heading + leeway)</span><span><i style={{ background: '#4ade80' }} />Tidal stream</span><span><i style={{ background: '#f87171' }} />Ground track</span></div><div className="cx-btns"><button type="button" className="btn-ghost" onClick={() => setPlay(!play)}>{play ? '❚❚ Pause' : '▶ Play'}</button></div></div>
+                        <div className="card cx-card">
+                            <div className="cx-row"><CxField label={s.view === 'cts' ? 'Required track (°T)' : 'Heading (°T)'} value={s.crs} onChange={set('crs')} /><CxField label="Speed through water (kn)" value={s.spd} onChange={set('spd')} /><CxField label="Set (towards, °T)" value={s.set} onChange={set('set')} /><CxField label="Drift (kn)" value={s.drift} onChange={set('drift')} /></div>
+                            <input type="range" className="cr-range" min="0" max="359" value={Math.round(st)} onChange={(e) => set('set')(e.target.value)} aria-label="Set" />
+                            <div className="cx-row"><div><CxField label="Leeway (°)" value={s.lw} onChange={set('lw')} /><ErTabs tabs={[['P', 'Wind on port side'], ['S', 'Wind on starboard side']]} value={s.lwS} onChange={set('lwS')} /></div><CxField label="Distance to go (NM)" value={s.dist} onChange={set('dist')} /></div>
+                            {!ok && <div className="cx-status bad">The cross-track part of the tide is stronger than the ship's speed: the track cannot be held.</div>}
+                            <div className="cx-grid">{s.view === 'cts' ? <CxOut l="Course to steer" v={blDeg(hdg)} u="°T" hi sub={'Water track ' + blDeg(wtrk) + '°'} /> : <CxOut l="Course made good" v={blDeg(cmg)} u="°T" hi />}<CxOut l="Speed made good" v={cxF(smg, 1)} u="kn" hi /><CxOut l="Time to go" v={isFinite(eta) ? Math.floor(eta) + 'h ' + String(Math.round((eta % 1) * 60)).padStart(2, '0') + 'm' : '-'} sub={isFinite(dist) ? dist + ' NM' : ''} /></div>
+                            <div className="cx-hint">{s.view === 'cts' ? 'Chartwork: from the start, lay off the tide for 1 hour; from its end swing an arc of the ship\'s speed to cut the required track. The line from the tide end to the cut is the water track; allow for leeway into the wind to get the course to steer.' : 'Chartwork: lay off the water track for 1 hour, then the tide from its end. The line from the start to the tide end is the ground track and its length the speed made good.'}</div>
+                        </div>
+                    </div>}
+                    {s.view === 'quiz' && <LnQuiz title="Tidal vector quiz" make={blQuiz(BLTV_Q)} />}
+                </div>
+            );
+        }
+
         // =====================================================================
         // ===== Bridge tools =====
         // =====================================================================
@@ -13371,8 +14012,9 @@ const Proof = (function () {
             );
         }
 
-        const APP_VERSION = '3.13.0';
+        const APP_VERSION = '3.14.0';
         const WHATS_NEW = [
+            ['3.14.0', ['Bridge Learn: five new animated topics', 'Ship Handling: pivot point moving with the ship ahead, astern and on the thruster; turning circle with advance, transfer and tactical diameter against the IMO limits; squat and UKC side view (Barrass); bank effect, overtaking and meeting interaction', 'Mooring: lines coloured by load from wind and current, tap a line to learn its job, snap-back animation, MEG4 good practice', 'Compass Errors: compass rose with true, magnetic and compass north, CDMVT converter, gyro high or low, deviation curve', 'Heavy Weather: rolling ship in real time from GM, IMO MSC.1/Circ.1228 polar diagram for synchronous and parametric rolling and surf-riding', 'Tidal Vectors: course to steer and course made good with a crabbing ship on the vector triangle', 'Each topic has a quiz']],
             ['3.13.0', ['Engine Room split into Tools and Learn', 'New Learn topics with animations: Diesel Engines (2-stroke and 4-stroke cylinder, timing circle and indicator diagram moving together), Engine Systems (fuel oil, lube oil, central cooling and starting air flow diagrams, tap any part), Purifiers (bowl and gravity disc choice), Refrigeration (cycle and P-h diagram), Steering Gear (four-ram gear, 28 s timing test, pre-departure checks), OWS and MARPOL Annex I, Propeller and Slip (slip calculator and transverse thrust)', 'Every topic has a quiz']],
             ['3.12.0', ['BWE Planner: several stage plans side by side. New plan as a copy, BWMP sequence, Plan 1 or blank; rename, delete, switch; Compare plans page (pump time, lightest point, lowest drafts, highest SF and BM, CHECK stages, tanks at final) with the best in green; Excel carries a Compare plans sheet; backup keeps all plans']],
             ['3.11.1', ['BWE Planner: Backup file and Restore file buttons; Excel export in colour with formulas: Stage Plan with checks, Before-After for every stage, Tanks with initial in blue and final in green, Levels, Settings']],
@@ -13449,16 +14091,21 @@ const Proof = (function () {
             { key: 'eref', label: 'Refrigeration', c: '#0284c7', cd: '#7dd3fc' },
             { key: 'estg', label: 'Steering Gear', c: '#0f766e', cd: '#5eead4' },
             { key: 'eows', label: 'OWS & MARPOL I', c: '#15803d', cd: '#86efac' },
-            { key: 'eprop', label: 'Propeller & Slip', c: '#b45309', cd: '#fcd34d' }
+            { key: 'eprop', label: 'Propeller & Slip', c: '#b45309', cd: '#fcd34d' },
+            { key: 'shand', label: 'Ship Handling', c: '#0369a1', cd: '#7dd3fc' },
+            { key: 'mline', label: 'Mooring', c: '#b45309', cd: '#fcd34d' },
+            { key: 'cmpl', label: 'Compass Errors', c: '#4338ca', cd: '#a5b4fc' },
+            { key: 'hwx', label: 'Heavy Weather', c: '#334155', cd: '#cbd5e1' },
+            { key: 'tvec', label: 'Tidal Vectors', c: '#047857', cd: '#6ee7b7' }
         ];
         const TAB_GROUPS = [
             { name: 'Voyage', icon: 'g0', keys: ['rob', 'eta', 'speed', 'time', 'load'] },
-            { name: 'Bridge', icon: 'gB', keys: ['gcs', 'tide', 'ukc', 'wop', 'cfix', 'cerr', 'lights', 'rplot', 'anch', 'met', 'storm', 'colreg', 'buoy', 'signals', 'gmdss', 'ecdis', 'radar', 'passage', 'sar'], clusters: [
+            { name: 'Bridge', icon: 'gB', keys: ['gcs', 'tide', 'ukc', 'wop', 'cfix', 'cerr', 'lights', 'rplot', 'anch', 'met', 'storm', 'colreg', 'buoy', 'signals', 'gmdss', 'ecdis', 'radar', 'passage', 'sar', 'shand', 'mline', 'cmpl', 'hwx', 'tvec'], clusters: [
                 { id: 'pass', name: 'Passage', icon: 'gcs', c: '#0369a1', keys: ['gcs', 'tide', 'ukc', 'wop'] },
                 { id: 'pos', name: 'Position', icon: 'cfix', c: '#6d28d9', keys: ['cfix', 'cerr', 'lights'] },
                 { id: 'watch', name: 'Watch', icon: 'rplot', c: '#15803d', keys: ['rplot', 'anch'] },
                 { id: 'wx', name: 'Weather', icon: 'met', c: '#65a30d', keys: ['met', 'storm'] },
-                { id: 'learn', name: 'Learn', icon: 'colreg', c: '#b91c1c', keys: ['colreg', 'buoy', 'signals', 'gmdss', 'ecdis', 'radar', 'passage', 'sar'] }] },
+                { id: 'learn', name: 'Learn', icon: 'colreg', c: '#b91c1c', keys: ['colreg', 'buoy', 'signals', 'gmdss', 'ecdis', 'radar', 'passage', 'sar', 'shand', 'mline', 'cmpl', 'hwx', 'tvec'] }] },
             { name: 'Cargo & Stability', short: 'Cargo', icon: 'g1', keys: ['vent', 'dwt', 'hydro', 'bwe', 'calc'] },
             { name: 'Engine Room', short: 'Engine', icon: 'gE', keys: ['orb', 'fco', 'bunk', 'perf', 'ecalc', 'edsl', 'esys', 'epur', 'eref', 'estg', 'eows', 'eprop'], clusters: [
                 { id: 'etools', name: 'Tools', icon: 'perf', c: '#c2410c', keys: ['orb', 'fco', 'bunk', 'perf', 'ecalc'] },
@@ -13486,6 +14133,11 @@ const Proof = (function () {
             buoy: 'IALA lateral, cardinal and other marks, quiz',
             sar: 'Man overboard turns, search patterns, actions',
             edsl: '2-stroke and 4-stroke animated, timing, P-V diagram',
+            shand: 'Pivot point, turning circle, squat, bank and interaction',
+            mline: 'Mooring lines and loads, snap-back, good practice',
+            cmpl: 'Variation, deviation, gyro error, deviation curve',
+            hwx: 'Rolling period, IMO 1228 encounter diagram, actions',
+            tvec: 'Course to steer, course made good, leeway',
             esys: 'Fuel, lube oil, cooling and starting air flow diagrams',
             epur: 'Purifier bowl, gravity disc choice, clarifier, faults',
             eref: 'Refrigeration cycle animation, P-h diagram, faults',
@@ -13538,6 +14190,11 @@ const Proof = (function () {
             radar: 'radar arpa relative true vectors sea stabilised ground stabilised trails cpa tcpa x band s band false echoes side lobe multiple echoes second trace trial manoeuvre target swap',
             colreg: 'colregs collision regulations rules of the road lights shapes day shapes navigation lights masthead sidelight stern light sound signals fog signals whistle restricted visibility head on crossing overtaking give way stand on quiz nuc ram cbd fishing trawler towing pilot anchor aground',
             buoy: 'iala buoyage buoys marks lateral cardinal isolated danger safe water special mark emergency wreck region a region b topmark light characteristics quiz',
+            shand: 'ship handling manoeuvring pivot point turning circle advance transfer tactical diameter squat barrass ukc bank effect interaction overtaking meeting learn',
+            mline: 'mooring lines head breast spring stern snap back meg4 ocimf wind current force mbl winch brake learn',
+            cmpl: 'compass error variation deviation gyro error cdmvt high low deviation card curve magnetic true learn',
+            hwx: 'heavy weather rolling period gm synchronous parametric rolling surf riding broaching msc.1/circ.1228 polar encounter wave learn',
+            tvec: 'tidal stream vector course to steer cts cmg smg set drift leeway chartwork triangle learn',
             edsl: 'diesel engine two stroke four stroke 2-stroke 4-stroke crosshead trunk piston uniflow scavenge timing diagram valve timing indicator diagram pv cycle compression injection learn',
             esys: 'engine systems fuel oil system lube oil lubricating cooling central cooling jacket ht lt sea water starting air compressor receiver booster viscometer mixing tank cylinder oil learn',
             epur: 'purifier separator clarifier gravity disc dam ring interface seal water sludge discharge centrifuge alcap learn',
@@ -13611,6 +14268,11 @@ const Proof = (function () {
             estg: <><circle cx="12" cy="12" r="3" /><path d="M12 9V3M3 6h7M14 6h7M3 18h7M14 18h7M12 15v6" /></>,
             eows: <><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" /><path d="M9 15h6" /></>,
             eprop: <><circle cx="12" cy="12" r="2" /><path d="M12 10c-1-4 0-7 2-8 1 2 0 5-2 8zM14 12.5c4 .5 6 2.5 6 4.5-2 0-4.5-1.5-6-4.5zM10 13c-2.5 3-5 4-7 3.5 .5-2 3-3.5 7-3.5z" /></>,
+            shand: <><path d="M12 3c3 2 3 6 3 9v8H9v-8c0-3 0-7 3-9z" /><path d="M4 14a8 8 0 0 0 3 6" /><path d="M5.5 19.5 7 20l.3-1.6" /></>,
+            mline: <><path d="M4 18h16" /><circle cx="7" cy="18" r="1.6" /><path d="M7 16.5C9 10 15 9 19 6" /><path d="M17 4l2 2-2 2" /></>,
+            cmpl: <><circle cx="12" cy="12" r="9" /><path d="M12 5l2.5 7L12 19l-2.5-7z" /></>,
+            hwx: <><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" /><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" /><path d="M8 9l4-5 4 5" /></>,
+            tvec: <><path d="M4 20 10 6" /><path d="M10 6l8 6" /><path d="M4 20l14-8" strokeDasharray="2 2" /></>,
             sar: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.5" /><path d="M6.3 6.3l3.2 3.2M17.7 6.3l-3.2 3.2M6.3 17.7l3.2-3.2M17.7 17.7l-3.2-3.2" /></>,
             cerr: <><circle cx="12" cy="12" r="9" /><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21" /><path d="m12 7.5 1.6 4.5-1.6 4.5-1.6-4.5z" /></>,
             gE: <><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></>,
@@ -14689,6 +15351,11 @@ const Proof = (function () {
                             {activeTab === 46 && <SteerTab />}
                             {activeTab === 47 && <OwsTab />}
                             {activeTab === 48 && <PropTab />}
+                            {activeTab === 49 && <BlShandTab />}
+                            {activeTab === 50 && <BlMoorTab />}
+                            {activeTab === 51 && <BlCompTab />}
+                            {activeTab === 52 && <BlHwTab />}
+                            {activeTab === 53 && <BlTvTab />}
                         </div>
                     </div>
                     </main>

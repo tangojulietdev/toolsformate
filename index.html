@@ -1836,6 +1836,73 @@
         .pr-pitch { width: 100%; max-width: 320px; display: block; margin: 8px auto 0; color: var(--text-2); }
         .pr-helix { fill: none; stroke: #b45309; stroke-width: 2.5; } .pr-dim { stroke: var(--text-2); stroke-width: 1.5; }
         @media (prefers-reduced-motion: reduce) { .el-flow, .el-spray, .el-airflow, .el-exflow, .pu-in, .pu-oilout, .pu-wout, .pu-discs.spin { animation: none; } }
+        /* ===== Bridge Learn 2 ===== */
+        .bl-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, 1fr); gap: 14px; align-items: start; }
+        @media (max-width: 900px) { .bl-grid { grid-template-columns: minmax(0, 1fr); } }
+        .bl-stage { padding: 10px; background: linear-gradient(160deg, var(--surface), var(--surface-2)); }
+        .bl-stage.dark { background: linear-gradient(160deg, #0f2540, #0a1628); }
+        .bl-stage.dark .bl-legrow, .bl-stage.dark .bl-cap { color: #cbd5e1; }
+        .bl-svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+        .bl-rose { width: 100%; max-width: 320px; display: block; margin: 0 auto; }
+        .bl-polar { width: 100%; max-width: 360px; display: block; margin: 0 auto; }
+        .bl-dev { width: 100%; display: block; margin: 8px 0; cursor: crosshair; }
+        .bl-t { fill: var(--text-2); font-size: 11px; font-family: var(--font); } .bl-t.xs { font-size: 10px; } .bl-t.sm { font-size: 12px; } .bl-t.b { font-weight: 700; } .bl-t.w { fill: #f1f5f9; }
+        .bl-t.tn { fill: #f8fafc; } .bl-t.mn { fill: #38bdf8; } .bl-t.cn { fill: #fbbf24; }
+        .bl-rip { fill: none; stroke: rgba(255, 255, 255, .07); stroke-width: 1.5; }
+        .bl-ripl { animation: blRip 6s linear infinite; } @keyframes blRip { to { transform: translateX(-60px); } }
+        .bl-hull { fill: #e2e8f0; stroke: #0f172a; stroke-width: 1.2; }
+        .bl-ship.b .bl-hull { fill: #fde68a; }
+        .bl-hatch { fill: #b91c1c; opacity: .85; } .bl-ship.b .bl-hatch { fill: #1d4ed8; }
+        .bl-house { fill: #f8fafc; stroke: #334155; stroke-width: .8; }
+        .bl-trail { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        .bl-trail.bw { stroke: #fbbf24; } .bl-trail.st { stroke: #60a5fa; stroke-dasharray: 5 4; } .bl-trail.pv { stroke: rgba(244, 114, 182, .7); stroke-width: 1.5; }
+        .bl-pp { fill: #f472b6; stroke: #fff; stroke-width: 1.5; }
+        .bl-pp-ring { fill: none; stroke: #f472b6; stroke-width: 2; animation: blPulse 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        .bl-pp-ring.dk { stroke: var(--accent); }
+        @keyframes blPulse { from { opacity: 1; transform: scale(.6); } to { opacity: 0; transform: scale(1.6); } }
+        .bl-vec { stroke: #fbbf24; stroke-width: 3; stroke-linecap: round; } .bl-vec.w { stroke: #fff; } .bl-vec.r { stroke: #f87171; } .bl-vec.b { stroke: #60a5fa; } .bl-vec.g { stroke: #4ade80; } .bl-vec.big { stroke-width: 4; }
+        .bl-legbox { fill: rgba(2, 6, 23, .55); }
+        .bl-dash { stroke: rgba(255, 255, 255, .35); stroke-width: 1.5; stroke-dasharray: 6 6; }
+        .bl-tc { fill: none; stroke: #fbbf24; stroke-width: 2.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+        .bl-dim { stroke: #fbbf24; stroke-width: 1.5; } .bl-dim.g { stroke: #4ade80; } .bl-dim.r { stroke: #f87171; }
+        .bl-flowln { stroke: rgba(255, 255, 255, .55); stroke-width: 1.5; stroke-dasharray: 14 18; animation: blFlow 1s linear infinite; fill: none; }
+        @keyframes blFlow { to { stroke-dashoffset: 32; } }
+        .bl-prof { fill: #334155; stroke: #0f172a; stroke-width: 1.5; } .bl-wl { stroke: #e0f2fe; stroke-width: 2; }
+        .bl-bank { fill: #a3a37a; stroke: #6b6b4b; stroke-width: 2; }
+        .bl-zone.hi { fill: rgba(239, 68, 68, .55); } .bl-zone.lo { fill: rgba(59, 130, 246, .6); }
+        .bl-cap { font-size: 13px; line-height: 1.5; color: var(--text-2); margin-top: 8px; min-height: 40px; }
+        .bl-keys { display: grid; gap: 8px; }
+        .bl-kp { display: grid; gap: 2px; padding: 9px 12px; border-radius: var(--r-sm); background: var(--surface-2); border-left: 3px solid var(--accent); }
+        .bl-kp b { font-size: 13.5px; } .bl-kp span { font-size: 13px; line-height: 1.45; color: var(--text-2); }
+        .bl-legrow { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--text-2); margin-top: 8px; }
+        .bl-legrow span { display: inline-flex; align-items: center; gap: 6px; } .bl-legrow i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+        .bl-legrow i.syn { background: rgba(239, 68, 68, .75); } .bl-legrow i.par { background: rgba(245, 158, 11, .75); } .bl-legrow i.surf { background: rgba(124, 58, 237, .75); } .bl-legrow i.me { background: var(--accent); border-radius: 50%; }
+        .bl-quay { fill: #94a3b8; } .bl-quayed { fill: #facc15; }
+        .bl-fender { fill: #1f2937; }
+        .bl-line { fill: none; stroke-width: 3; stroke-linecap: round; transition: stroke .3s; } .bl-line.on { stroke-width: 5; filter: drop-shadow(0 0 4px #fff); }
+        .bl-hit { fill: none; stroke: transparent; stroke-width: 14; }
+        .bl-bollard { fill: #334155; stroke: #0f172a; }
+        .bl-snap { stroke: #ef4444; stroke-width: 3; stroke-linecap: round; }
+        .bl-snapz { fill: rgba(239, 68, 68, .18); stroke: #ef4444; stroke-dasharray: 4 4; }
+        .bl-dial { fill: rgba(2, 6, 23, .45); stroke: rgba(255, 255, 255, .5); }
+        .bl-tick { stroke: #94a3b8; stroke-width: 1.2; }
+        .bl-rot { transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
+        .bl-rose .bl-hull { fill: #cbd5e1; }
+        .bl-hd { stroke: #f1f5f9; stroke-width: 1.5; stroke-dasharray: 3 3; }
+        .bl-n { stroke-width: 3; stroke-linecap: round; } .bl-n.tn, .bl-nd.tn { stroke: #f8fafc; fill: #f8fafc; } .bl-n.mn, .bl-nd.mn { stroke: #38bdf8; fill: #38bdf8; } .bl-n.cn, .bl-nd.cn { stroke: #fbbf24; fill: #fbbf24; }
+        .bl-ax { stroke: var(--text-2); } .bl-gl { stroke: var(--border); }
+        .bl-devl { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+        .bl-cdmvt { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0; }
+        .bl-cdmvt div { display: grid; justify-items: center; padding: 8px 4px; border-radius: var(--r-sm); background: var(--surface-2); text-align: center; }
+        .bl-cdmvt div.h { background: var(--accent-soft); }
+        .bl-cdmvt b { font-size: 20px; color: var(--accent); } .bl-cdmvt span { font-size: 11px; color: var(--muted); } .bl-cdmvt em { font-style: normal; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+        .bl-sect { fill: #e2e8f0; stroke: #0f172a; stroke-width: 2; } .bl-hatch2 { fill: #b91c1c; } .bl-cl { stroke: #64748b; stroke-dasharray: 4 4; }
+        .bl-wave { fill: rgba(14, 116, 144, .85); }
+        .bl-pbg { fill: var(--surface-2); stroke: var(--border); }
+        .bl-pgr { fill: none; stroke: var(--border); stroke-width: 1; }
+        .bl-pz.syn { fill: rgba(239, 68, 68, .55); } .bl-pz.par { fill: rgba(245, 158, 11, .55); } .bl-pz.surf { fill: rgba(124, 58, 237, .5); }
+        .bl-me { fill: var(--accent); stroke: #fff; stroke-width: 2; }
+        @media (prefers-reduced-motion: reduce) { .bl-ripl, .bl-flowln, .bl-pp-ring { animation: none; } .bl-rot { transition: none; } }
         .ce-sky { width: 100%; max-width: 460px; display: block; margin: 0 auto 8px; }
         .ce-sky .ce-card { fill: rgba(255,255,255,.75); font: 700 12px var(--font); }
         .ce-sky .ce-lbl { fill: rgba(255,255,255,.85); font: 500 9.5px var(--font); pointer-events: none; }
@@ -2109,7 +2176,7 @@
 </head>
 <body>
     <div id="root"></div>
-    <script src="app.js?v=3.13.0" defer></script>
+    <script src="app.js?v=3.14.0" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(e){console.log("SW failed",e)})})}</script>
 </body>
 </html>
