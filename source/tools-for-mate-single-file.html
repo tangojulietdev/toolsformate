@@ -1904,6 +1904,19 @@
         .bl-pz.syn { fill: rgba(239, 68, 68, .55); } .bl-pz.par { fill: rgba(245, 158, 11, .55); } .bl-pz.surf { fill: rgba(124, 58, 237, .5); }
         .bl-me { fill: var(--accent); stroke: #fff; stroke-width: 2; }
         @media (prefers-reduced-motion: reduce) { .bl-ripl, .bl-flowln, .bl-pp-ring { animation: none; } .bl-rot { transition: none; } }
+        /* ===== ROB by tank ===== */
+        .rt-wrap { display: grid; gap: 14px; }
+        .rt-tk .input-field { min-width: 64px; padding: 6px 8px; min-height: 36px; }
+        .rt-tk td:first-child .input-field { min-width: 120px; }
+        .rt-tk .input-field.n { text-align: right; max-width: 96px; }
+        .rt-act { white-space: nowrap; } .rt-act .btn-ghost { min-height: 32px; padding: 2px 9px; margin: 0 2px; }
+        .rt-leg { border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px; margin-bottom: 12px; background: var(--surface-2); }
+        .rt-lh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; } .rt-lh .btn-ghost { min-height: 30px; padding: 2px 10px; margin: 0; }
+        .rt-lg { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+        .rt-chk { display: flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--text-2); margin-top: 6px; cursor: pointer; }
+        .rt-sum { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+        .rt-sum b { color: var(--text); }
+        .rt-bad, .rt-sum b.rt-bad { color: var(--bad) !important; font-weight: 700; }
         .ce-sky { width: 100%; max-width: 460px; display: block; margin: 0 auto 8px; }
         .ce-sky .ce-card { fill: rgba(255,255,255,.75); font: 700 12px var(--font); }
         .ce-sky .ce-lbl { fill: rgba(255,255,255,.85); font: 500 9.5px var(--font); pointer-events: none; }
@@ -12350,6 +12363,176 @@ const Proof = (function () {
             );
         }
 
+        // ===== ROB by tank (FO / DO, ECA) =====
+        const RT_KEY = 'tfm_rob_tanks_v1';
+        let rtSeq = 1; const rtId = () => 't' + Date.now().toString(36) + (rtSeq++);
+        const RT_DEF = () => ({
+            tanks: [
+                { id: 'a1', name: 'FO 1 P', type: 'FO', cap: '', dens: '0.985', rob: '', keep: false },
+                { id: 'a2', name: 'FO 1 S', type: 'FO', cap: '', dens: '0.985', rob: '', keep: false },
+                { id: 'a3', name: 'FO Settling', type: 'FO', cap: '', dens: '0.985', rob: '', keep: true },
+                { id: 'a4', name: 'FO Service', type: 'FO', cap: '', dens: '0.985', rob: '', keep: true },
+                { id: 'a5', name: 'DO Storage', type: 'DO', cap: '', dens: '0.86', rob: '', keep: false },
+                { id: 'a6', name: 'DO Service', type: 'DO', cap: '', dens: '0.86', rob: '', keep: true }
+            ],
+            draw: 'order', fill: '90', aux: '0', minDo: '',
+            legs: [{ id: 'l1', from: '', to: '', dist: '', eca: '', ecaAll: false, mode: 'E', port: '', portEca: false, bfo: '', bdo: '' }],
+            vLeg: 0, vCond: 'arr'
+        });
+        function rtDraw(amt, tanks, type, qty, how) {
+            if (qty <= 0) return;
+            let idx = tanks.map((t, i) => i).filter((i) => tanks[i].type === type && !tanks[i].keep);
+            if (!idx.length) idx = tanks.map((t, i) => i).filter((i) => tanks[i].type === type);
+            if (!idx.length) return;
+            if (how === 'prop') {
+                const tot = idx.reduce((a, i) => a + Math.max(0, amt[i]), 0);
+                if (tot <= 0) { amt[idx[idx.length - 1]] -= qty; return; }
+                const take = Math.min(qty, tot);
+                idx.forEach((i) => { amt[i] -= take * Math.max(0, amt[i]) / tot; });
+                if (qty > take) amt[idx[idx.length - 1]] -= qty - take;
+                return;
+            }
+            let left = qty;
+            idx.forEach((i) => { if (left <= 0) return; const t = Math.min(left, Math.max(0, amt[i])); amt[i] -= t; left -= t; });
+            if (left > 0) amt[idx[idx.length - 1]] -= left;
+        }
+        function rtFill(amt, tanks, type, qty, fillPct) {
+            if (qty <= 0) return 0;
+            let idx = tanks.map((t, i) => i).filter((i) => tanks[i].type === type && !tanks[i].keep);
+            if (!idx.length) idx = tanks.map((t, i) => i).filter((i) => tanks[i].type === type);
+            if (!idx.length) return qty;
+            let left = qty;
+            idx.forEach((i) => { if (left <= 0) return; const cap = pn(tanks[i].cap), d = pn(tanks[i].dens) || 1; if (!(cap > 0)) return; const room = Math.max(0, cap * d * fillPct / 100 - amt[i]); const t = Math.min(room, left); amt[i] += t; left -= t; });
+            if (left > 0) { const free = idx.find((i) => !(pn(tanks[i].cap) > 0)); if (free != null) { amt[free] += left; left = 0; } }
+            return left; // tonnes that did not fit
+        }
+        function rtCalc(s, profiles, portRate) {
+            const T = s.tanks, aux = Math.max(0, pn(s.aux) || 0), fillPct = pn(s.fill) || 90;
+            let amt = T.map((t) => pn(t.rob) || 0);
+            const sum = (a, type) => a.reduce((x, v, i) => x + (T[i].type === type ? v : 0), 0);
+            const start = { amt: [...amt], fo: sum(amt, 'FO'), do: sum(amt, 'DO') };
+            const legs = s.legs.map((l) => {
+                const p = profiles[l.mode] || profiles.E;
+                const dist = pn(l.dist) || 0, spd = pn(p.speed) || 0, rate = pn(p.fuel) || 0;
+                const seaD = spd > 0 ? dist / (spd * 24) : 0;
+                const ecaNM = l.ecaAll ? dist : Math.min(dist, Math.max(0, pn(l.eca) || 0));
+                const ecaD = spd > 0 ? ecaNM / (spd * 24) : 0, outD = seaD - ecaD;
+                const auxD = Math.min(aux, rate);
+                const seaDO = ecaD * rate + outD * auxD, seaFO = outD * (rate - auxD);
+                rtDraw(amt, T, 'FO', seaFO, s.draw); rtDraw(amt, T, 'DO', seaDO, s.draw);
+                const arr = [...amt];
+                const pd = pn(l.port) || 0, pr = pn(portRate) || 0;
+                const portDO = l.portEca ? pd * pr : pd * Math.min(aux, pr), portFO = pd * pr - portDO;
+                rtDraw(amt, T, 'FO', portFO, s.draw); rtDraw(amt, T, 'DO', portDO, s.draw);
+                const bfo = pn(l.bfo) || 0, bdo = pn(l.bdo) || 0;
+                const overFO = rtFill(amt, T, 'FO', bfo, fillPct), overDO = rtFill(amt, T, 'DO', bdo, fillPct);
+                const dep = [...amt];
+                return { l, p, seaD, ecaD, ecaNM, seaFO, seaDO, portFO, portDO, arr, dep, arrFO: sum(arr, 'FO'), arrDO: sum(arr, 'DO'), depFO: sum(dep, 'FO'), depDO: sum(dep, 'DO'), overFO, overDO, neg: T.filter((t, i) => arr[i] < -0.05 || dep[i] < -0.05).map((t) => t.name) };
+            });
+            return { start, legs };
+        }
+        function rtExcel(s, R) {
+            const T = s.tanks;
+            const conds = [['Start (departure)', R.start.amt]];
+            R.legs.forEach((g, i) => { const nm = (g.l.to || 'Leg ' + (i + 1)); conds.push([nm + ' arrival', g.arr], [nm + ' departure', g.dep]); });
+            const rows = [[{ v: 'ROB by tank (tonnes)', s: 1 }], ['Made with Meridian Tools for Mate. Draw rule: ' + (s.draw === 'prop' ? 'spread over tanks' : 'tanks in listed order') + '. Service and settling tanks marked "keep full" stay constant.'], [],
+                [{ v: 'Tank', s: 2 }, { v: 'Type', s: 2 }, { v: '100% m³', s: 2 }, { v: 'Density', s: 2 }, ...conds.map((c) => ({ v: c[0], s: 2 }))]];
+            T.forEach((t, i) => rows.push([t.name, t.type, pn(t.cap) || '', pn(t.dens) || '', ...conds.map((c) => Math.round(c[1][i] * 10) / 10)]));
+            const r0 = 5, r1 = 4 + T.length;
+            ['FO', 'DO'].forEach((ty) => rows.push([{ v: 'Total ' + ty, s: 9 }, ty, '', '', ...conds.map((c, k) => ({ f: 'SUMIF($B$' + r0 + ':$B$' + r1 + ',"' + ty + '",' + otxCol(4 + k) + '$' + r0 + ':' + otxCol(4 + k) + '$' + r1 + ')', s: 9 }))]));
+            rows.push([]); rows.push([{ v: 'Legs', s: 9 }]);
+            rows.push(['From', 'To', 'Distance NM', 'ECA NM', 'Sea days', 'FO used sea t', 'DO used sea t', 'Port days', 'FO used port t', 'DO used port t', 'Bunker FO t', 'Bunker DO t'].map((v) => ({ v, s: 2 })));
+            R.legs.forEach((g) => rows.push([g.l.from, g.l.to, pn(g.l.dist) || 0, Math.round(g.ecaNM), Math.round(g.seaD * 100) / 100, Math.round(g.seaFO * 10) / 10, Math.round(g.seaDO * 10) / 10, pn(g.l.port) || 0, Math.round(g.portFO * 10) / 10, Math.round(g.portDO * 10) / 10, pn(g.l.bfo) || 0, pn(g.l.bdo) || 0]));
+            const sh = otxSheet(rows, [18, 8, 11, 9, ...conds.map(() => 17)], {});
+            return otxBook([['ROB by tank', sh]]);
+        }
+        function RobTanks({ profiles, portRate }) {
+            const [s, setS, set] = useErStore(RT_KEY, RT_DEF);
+            const [msg, setMsg] = useState('');
+            const R = rtCalc(s, profiles, portRate);
+            const upT = (i, k, v) => setS((o) => ({ ...o, tanks: o.tanks.map((t, j) => (j === i ? { ...t, [k]: v } : t)) }));
+            const upL = (i, k, v) => setS((o) => ({ ...o, legs: o.legs.map((t, j) => (j === i ? { ...t, [k]: v } : t)) }));
+            const mvT = (i, d) => setS((o) => { const a = [...o.tanks]; const j = i + d; if (j < 0 || j >= a.length) return o; [a[i], a[j]] = [a[j], a[i]]; return { ...o, tanks: a }; });
+            const addT = (type) => setS((o) => ({ ...o, tanks: [...o.tanks, { id: rtId(), name: type + ' ' + (o.tanks.filter((t) => t.type === type).length + 1), type, cap: '', dens: type === 'FO' ? '0.985' : '0.86', rob: '', keep: false }] }));
+            const addL = () => setS((o) => { const p = o.legs[o.legs.length - 1]; return { ...o, legs: [...o.legs, { id: rtId(), from: p ? p.to : '', to: '', dist: '', eca: '', ecaAll: false, mode: p ? p.mode : 'E', port: '', portEca: false, bfo: '', bdo: '' }] }; });
+            const vl = Math.min(s.vLeg, R.legs.length - 1);
+            const view = vl < 0 || s.vCond === 'start' ? R.start.amt : s.vCond === 'arr' ? R.legs[vl].arr : R.legs[vl].dep;
+            const vName = s.vCond === 'start' ? 'Start (departure)' : (R.legs[vl].l.to || 'Leg ' + (vl + 1)) + (s.vCond === 'arr' ? ' arrival' : ' departure');
+            const tot = (a, ty) => a.reduce((x, v, i) => x + (s.tanks[i] && s.tanks[i].type === ty ? v : 0), 0);
+            const m3 = (t, v) => { const d = pn(t.dens); return d > 0 ? v / d : NaN; };
+            const pct = (t, v) => { const c = pn(t.cap); return c > 0 ? m3(t, v) / c * 100 : NaN; };
+            const copyLc = () => { const L = ['ROB by tank, ' + vName, 'Tank\tType\tt\tm³\t%']; s.tanks.forEach((t, i) => L.push([t.name, t.type, view[i].toFixed(1), isFinite(m3(t, view[i])) ? m3(t, view[i]).toFixed(1) : '', isFinite(pct(t, view[i])) ? pct(t, view[i]).toFixed(1) : ''].join('\t'))); L.push('Total FO\t\t' + tot(view, 'FO').toFixed(1)); L.push('Total DO\t\t' + tot(view, 'DO').toFixed(1)); erCopy(L.join('\n'), () => setMsg('Copied: ' + vName)); };
+            const excel = () => { try { const b = rtExcel(s, R); const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = 'rob-by-tank.xlsx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); setMsg('Excel saved: every tank at every arrival and departure.'); } catch (e) { setMsg('Excel export failed.'); } };
+            const minDo = pn(s.minDo);
+            const pOpts = [['S', profiles.S.name || 'Super eco'], ['E', profiles.E.name || 'Eco'], ['F', profiles.F.name || 'Full']];
+            return (
+                <div className="rt-wrap">
+                    <div className="card cx-card">
+                        <div className="card-title">Tanks and ROB at first departure</div>
+                        <div className="bw-scroll"><table className="bw-steps er-pt rt-tk"><thead><tr><th>Tank</th><th>Fuel</th><th className="n">100% (m³)</th><th className="n">Density</th><th className="n">ROB (t)</th><th>Keep full</th><th /></tr></thead><tbody>
+                            {s.tanks.map((t, i) => <tr key={t.id}>
+                                <td><input className="input-field" value={t.name} onChange={(e) => upT(i, 'name', e.target.value)} aria-label="Tank name" /></td>
+                                <td><select className="input-field" value={t.type} onChange={(e) => upT(i, 'type', e.target.value)} aria-label="Fuel type"><option value="FO">FO</option><option value="DO">DO</option></select></td>
+                                <td><input className="input-field n" inputMode="decimal" value={t.cap} placeholder="opt." onChange={(e) => upT(i, 'cap', e.target.value)} aria-label="Capacity m3" /></td>
+                                <td><input className="input-field n" inputMode="decimal" value={t.dens} onChange={(e) => upT(i, 'dens', e.target.value)} aria-label="Density" /></td>
+                                <td><input className="input-field n" inputMode="decimal" value={t.rob} placeholder="0" onChange={(e) => upT(i, 'rob', e.target.value)} aria-label="ROB tonnes" /></td>
+                                <td style={{ textAlign: 'center' }}><input type="checkbox" checked={!!t.keep} onChange={(e) => upT(i, 'keep', e.target.checked)} aria-label="Service or settling, kept full" /></td>
+                                <td className="rt-act"><button type="button" className="btn-ghost" onClick={() => mvT(i, -1)} aria-label="Move up">↑</button><button type="button" className="btn-ghost" onClick={() => mvT(i, 1)} aria-label="Move down">↓</button><button type="button" className="btn-ghost" onClick={() => setS((o) => ({ ...o, tanks: o.tanks.filter((_, j) => j !== i) }))} aria-label="Delete tank">✕</button></td>
+                            </tr>)}
+                        </tbody><tfoot><tr><td colSpan="4"><b>Total FO / DO</b></td><td className="n"><b>{R.start.fo.toFixed(1)} / {R.start.do.toFixed(1)}</b></td><td colSpan="2" /></tr></tfoot></table></div>
+                        <div className="cx-btns"><button type="button" className="btn-ghost" onClick={() => addT('FO')}>+ FO tank</button><button type="button" className="btn-ghost" onClick={() => addT('DO')}>+ DO tank</button></div>
+                        <div className="cx-row" style={{ marginTop: 10 }}>
+                            <ErSel label="Take consumption from" value={s.draw} onChange={set('draw')} opts={[['order', 'Tanks in listed order (top first)'], ['prop', 'Spread over all tanks']]} />
+                            <CxField label="Always on DO, also outside ECA (t/day)" value={s.aux} onChange={set('aux')} hint="Part of the daily figure burned on DO anyway, e.g. generators. 0 if all on FO." />
+                            <CxField label="Bunker fill limit (%)" value={s.fill} onChange={set('fill')} />
+                            <CxField label="Minimum DO to keep (t)" value={s.minDo} onChange={set('minDo')} hint="Warns if DO falls below this" />
+                        </div>
+                        <div className="cx-hint">Tanks marked "keep full" (service, settling) stay at their ROB; fuel is taken from the others in the order listed. Daily consumption and speeds come from the speed profiles above; port consumption from "Port Fuel Consumption".</div>
+                    </div>
+
+                    <div className="card cx-card">
+                        <div className="card-title">Legs</div>
+                        {s.legs.map((l, i) => { const g = R.legs[i]; return (
+                            <div key={l.id} className="rt-leg">
+                                <div className="rt-lh"><b>Leg {i + 1}</b>{s.legs.length > 1 && <button type="button" className="btn-ghost" onClick={() => setS((o) => ({ ...o, legs: o.legs.filter((_, j) => j !== i), vLeg: 0 }))}>Remove</button>}</div>
+                                <div className="rt-lg">
+                                    <CxField label="From" value={l.from} onChange={(v) => upL(i, 'from', v)} type="text" /><CxField label="To" value={l.to} onChange={(v) => upL(i, 'to', v)} type="text" />
+                                    <CxField label="Distance (NM)" value={l.dist} onChange={(v) => upL(i, 'dist', v)} />
+                                    <ErSel label="Speed profile" value={l.mode} onChange={(v) => upL(i, 'mode', v)} opts={pOpts} />
+                                    <div><CxField label="Of which in ECA (NM)" value={l.ecaAll ? l.dist : l.eca} onChange={(v) => upL(i, 'eca', v)} /><label className="rt-chk"><input type="checkbox" checked={!!l.ecaAll} onChange={(e) => upL(i, 'ecaAll', e.target.checked)} /> Whole leg in ECA</label></div>
+                                    <div><CxField label={'Days in port at ' + (l.to || 'arrival port')} value={l.port} onChange={(v) => upL(i, 'port', v)} /><label className="rt-chk"><input type="checkbox" checked={!!l.portEca} onChange={(e) => upL(i, 'portEca', e.target.checked)} /> Port is in an ECA (DO only)</label></div>
+                                    <CxField label="Bunker FO (t)" value={l.bfo} onChange={(v) => upL(i, 'bfo', v)} /><CxField label="Bunker DO (t)" value={l.bdo} onChange={(v) => upL(i, 'bdo', v)} />
+                                </div>
+                                <div className="rt-sum">
+                                    <span>Sea <b>{g.seaD.toFixed(2)} d</b>{g.ecaD > 0 && <> (ECA {g.ecaD.toFixed(2)} d)</>}</span>
+                                    <span>Used at sea FO <b>{g.seaFO.toFixed(1)}</b> · DO <b>{g.seaDO.toFixed(1)}</b></span>
+                                    <span>Arrival FO <b>{g.arrFO.toFixed(1)}</b> · DO <b className={minDo > 0 && g.arrDO < minDo ? 'rt-bad' : ''}>{g.arrDO.toFixed(1)}</b></span>
+                                    <span>Departure FO <b>{g.depFO.toFixed(1)}</b> · DO <b className={minDo > 0 && g.depDO < minDo ? 'rt-bad' : ''}>{g.depDO.toFixed(1)}</b></span>
+                                </div>
+                                {g.neg.length > 0 && <div className="cx-status bad">Not enough fuel: {g.neg.join(', ')} below zero. Bunker earlier or change the plan.</div>}
+                                {(g.overFO > 0.05 || g.overDO > 0.05) && <div className="cx-status bad">Bunker does not fit within {s.fill}%: {g.overFO > 0.05 ? g.overFO.toFixed(1) + ' t FO ' : ''}{g.overDO > 0.05 ? g.overDO.toFixed(1) + ' t DO' : ''} left over. Check tank capacities.</div>}
+                                {minDo > 0 && (g.arrDO < minDo || g.depDO < minDo) && g.neg.length === 0 && <div className="cx-status bad">DO below your minimum of {minDo} t.</div>}
+                            </div>); })}
+                        <button type="button" className="btn btn-primary" onClick={addL}>+ Add leg</button>
+                    </div>
+
+                    <div className="card cx-card">
+                        <div className="card-title">ROB per tank for the loading computer</div>
+                        <div className="cx-row">
+                            <ErSel label="Port" value={String(vl)} onChange={(v) => set('vLeg')(+v)} opts={R.legs.map((g, i) => [String(i), (g.l.to || 'Leg ' + (i + 1))])} />
+                            <ErSel label="Condition" value={s.vCond} onChange={set('vCond')} opts={[['start', 'Start (first departure)'], ['arr', 'Arrival'], ['dep', 'Departure']]} />
+                        </div>
+                        <div className="bw-scroll"><table className="bw-steps er-pt"><thead><tr><th>Tank</th><th>Fuel</th><th className="n">t</th><th className="n">m³</th><th className="n">% full</th></tr></thead><tbody>
+                            {s.tanks.map((t, i) => <tr key={t.id}><td><b>{t.name}</b></td><td>{t.type}</td><td className={'n' + (view[i] < -0.05 ? ' rt-bad' : '')}>{view[i].toFixed(1)}</td><td className="n">{isFinite(m3(t, view[i])) ? m3(t, view[i]).toFixed(1) : '-'}</td><td className="n">{isFinite(pct(t, view[i])) ? pct(t, view[i]).toFixed(1) : '-'}</td></tr>)}
+                        </tbody><tfoot><tr><td colSpan="2"><b>Total FO</b></td><td className="n"><b>{tot(view, 'FO').toFixed(1)}</b></td><td colSpan="2" /></tr><tr><td colSpan="2"><b>Total DO</b></td><td className="n"><b>{tot(view, 'DO').toFixed(1)}</b></td><td colSpan="2" /></tr></tfoot></table></div>
+                        <div className="cx-btns"><button type="button" className="btn btn-primary" style={{ marginTop: 0 }} onClick={copyLc}>Copy this condition</button><button type="button" className="btn-ghost" onClick={excel}>Excel: all conditions</button></div>
+                        {msg && <div className="cx-hint">{msg}</div>}
+                        <div className="cx-hint">m³ = t ÷ density; % = m³ ÷ 100% capacity. Check against actual soundings before entering in the loading computer.</div>
+                    </div>
+                </div>
+            );
+        }
+
         // =====================================================================
         // ===== Bridge tools =====
         // =====================================================================
@@ -14012,8 +14195,9 @@ const Proof = (function () {
             );
         }
 
-        const APP_VERSION = '3.14.0';
+        const APP_VERSION = '3.15.0';
         const WHATS_NEW = [
+            ['3.15.0', ['ROB Calculator: new "By tank" view with separate FO and DO tanks', 'ECA distance per leg (or whole leg) and ECA ports: only DO is burned there; optional DO always burned for generators', 'ROB of every tank at each arrival and departure, in t, m³ and % full, ready for the loading computer; copy or Excel with all conditions', 'Bunkers fill tanks in order up to your fill limit; warnings for running short or DO below your minimum']],
             ['3.14.0', ['Bridge Learn: five new animated topics', 'Ship Handling: pivot point moving with the ship ahead, astern and on the thruster; turning circle with advance, transfer and tactical diameter against the IMO limits; squat and UKC side view (Barrass); bank effect, overtaking and meeting interaction', 'Mooring: lines coloured by load from wind and current, tap a line to learn its job, snap-back animation, MEG4 good practice', 'Compass Errors: compass rose with true, magnetic and compass north, CDMVT converter, gyro high or low, deviation curve', 'Heavy Weather: rolling ship in real time from GM, IMO MSC.1/Circ.1228 polar diagram for synchronous and parametric rolling and surf-riding', 'Tidal Vectors: course to steer and course made good with a crabbing ship on the vector triangle', 'Each topic has a quiz']],
             ['3.13.0', ['Engine Room split into Tools and Learn', 'New Learn topics with animations: Diesel Engines (2-stroke and 4-stroke cylinder, timing circle and indicator diagram moving together), Engine Systems (fuel oil, lube oil, central cooling and starting air flow diagrams, tap any part), Purifiers (bowl and gravity disc choice), Refrigeration (cycle and P-h diagram), Steering Gear (four-ram gear, 28 s timing test, pre-departure checks), OWS and MARPOL Annex I, Propeller and Slip (slip calculator and transverse thrust)', 'Every topic has a quiz']],
             ['3.12.0', ['BWE Planner: several stage plans side by side. New plan as a copy, BWMP sequence, Plan 1 or blank; rename, delete, switch; Compare plans page (pump time, lightest point, lowest drafts, highest SF and BM, CHECK stages, tanks at final) with the best in green; Excel carries a Compare plans sheet; backup keeps all plans']],
@@ -14309,6 +14493,8 @@ const Proof = (function () {
             const [passwordInput, setPasswordInput] = useState('');
             const [passwordError, setPasswordError] = useState(false);
             const [robView, setRobView] = useState('cards');
+            const [robMode, setRobMode] = useState(() => { try { return localStorage.getItem('tfm_rob_mode') || 'simple'; } catch (e) { return 'simple'; } });
+            useEffect(() => { try { localStorage.setItem('tfm_rob_mode', robMode); } catch (e) {} }, [robMode]);
             const [nowMs, setNowMs] = useState(Date.now());
             useEffect(() => { const t = setInterval(() => setNowMs(Date.now()), 20000); return () => clearInterval(t); }, []);
             const [theme, setTheme] = useState(() => { try { const t = localStorage.getItem('tfm_theme'); if (t === 'light' || t === 'dark') return t; } catch (e) {} return (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; });
@@ -14917,6 +15103,8 @@ const Proof = (function () {
                                     </div>
 
                                     <h2 className="section-title" style={{marginTop: '32px'}}>ROB Calculator</h2>
+                                    <div className="no-print" style={{ marginBottom: 14 }}><ErTabs tabs={[['simple', 'Simple (total fuel and FW)'], ['tanks', 'By tank: FO / DO with ECA']]} value={robMode} onChange={setRobMode} /></div>
+                                    {robMode === 'tanks' ? <RobTanks profiles={{ S: superEco, E: eco, F: full }} portRate={portFuel} /> : <>
                                     
                                     <div className="grid-3 no-print rob-top" style={{gridTemplateColumns: 'repeat(2, 1fr)', marginBottom: '24px'}}>
                                         <div className="card">
@@ -15027,6 +15215,7 @@ const Proof = (function () {
 
                                     <button className="btn btn-primary no-print" onClick={() => setRobRows([...robRows, { fromPort: '', toPort: '', distance: '', daysInPort: '', mode: 'E', fwGen: fwGeneration, bunker: '' }])}>+ Add Row</button>
                                     {robRows.length > 1 && (<button className="btn btn-danger no-print" onClick={() => setRobRows(robRows.slice(0, -1))}>− Remove</button>)}
+                                    </>}
                                 </div>
                             )}
 
