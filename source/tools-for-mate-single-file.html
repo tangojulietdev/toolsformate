@@ -1917,6 +1917,10 @@
         .rt-sum { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
         .rt-sum b { color: var(--text); }
         .rt-bk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .rt-bk .input-field { flex: 1 1 220px; margin: 0; } .rt-bk .btn-ghost { margin: 0; min-height: 40px; }
+        .rt-actual { margin-top: 8px; } .rt-actual > .btn-ghost { margin: 0; min-height: 34px; } .rt-actual > .btn-ghost.on { background: var(--accent-soft); color: var(--accent); }
+        .rt-actual .rt-tk th { text-align: left !important; }
+        .rt-dtxt { margin-left: 10px; font-size: 12.5px; color: var(--text-2); } .rt-ty { font-size: 11px; color: var(--muted); }
+        .rt-tk .input-field.rt-set { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
         .rt-acts { margin-top: 10px; display: grid; gap: 6px; }
         .rt-ar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; border-radius: var(--r-sm); background: var(--surface); border: 1px dashed var(--border); }
         .rt-ar .input-field { width: auto; min-width: 120px; min-height: 36px; padding: 6px 8px; margin: 0; }
@@ -12482,6 +12486,9 @@ const Proof = (function () {
                 const fwg = l.fwg === '' || l.fwg == null ? Math.max(0, pn(fwGenDef) || 0) : Math.max(0, pn(l.fwg) || 0);
                 const seaFWgen = seaD * fwg, seaFWuse = seaD * fwc, fwNet = seaFWgen - seaFWuse;
                 const fwOver = fwNet > 0 ? rtFill(amt, T, 'FW', fwNet, 100) : (rtDraw(amt, T, 'FW', -fwNet, s.draw), 0);
+                const calcArr = [...amt];
+                const ov = (m) => { let n = 0; T.forEach((t, k) => { const v = m && m[t.id]; if (v !== undefined && v !== null && String(v).trim() !== '' && isFinite(pn(v))) { amt[k] = pn(v); n++; } }); return n; };
+                const nArr = ov(l.setArr);
                 const arr = [...amt];
                 applyUpTo(Infinity);
                 const pd = pn(l.port) || 0, pr = pn(portRate) || 0;
@@ -12490,8 +12497,10 @@ const Proof = (function () {
                 const portFW = pd * fwc; rtDraw(amt, T, 'FW', portFW, s.draw);
                 const bfo = pn(l.bfo) || 0, bdo = pn(l.bdo) || 0, bfw = pn(l.bfw) || 0;
                 const overFO = rtFill(amt, T, 'FO', bfo, fillPct), overDO = rtFill(amt, T, 'DO', bdo, fillPct), overFW = rtFill(amt, T, 'FW', bfw, 100);
+                const calcDep = [...amt];
+                const nDep = ov(l.setDep);
                 const dep = [...amt];
-                return { l, p, seaD, ecaD, ecaNM, seaFO, seaDO, portFO, portDO, arr, dep, log, startFO, startDO, endFO: curName('FO'), endDO: curName('DO'), arrFO: sum(arr, 'FO'), arrDO: sum(arr, 'DO'), depFO: sum(dep, 'FO'), depDO: sum(dep, 'DO'), arrFW: sum(arr, 'FW'), depFW: sum(dep, 'FW'), seaFWgen, seaFWuse, portFW, fwOver, overFO, overDO, overFW, neg: T.filter((t, i) => arr[i] < -0.05 || dep[i] < -0.05).map((t) => t.name) };
+                return { calcArr, calcDep, nArr, nDep, l, p, seaD, ecaD, ecaNM, seaFO, seaDO, portFO, portDO, arr, dep, log, startFO, startDO, endFO: curName('FO'), endDO: curName('DO'), arrFO: sum(arr, 'FO'), arrDO: sum(arr, 'DO'), depFO: sum(dep, 'FO'), depDO: sum(dep, 'DO'), arrFW: sum(arr, 'FW'), depFW: sum(dep, 'FW'), seaFWgen, seaFWuse, portFW, fwOver, overFO, overDO, overFW, neg: T.filter((t, i) => arr[i] < -0.05 || dep[i] < -0.05).map((t) => t.name) };
             });
             return { start, legs };
         }
@@ -12509,6 +12518,31 @@ const Proof = (function () {
             R.legs.forEach((g) => rows.push([g.l.from, g.l.to, pn(g.l.dist) || 0, Math.round(g.ecaNM), Math.round(g.seaD * 100) / 100, Math.round(g.seaFO * 10) / 10, Math.round(g.seaDO * 10) / 10, pn(g.l.port) || 0, Math.round(g.portFO * 10) / 10, Math.round(g.portDO * 10) / 10, pn(g.l.bfo) || 0, pn(g.l.bdo) || 0, Math.round(g.seaFWgen * 10) / 10, Math.round((g.seaFWuse + g.portFW) * 10) / 10, pn(g.l.bfw) || 0, g.log.map((x) => x.t).join('; ')]));
             const sh = otxSheet(rows, [18, 8, 11, 9, ...conds.map(() => 17)], {});
             return otxBook([['ROB by tank', sh]]);
+        }
+        function RtActual({ l, g, tanks, onSet }) {
+            const [open, setOpen] = useState(false);
+            const sa = l.setArr || {}, sd = l.setDep || {};
+            const n = g.nArr + g.nDep;
+            const put = (key, id, v) => onSet(key, { ...(key === 'setArr' ? sa : sd), [id]: v });
+            const diff = (calc, act, ty) => tanks.reduce((x, t, k) => x + (t.type === ty ? act[k] - calc[k] : 0), 0);
+            const dTxt = (calc, act) => ['FO', 'DO', 'FW'].map((ty) => { const d = diff(calc, act, ty); return Math.abs(d) > 0.05 ? ty + ' ' + (d > 0 ? '+' : '') + d.toFixed(1) + ' t' : null; }).filter(Boolean).join(' · ');
+            const fill = (key, src) => { const o = {}; tanks.forEach((t, k) => { o[t.id] = src[k].toFixed(1); }); onSet(key, o); };
+            return (
+                <div className="rt-actual">
+                    <button type="button" className={'btn-ghost' + (n ? ' on' : '')} onClick={() => setOpen(!open)}>{open ? '▾' : '▸'} Actual ROB (edit tank figures){n ? ' · ' + n + ' set' : ''}</button>
+                    {!open && n > 0 && <span className="rt-dtxt">{g.nArr ? 'Arrival vs calculated: ' + (dTxt(g.calcArr, g.arr) || 'no change') : ''}{g.nArr && g.nDep ? '  |  ' : ''}{g.nDep ? 'Departure: ' + (dTxt(g.calcDep, g.dep) || 'no change') : ''}</span>}
+                    {open && <>
+                        <div className="bw-scroll"><table className="bw-steps er-pt rt-tk"><thead><tr><th>Tank</th><th className="n">Arrival (t)</th><th className="n">Departure (t)</th></tr></thead><tbody>
+                            {tanks.map((t, k) => <tr key={t.id}><td><b>{t.name}</b> <span className="rt-ty">{t.type}</span></td>
+                                <td><input className={'input-field n' + (sa[t.id] != null && String(sa[t.id]).trim() !== '' ? ' rt-set' : '')} inputMode="decimal" value={sa[t.id] ?? ''} placeholder={g.calcArr[k].toFixed(1)} onChange={(e) => put('setArr', t.id, e.target.value)} aria-label={t.name + ' actual at arrival'} /></td>
+                                <td><input className={'input-field n' + (sd[t.id] != null && String(sd[t.id]).trim() !== '' ? ' rt-set' : '')} inputMode="decimal" value={sd[t.id] ?? ''} placeholder={g.calcDep[k].toFixed(1)} onChange={(e) => put('setDep', t.id, e.target.value)} aria-label={t.name + ' actual at departure'} /></td></tr>)}
+                        </tbody></table></div>
+                        <div className="cx-btns"><button type="button" className="btn-ghost" onClick={() => fill('setArr', g.calcArr)}>Fill arrival with calculated</button><button type="button" className="btn-ghost" onClick={() => fill('setDep', g.calcDep)}>Fill departure with calculated</button><button type="button" className="btn-ghost" onClick={() => { onSet('setArr', {}); onSet('setDep', {}); }}>Clear all</button></div>
+                        {n > 0 && <div className="cx-hint">{g.nArr ? 'Arrival, actual minus calculated: ' + (dTxt(g.calcArr, g.arr) || 'no change') + '. ' : ''}{g.nDep ? 'Departure: ' + (dTxt(g.calcDep, g.dep) || 'no change') + '.' : ''}</div>}
+                        <div className="cx-hint">Type the sounded ROB for any tank; blank cells keep the calculated figure (shown in grey). Everything after this point is calculated from your figures. Arrival figures are taken before port consumption, transfers and bunkers; departure figures replace the result after bunkering.</div>
+                    </>}
+                </div>
+            );
         }
         function RtActs({ acts, tanks, onChange }) {
             const up = (k, key, v) => onChange(acts.map((a, j) => (j === k ? { ...a, [key]: v } : a)));
@@ -12629,6 +12663,7 @@ const Proof = (function () {
                                     <CxField label="FW made at sea (t/day)" value={l.fwg ?? ''} placeholder={String(pn(fwGen) || 0)} onChange={(v) => upL(i, 'fwg', v)} /><CxField label="FW received (t)" value={l.bfw ?? ''} onChange={(v) => upL(i, 'bfw', v)} />
                                 </div>
                                 <RtActs acts={l.acts || []} tanks={s.tanks} onChange={(v) => upL(i, 'acts', v)} />
+                                <RtActual l={l} g={g} tanks={s.tanks} onSet={(k, v) => upL(i, k, v)} />
                                 <div className="rt-sum">
                                     <span>Burning FO <b>{g.startFO}</b> · DO <b>{g.startDO}</b>{(g.endFO !== g.startFO || g.endDO !== g.startDO) && <> → FO <b>{g.endFO}</b> · DO <b>{g.endDO}</b></>}</span>
                                     <span>Sea <b>{g.seaD.toFixed(2)} d</b>{g.ecaD > 0 && <> (ECA {g.ecaD.toFixed(2)} d)</>}</span>
@@ -14326,8 +14361,9 @@ const Proof = (function () {
             );
         }
 
-        const APP_VERSION = '3.16.1';
+        const APP_VERSION = '3.16.2';
         const WHATS_NEW = [
+            ['3.16.2', ['ROB by tank: enter actual sounded ROB for any tank at any arrival or departure; the rest of the voyage calculates from your figures, with the difference from the calculated ROB shown']],
             ['3.16.1', ['ROB by tank: voyage backups. Save the voyage by name, load or delete saved voyages, download a backup file and restore it on any device']],
             ['3.16.0', ['ROB by tank: choose which FO and DO tank is being burned', 'Per leg tank actions: change the consumption tank at departure, after a number of days at sea or in port, and internal transfers between tanks (blank quantity moves all of it)', 'ECA part of a leg can be at the start or the end, so the changeover lands in the right tank', 'Each leg lists the tank changes and transfers, with warnings if a tank is short or full']],
             ['3.15.1', ['ROB by tank: fresh water tanks added. FW used each day at sea and in port, FW made at sea (per leg if you want), FW received in port, and FW per tank for the loading computer']],
