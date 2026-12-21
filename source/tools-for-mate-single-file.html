@@ -1921,6 +1921,8 @@
         .rt-actual .rt-tk th { text-align: left !important; }
         .rt-dtxt { margin-left: 10px; font-size: 12.5px; color: var(--text-2); } .rt-ty { font-size: 11px; color: var(--muted); }
         .rt-tk .input-field.rt-set { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+        .rt-lb { display: flex; gap: 4px; } .rt-lb .btn-ghost { min-height: 30px; padding: 2px 10px; margin: 0; }
+        .rt-ins { margin: 12px 0 0; min-height: 32px; width: 100%; border: 1px dashed var(--accent); color: var(--accent); background: transparent; }
         .rt-acts { margin-top: 10px; display: grid; gap: 6px; }
         .rt-ar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; border-radius: var(--r-sm); background: var(--surface); border: 1px dashed var(--border); }
         .rt-ar .input-field { width: auto; min-width: 120px; min-height: 36px; padding: 6px 8px; margin: 0; }
@@ -12609,6 +12611,8 @@ const Proof = (function () {
             const upL = (i, k, v) => setS((o) => ({ ...o, legs: o.legs.map((t, j) => (j === i ? { ...t, [k]: v } : t)) }));
             const mvT = (i, d) => setS((o) => { const a = [...o.tanks]; const j = i + d; if (j < 0 || j >= a.length) return o; [a[i], a[j]] = [a[j], a[i]]; return { ...o, tanks: a }; });
             const addT = (type) => setS((o) => ({ ...o, tanks: [...o.tanks, { id: rtId(), name: type + ' ' + (o.tanks.filter((t) => t.type === type).length + 1), type, cap: '', dens: type === 'FO' ? '0.985' : type === 'FW' ? '1.000' : '0.86', rob: '', keep: false }] }));
+            const insL = (i) => setS((o) => { const p = o.legs[i], nx = o.legs[i + 1]; const nl = { id: rtId(), from: p ? p.to : '', to: nx ? nx.from : '', dist: '', eca: '', ecaAll: false, mode: p ? p.mode : 'E', port: '', portEca: false, bfo: '', bdo: '', fwg: p ? p.fwg : '', bfw: '' }; const a = [...o.legs]; a.splice(i + 1, 0, nl); return { ...o, legs: a, vLeg: o.vLeg > i ? o.vLeg + 1 : o.vLeg }; });
+            const mvL = (i, d) => setS((o) => { const a = [...o.legs]; const j = i + d; if (j < 0 || j >= a.length) return o; [a[i], a[j]] = [a[j], a[i]]; return { ...o, legs: a }; });
             const addL = () => setS((o) => { const p = o.legs[o.legs.length - 1]; return { ...o, legs: [...o.legs, { id: rtId(), from: p ? p.to : '', to: '', dist: '', eca: '', ecaAll: false, mode: p ? p.mode : 'E', port: '', portEca: false, bfo: '', bdo: '', fwg: p ? p.fwg : '', bfw: '' }] }; });
             const vl = Math.min(s.vLeg, R.legs.length - 1);
             const view = vl < 0 || s.vCond === 'start' ? R.start.amt : s.vCond === 'arr' ? R.legs[vl].arr : R.legs[vl].dep;
@@ -12652,7 +12656,7 @@ const Proof = (function () {
                         <div className="card-title">Legs</div>
                         {s.legs.map((l, i) => { const g = R.legs[i]; return (
                             <div key={l.id} className="rt-leg">
-                                <div className="rt-lh"><b>Leg {i + 1}</b>{s.legs.length > 1 && <button type="button" className="btn-ghost" onClick={() => setS((o) => ({ ...o, legs: o.legs.filter((_, j) => j !== i), vLeg: 0 }))}>Remove</button>}</div>
+                                <div className="rt-lh"><b>Leg {i + 1}{(l.from || l.to) ? ': ' + (l.from || '?') + ' to ' + (l.to || '?') : ''}</b><span className="rt-lb">{i > 0 && <button type="button" className="btn-ghost" onClick={() => mvL(i, -1)} aria-label="Move leg up">↑</button>}{i < s.legs.length - 1 && <button type="button" className="btn-ghost" onClick={() => mvL(i, 1)} aria-label="Move leg down">↓</button>}{s.legs.length > 1 && <button type="button" className="btn-ghost" onClick={() => setS((o) => ({ ...o, legs: o.legs.filter((_, j) => j !== i), vLeg: 0 }))}>Remove</button>}</span></div>
                                 <div className="rt-lg">
                                     <CxField label="From" value={l.from} onChange={(v) => upL(i, 'from', v)} type="text" /><CxField label="To" value={l.to} onChange={(v) => upL(i, 'to', v)} type="text" />
                                     <CxField label="Distance (NM)" value={l.dist} onChange={(v) => upL(i, 'dist', v)} />
@@ -12678,6 +12682,7 @@ const Proof = (function () {
                                 {s.tanks.some((t) => t.type === 'FW') && g.overFW + g.fwOver > 0.05 && <div className="cx-status bad">FW tanks full: {(g.overFW + g.fwOver).toFixed(1)} t does not fit. Check FW tank capacities.</div>}
                                 {(g.overFO > 0.05 || g.overDO > 0.05) && <div className="cx-status bad">Bunker does not fit within {s.fill}%: {g.overFO > 0.05 ? g.overFO.toFixed(1) + ' t FO ' : ''}{g.overDO > 0.05 ? g.overDO.toFixed(1) + ' t DO' : ''} left over. Check tank capacities.</div>}
                                 {minDo > 0 && (g.arrDO < minDo || g.depDO < minDo) && g.neg.length === 0 && <div className="cx-status bad">DO below your minimum of {minDo} t.</div>}
+                                {i < s.legs.length - 1 && <button type="button" className="btn-ghost rt-ins" onClick={() => insL(i)}>+ Insert leg after {l.to || 'leg ' + (i + 1)}</button>}
                             </div>); })}
                         <button type="button" className="btn btn-primary" onClick={addL}>+ Add leg</button>
                     </div>
@@ -14361,8 +14366,9 @@ const Proof = (function () {
             );
         }
 
-        const APP_VERSION = '3.16.2';
+        const APP_VERSION = '3.16.3';
         const WHATS_NEW = [
+            ['3.16.3', ['ROB by tank: insert a leg between two legs, and move legs up or down']],
             ['3.16.2', ['ROB by tank: enter actual sounded ROB for any tank at any arrival or departure; the rest of the voyage calculates from your figures, with the difference from the calculated ROB shown']],
             ['3.16.1', ['ROB by tank: voyage backups. Save the voyage by name, load or delete saved voyages, download a backup file and restore it on any device']],
             ['3.16.0', ['ROB by tank: choose which FO and DO tank is being burned', 'Per leg tank actions: change the consumption tank at departure, after a number of days at sea or in port, and internal transfers between tanks (blank quantity moves all of it)', 'ECA part of a leg can be at the start or the end, so the changeover lands in the right tank', 'Each leg lists the tank changes and transfers, with warnings if a tank is short or full']],
